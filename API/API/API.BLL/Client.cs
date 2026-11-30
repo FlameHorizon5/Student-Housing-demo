@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.Net.Http.Headers;
+using System.Globalization;
 using static System.Net.Mime.MediaTypeNames;
 using static System.Net.WebRequestMethods;
 
@@ -16,7 +17,7 @@ namespace API.API.BLL
             var bridgeIp= Environment.GetEnvironmentVariable("HUE_BRIDGE_IP");
             var appKey= Environment.GetEnvironmentVariable("HUE_APP_KEY");
             _HttpClient.BaseAddress = new Uri($"https://{bridgeIp}/clip/v2/resource/");
-
+                
             _HttpClient.DefaultRequestHeaders.Add(
             "hue-application-key", appKey);
         }
@@ -25,6 +26,16 @@ namespace API.API.BLL
 
             return await _HttpClient.GetStringAsync("light");
         }
-        
+
+        public async Task<bool> SwitchLightAsync(string id, bool wantedState)
+        {
+            var lightUrl = $"light/{id}";
+            var switchState = new {on = new { on = wantedState } };
+            var response = await _HttpClient.PutAsJsonAsync(lightUrl, switchState);
+
+            return response.IsSuccessStatusCode;
+
+        }
+
     }
 }

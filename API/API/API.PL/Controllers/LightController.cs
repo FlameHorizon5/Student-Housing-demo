@@ -19,5 +19,15 @@ namespace API.API.PL.Controllers
         {
             return Ok(await _client.GetLightsAsync());
         }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> SwitchLight(string id, [FromBody] bool wantedState)
+        {
+            bool accepted = await _client.SwitchLightAsync(id, wantedState);
+            if(accepted)
+                return Ok();
+            else
+                return StatusCode(502);
+        }
     }
 }
