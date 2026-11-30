@@ -51,6 +51,17 @@ namespace API
             builder.Services.AddScoped<OwnerService>();
             builder.Services.AddScoped<AddRoomsAndStudentsFromCsv>();
 
+            builder.Services.AddHttpClient<Client>()
+            // The Hue bridge uses a self-signed certificate issued to its id, not to its IP address,
+            // so .NET refuses it (RemoteCertificateNameMismatch, RemoteCertificateChainErrors).
+            // This client only talks to the bridge on the local network, so we accept its certificate.
+            // Only for this client: every other HttpClient keeps the normal checks.
+            // Not needed with the Hue Cloud API, which uses normal trusted certificates.
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                ServerCertificateCustomValidationCallback = (request, certificate, chain, errors) => true
+            });
+
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy("Frontend", policy =>
