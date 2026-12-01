@@ -417,6 +417,7 @@ textarea.input { min-height: 96px; resize: vertical; }
     height: 100%;
     margin: 0;
     cursor: pointer;
+    z-index: 1; /* keep the invisible checkbox on top of the track, so clicks reach it */
 }
 
 .switch__track {
