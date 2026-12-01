@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore.Metadata.Internal;
+﻿using API.API.BLL.DTOs;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.Net.Http.Headers;
 using System.Globalization;
 using static System.Net.Mime.MediaTypeNames;
@@ -21,6 +22,7 @@ namespace API.API.BLL
             _HttpClient.DefaultRequestHeaders.Add(
             "hue-application-key", appKey);
         }
+
         public async Task<string> GetLightsAsync()
         {
 
@@ -35,6 +37,18 @@ namespace API.API.BLL
 
             return response.IsSuccessStatusCode;
 
+        }
+
+        public async Task<List<HueTemperatureItem>> GetTemperaturesAsync()
+        {
+            var answer = await _HttpClient.GetFromJsonAsync<HueTemperatureAnswer>("temperature");
+            return answer.Data; 
+        }
+
+        public async Task<List<HueDeviceItem>> GetDevicesAsync()
+        {
+            var answer = await _HttpClient.GetFromJsonAsync<HueDeviceAnswer>("device");
+            return answer.Data;
         }
 
     }

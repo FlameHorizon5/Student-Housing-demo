@@ -51,6 +51,8 @@ namespace API
             builder.Services.AddScoped<OwnerService>();
             builder.Services.AddScoped<AddRoomsAndStudentsFromCsv>();
 
+            builder.Services.AddScoped<TemperatureService>();
+
             builder.Services.AddHttpClient<Client>()
             // The Hue bridge uses a self-signed certificate issued to its id, not to its IP address,
             // so .NET refuses it (RemoteCertificateNameMismatch, RemoteCertificateChainErrors).
