@@ -2,6 +2,7 @@
 using API.API.BLL.Services;
 using API.Repository.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace API.API.PL.Controllers
 {
@@ -30,6 +31,7 @@ namespace API.API.PL.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateChoreDto chore)
         {
+            chore.StudentId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             await _service.Create(chore);
             return Ok();
         }

@@ -1,3 +1,8 @@
+// Not logged in -> go to the login page
+if (!localStorage.getItem("token")) {
+  location.href = "login.html";
+}
+
 // Loads a file's HTML into the element with the given id.
 // Skips silently if the page doesn't have that element.
 async function include(id, file) {

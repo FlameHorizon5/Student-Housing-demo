@@ -1,6 +1,7 @@
 using API.API.DAL.Interfaces;
 using API.API.DAL.Models;
 using API.Repository;
+using Microsoft.EntityFrameworkCore;
 
 namespace API.API.DAL.Repositories
 {
@@ -17,6 +18,11 @@ namespace API.API.DAL.Repositories
         {
             _housingDbContext.Owners.Add(owner);
             await _housingDbContext.SaveChangesAsync();
+        }
+
+        public async Task<Owner> GetByEmail(string email)
+        {
+            return await _housingDbContext.Owners.FirstOrDefaultAsync(o => o.Email == email);
         }
     }
 }

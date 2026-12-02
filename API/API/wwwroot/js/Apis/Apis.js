@@ -1,24 +1,51 @@
-﻿// Assignment
+﻿// Sends the request with the logged-in user's token.
+// If the token is missing or expired the API answers 401, then we go back to the login page.
+async function apiFetch(url, options = {}) {
+    options.headers = {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${localStorage.getItem("token")}`
+    };
+    const response = await fetch(url, options);
+    if (response.status === 401) {
+        localStorage.removeItem("token");
+        location.href = "login.html";
+    }
+    return response;
+}
+
+// Authentication
+async function Login(email, password) {
+    const response = await fetch("/Authentication/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email: email, password: password })
+    })
+    if (!response.ok) {
+        return null;
+    }
+    return await response.json();
+}
+
+// Assignment
 async function GetAllAssignment() {
-    const response = await fetch("/Assignment");
+    const response = await apiFetch("/Assignment");
     const data = await response.json();
     //console.log(data);
     return data;
 }
 
 async function GetByIdAssignment(id){
-    const response = await fetch(`/Assignment/${id}`)
+    const response = await apiFetch(`/Assignment/${id}`)
     const data = await response.json();
     //console.log(data);
     return data;
 }
 
 async function Create(Assignment) {
-    const response = await fetch("/Assignment", {
+    const response = await apiFetch("/Assignment", {
         method: "POST",
-        headers: {
-            "Content-Type" : "application/json"
-        },
         body: JSON.stringify(Assignment)
     })
 
@@ -26,56 +53,47 @@ async function Create(Assignment) {
 }
 
 async function DeleteAssignment(id) {
-    const response = await fetch(`/Assignment/${id}`, {
+    const response = await apiFetch(`/Assignment/${id}`, {
         method: "DELETE"
     })
 
     console.log("Assignment deleted successfully")
-    GetAll() 
+    GetAll()
 }
 
 async function UpdateAssignment(Assignment) {
-    const response = await fetch("/Assignment", {
+    const response = await apiFetch(`/Assignment/${Assignment.id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type" : "application/json"
-        },
         body: JSON.stringify(Assignment)
-
     })
-
-    console.log("Update was successful")
-    GetAll();
+    return response.ok;
 }
 
 // Chore
 async function GetAllChore() {
-    const response = await fetch("/Chore");
+    const response = await apiFetch("/Chore");
     const data = await response.json();
     console.log(data);
     return data;
 }
 
 async function GetByIdChore(id) {
-    const response = await fetch(`/Chore/${id}`)
+    const response = await apiFetch(`/Chore/${id}`)
     const data = await response.json();
     console.log(data);
     return data;
 }
 
 async function CreateChore(Chore) {
-    const response = await fetch("/Chore", {
+    const response = await apiFetch("/Chore", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(Chore)
     })
     return response.ok;
 }
 
 async function DeleteChore(id) {
-    const response = await fetch(`/Chore/${id}`, {
+    const response = await apiFetch(`/Chore/${id}`, {
         method: "DELETE"
     })
     return response.ok;
@@ -83,11 +101,8 @@ async function DeleteChore(id) {
 }
 
 async function UpdateChore(Chore) {
-    const response = await fetch(`/Chore/${Chore.id}`, {
+    const response = await apiFetch(`/Chore/${Chore.id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(Chore)
 
     })
@@ -97,18 +112,15 @@ async function UpdateChore(Chore) {
 
 //Smart devices
 async function GetAllLights() {
-    const response = await fetch("/Light");
+    const response = await apiFetch("/Light");
     const result = await response.json();
     //console.log(result);
     return result.data;
 }
 
 async function SwitchLight(id, status) {
-    const response = await fetch(`/Light/${id}`, {
+    const response = await apiFetch(`/Light/${id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(status)
     });
 
@@ -116,30 +128,27 @@ async function SwitchLight(id, status) {
 }
 
 async function GetAllTemperatures() {
-    const response = await fetch("/Temperature");
+    const response = await apiFetch("/Temperature");
     const result = await response.json();
     return result;
 }
 
 //House
 async function GetAllHouse() {
-    const response = await fetch("/House");
+    const response = await apiFetch("/House");
     const data = await response.json();
     console.log(data);
 }
 
 async function GetByIdHouse(id) {
-    const response = await fetch(`/House/${id}`)
+    const response = await apiFetch(`/House/${id}`)
     const data = await response.json();
     console.log(data)
 }
 
 async function CreateHouse(House) {
-    const response = await fetch("/House", {
+    const response = await apiFetch("/House", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(House)
 
 
@@ -149,7 +158,7 @@ async function CreateHouse(House) {
 }
 
 async function DeleteHouse(id) {
-    const response = await fetch(`/House/${id}`, {
+    const response = await apiFetch(`/House/${id}`, {
         method: "DELETE"
     })
 
@@ -159,11 +168,8 @@ async function DeleteHouse(id) {
 }
 
 async function UpdateHouse(House) {
-    const response = await fetch("/House", {
+    const response = await apiFetch(`/House/${House.id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(House)
 
     })
@@ -175,23 +181,20 @@ async function UpdateHouse(House) {
 
 // Location
 async function GetAllLocation() {
-    const response = await fetch("/Location");
+    const response = await apiFetch("/Location");
     const data = await response.json();
     console.log(data);
 }
 
 async function GetByIdLocation(id) {
-    const response = await fetch(`/Location/${id}`)
+    const response = await apiFetch(`/Location/${id}`)
     const data = await response.json();
     console.log(data)
 }
 
 async function CreateLocation(Location) {
-    const response = await fetch("/Location", {
+    const response = await apiFetch("/Location", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(Location)
 
     })
@@ -200,7 +203,7 @@ async function CreateLocation(Location) {
 }
 
 async function DeleteLocation(id) {
-    const response = await fetch(`/Location/${id}`, {
+    const response = await apiFetch(`/Location/${id}`, {
         method: "DELETE"
     })
 
@@ -210,11 +213,8 @@ async function DeleteLocation(id) {
 }
 
 async function UpdateLocation(Location) {
-    const response = await fetch("/Location", {
+    const response = await apiFetch(`/Location/${Location.id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(Location)
 
     })
@@ -225,23 +225,20 @@ async function UpdateLocation(Location) {
 
 // Room
 async function GetAllRoom() {
-    const response = await fetch("/Room");
+    const response = await apiFetch("/Room");
     const data = await response.json();
-    console.log(data);
+    return data;
 }
 
 async function GetByIdRoom(id) {
-    const response = await fetch(`/Room/${id}`)
+    const response = await apiFetch(`/Room/${id}`)
     const data = await response.json();
     console.log(data)
 }
 
 async function CreateRoom(Room) {
-    const response = await fetch("/Room", {
+    const response = await apiFetch("/Room", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(Room)
 
 
@@ -251,7 +248,7 @@ async function CreateRoom(Room) {
 }
 
 async function DeleteRoom(id) {
-    const response = await fetch(`/Room/${id}`, {
+    const response = await apiFetch(`/Room/${id}`, {
         method: "DELETE"
     })
 
@@ -261,11 +258,8 @@ async function DeleteRoom(id) {
 }
 
 async function UpdateRoom(Room) {
-    const response = await fetch("/Room", {
+    const response = await apiFetch(`/Room/${Room.id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(Room)
 
     })
@@ -276,24 +270,21 @@ async function UpdateRoom(Room) {
 
 // Score
 async function GetAllScore() {
-    const response = await fetch("/Score");
+    const response = await apiFetch("/Score");
     const data = await response.json();
     console.log(data);
 }
 
 async function GetByIdScore(id) {
-    const response = await fetch(`/Score/${id}`)
+    const response = await apiFetch(`/Score/${id}`)
     const data = await response.json();
     // console.log(data);
     return data;
 }
 
 async function CreateScore(Score) {
-    const response = await fetch("/Score", {
+    const response = await apiFetch("/Score", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(Score)
     })
 
@@ -301,7 +292,7 @@ async function CreateScore(Score) {
 }
 
 async function DeleteScore(id) {
-    const response = await fetch(`/Score/${id}`, {
+    const response = await apiFetch(`/Score/${id}`, {
         method: "DELETE"
     })
 
@@ -311,11 +302,8 @@ async function DeleteScore(id) {
 }
 
 async function UpdateScore(Score) {
-    const response = await fetch("/Score", {
+    const response = await apiFetch(`/Score/${Score.id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(Score)
 
     })
@@ -326,24 +314,27 @@ async function UpdateScore(Score) {
 
 // Student
 async function GetAllStudent() {
-    const response = await fetch("/Student");
+    const response = await apiFetch("/Student");
     const data = await response.json();
     // console.log(data);
     return data;
 }
 
+async function GetMe() {
+    const response = await apiFetch("/Student/me");
+    const data = await response.json();
+    return data;
+}
+
 async function GetByIdStudent(id) {
-    const response = await fetch(`/Student/${id}`)
+    const response = await apiFetch(`/Student/${id}`)
     const data = await response.json();
     console.log(data)
 }
 
 async function CreateStudent(Student) {
-    const response = await fetch("/Student", {
+    const response = await apiFetch("/Student", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(Student)
 
 
@@ -353,7 +344,7 @@ async function CreateStudent(Student) {
 }
 
 async function DeleteStudent(id) {
-    const response = await fetch(`/Student/${id}`, {
+    const response = await apiFetch(`/Student/${id}`, {
         method: "DELETE"
     })
 
@@ -363,15 +354,20 @@ async function DeleteStudent(id) {
 }
 
 async function UpdateStudent(Student) {
-    const response = await fetch("/Student", {
+    const response = await apiFetch(`/Student/${Student.id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(Student)
 
     })
 
     console.log("Update was successful")
     GetAll();
+}
+
+async function ChangePassword(password) {
+    const response = await apiFetch("/Student/password", {
+        method: "PUT",
+        body: JSON.stringify({ password: password })
+    })
+    return response.ok;
 }

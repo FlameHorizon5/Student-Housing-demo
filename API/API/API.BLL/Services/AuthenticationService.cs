@@ -1,4 +1,7 @@
-﻿using API.Repository.Models;
+﻿using API.API.BLL.DTOs;
+using API.API.DAL.Models;
+using API.API.DAL.Repositories;
+using API.Repository.Models;
 using DotNetEnv;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
@@ -11,10 +14,31 @@ namespace API.API.BLL.Services
     public class AuthenticationService
     {
         private readonly IConfiguration _config;
+        private readonly StudentRepository _studentRepo;
+        private readonly OwnerRepository _ownerRepo;
 
-        public AuthenticationService(IConfiguration config)
+        public AuthenticationService(IConfiguration config, StudentRepository studentRepo, OwnerRepository ownerRepo)
         {
             _config = config;
+            _studentRepo = studentRepo;
+            _ownerRepo = ownerRepo;
+        }
+
+        public async Task<(string Token, string Role)?> Login(LoginDto login)
+        {
+            Student student = await _studentRepo.GetByEmail(login.Email);
+            if (student != null && VerifyPassword(student, login.Password))
+            {
+                return (GenerateToken(student.Id, "Student"), "Student");
+            }
+
+            Owner owner = await _ownerRepo.GetByEmail(login.Email);
+            if (owner != null && VerifyPassword(owner, login.Password))
+            {
+                return (GenerateToken(owner.Id, "Owner"), "Owner");
+            }
+
+            return null;
         }
 
         public string HashPassword(string password)
@@ -36,6 +60,20 @@ namespace API.API.BLL.Services
 
             return result != PasswordVerificationResult.Failed;
         }
+
+        public bool VerifyPassword(Owner owner, string password)
+        {
+            var hasher = new PasswordHasher<Owner>();
+
+            var result = hasher.VerifyHashedPassword(
+                owner,
+                owner.PasswordHash,
+                password
+            );
+
+            return result != PasswordVerificationResult.Failed;
+        }
+
         public string GenerateToken(int userId, string role)
         {
             var claims = new[]

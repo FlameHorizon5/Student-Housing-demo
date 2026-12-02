@@ -15,6 +15,7 @@ namespace API.API.PL.Controllers
             _csv = csv;
         }
 
+        [Authorize(Roles = "Owner")]
         [HttpGet]
         public async Task<IActionResult> Load()
         {

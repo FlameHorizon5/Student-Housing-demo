@@ -10,17 +10,27 @@ namespace API.API.BLL.Services
     {
         private readonly StudentRepository _repo;
         private readonly IMapper _mapper;
+        private readonly AuthenticationService _auth;
 
-        public StudentService(StudentRepository repo, IMapper mapper)
+        public StudentService(StudentRepository repo, IMapper mapper, AuthenticationService auth)
         {
             _repo = repo;
             _mapper = mapper;
+            _auth = auth;
         }
 
         public async Task Create(CreateStudentDto student)
         {
             Student createable = _mapper.Map<Student>(student);
+            createable.PasswordHash = _auth.HashPassword(student.PasswordHash);
             await _repo.Create(createable);
+        }
+
+        public async Task ChangePassword(int id, string password)
+        {
+            Student student = await _repo.GetById(id);
+            student.PasswordHash = _auth.HashPassword(password);
+            await _repo.Update(student);
         }
 
         public async Task CreateWithId(Student student)
