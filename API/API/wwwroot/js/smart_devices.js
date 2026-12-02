@@ -17,8 +17,6 @@ async function showLights() {
                 </li>`;
         }
     }
-
-
 }
 
 const lightList = document.getElementById("common-lights");
@@ -37,3 +35,27 @@ lightList.addEventListener("change", async (event) => {
 });
 
 showLights();
+
+async function showTemperatures() {
+    const temperatures = await GetAllTemperatures();
+
+    const list = document.getElementById("common-temperature");
+    list.innerHTML = "";   
+    
+    if(temperatures.length !== 0){
+        const card = document.getElementById("common-temperature-card");
+        card.hidden = false;
+
+        for (const temperature of temperatures) {  
+            let temp = temperature.temperature;
+            temp = temp.toFixed(1); 
+    
+            list.innerHTML += `
+                <li class="list__item">
+                    <span>${temperature.name}</span> <strong>${temp}°C</strong>
+                </li>`;
+        }
+    }
+}
+
+showTemperatures();
