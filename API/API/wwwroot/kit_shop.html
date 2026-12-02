@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kit shop | Web_name</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/theme.js"></script>
+</head>
+<body data-section="profile">
+    <div id="header"></div>
+
+    <main class="page">
+        <p class="breadcrumb"><a href="profile.html">Profile</a> / Kit shop</p>
+
+        <div class="page-head">
+            <div>
+                <h1 class="page-title">Kit shop</h1>
+                <p class="page-subtitle">Spend your points on a new colour style for the app.</p>
+            </div>
+            <section class="card card--muted shop-wallet">
+                <h2 class="stat__label">Your points</h2>
+                <p class="stat__value" id="shop-wallet">0</p>
+            </section>
+        </div>
+
+        <!-- js/kit_shop.js fills this with one card per kit -->
+        <div class="kits" id="kit-grid"></div>
+    </main>
+
+    <!-- "Buy this kit?" box, opened by js/kit_shop.js -->
+    <dialog class="buy-dialog" id="buy-dialog" aria-labelledby="buy-title">
+        <form method="dialog">
+            <span class="kit__swatch" id="buy-swatch" aria-hidden="true"><i></i><i></i></span>
+            <h2 class="buy-dialog__title" id="buy-title">Buy kit?</h2>
+            <p class="buy-dialog__text" id="buy-text"></p>
+            <div class="buy-dialog__actions">
+                <button class="btn" value="cancel">Cancel</button>
+                <button class="btn btn--primary" value="buy">Buy</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="include.js"></script>
+    <script src="js/kit_shop.js"></script>
+</body>
+</html>
