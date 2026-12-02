@@ -8,6 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/theme.js"></script>
 </head>
 <body data-section="smart_devices">
     <div id="header"></div>
@@ -18,50 +20,25 @@
                 <h1 class="page-title">Smart devices controller</h1>
                 <p class="page-subtitle">Lights, heating and energy for the whole house.</p>
             </div>
+            <div class="actions">
+                <a class="btn btn--sm" href="light_color.html">Change light colour</a>
+            </div>
         </div>
 
         <div class="grid-2">
             <div class="stack">
                 <!-- Common area lights -->
-                <section class="card" aria-labelledby="lights-title">
+                <section class="card" aria-labelledby="lights-title" id="common-lights-card" hidden>
                     <h2 class="card__title" id="lights-title">Common area lights</h2>
-                    <!-- Example devices: JS will fill this list -->
+                    <!--JS will fill this list -->
                     <ul class="list" id="common-lights">
-                        <li class="list__item">
-                            <label for="light-kitchen">Kitchen</label>
-                            <span class="switch"><input type="checkbox" id="light-kitchen" role="switch" checked><span class="switch__track"></span></span>
-                        </li>
-                        <li class="list__item">
-                            <label for="light-living">Living room</label>
-                            <span class="switch"><input type="checkbox" id="light-living" role="switch"><span class="switch__track"></span></span>
-                        </li>
-                        <li class="list__item">
-                            <label for="light-hallway">Hallway</label>
-                            <span class="switch"><input type="checkbox" id="light-hallway" role="switch"><span class="switch__track"></span></span>
-                        </li>
-                        <li class="list__item">
-                            <label for="light-bathroom">Bathroom</label>
-                            <span class="switch"><input type="checkbox" id="light-bathroom" role="switch"><span class="switch__track"></span></span>
-                        </li>
                     </ul>
                 </section>
 
-                <!-- Temperature -->
-                <section class="card" aria-labelledby="temp-title">
+                <!-- Temperature --> 
+                <section class="card" aria-labelledby="temp-title" id="common-temperature-card" hidden>
                     <h2 class="card__title" id="temp-title">Temperature</h2>
                     <ul class="list" id="common-temperature">
-                        <li class="list__item">
-                            <label for="temp-kitchen">Kitchen</label>
-                            <span class="unit-input"><input type="number" id="temp-kitchen" class="input input--sm" min="10" max="30" step="0.5" value="20">°C</span>
-                        </li>
-                        <li class="list__item">
-                            <label for="temp-living">Living room</label>
-                            <span class="unit-input"><input type="number" id="temp-living" class="input input--sm" min="10" max="30" step="0.5" value="21">°C</span>
-                        </li>
-                        <li class="list__item">
-                            <label for="temp-bathroom">Bathroom</label>
-                            <span class="unit-input"><input type="number" id="temp-bathroom" class="input input--sm" min="10" max="30" step="0.5" value="22">°C</span>
-                        </li>
                     </ul>
                 </section>
 
@@ -130,5 +107,7 @@
     </main>
 
     <script src="include.js"></script>
+    <script src="js/Apis/Apis.js"></script>
+    <script src="js/smart_devices.js"></script>
 </body>
 </html>

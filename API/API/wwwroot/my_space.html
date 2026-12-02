@@ -8,6 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/theme.js"></script>
 </head>
 <body data-section="my_space">
     <div id="header"></div>
@@ -28,22 +30,22 @@
                 <ul class="list" id="todo-list">
                     <li class="list__item">
                         <div class="list__main">
-                            <div class="list__title">Take out the trash</div>
-                            <div class="list__meta">Due Thursday · 10 points</div>
+                            <div class="list__title">Take out the trash <span class="pts">+10</span></div>
+                            <div class="list__meta">Due Thursday</div>
                         </div>
                         <button class="btn btn--sm" type="button">Done</button>
                     </li>
                     <li class="list__item">
                         <div class="list__main">
-                            <div class="list__title">Clean the kitchen</div>
-                            <div class="list__meta">Due Saturday · 20 points</div>
+                            <div class="list__title">Clean the kitchen <span class="pts">+20</span></div>
+                            <div class="list__meta">Due Saturday</div>
                         </div>
                         <button class="btn btn--sm" type="button">Done</button>
                     </li>
                     <li class="list__item">
                         <div class="list__main">
-                            <div class="list__title">Vacuum the hallway</div>
-                            <div class="list__meta">Due Monday · 15 points</div>
+                            <div class="list__title">Vacuum the hallway <span class="pts">+15</span></div>
+                            <div class="list__meta">Due Monday</div>
                         </div>
                         <span class="pill pill--pending">Waiting for check</span>
                     </li>
@@ -55,6 +57,7 @@
                     <section class="card card--muted">
                         <h2 class="stat__label">Streak</h2>
                         <p class="stat__value"><span aria-hidden="true">🔥</span><span id="streak-value">0</span> weeks</p>
+                        <div class="streak-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
                     </section>
                     <section class="card card--muted">
                         <h2 class="stat__label">Points</h2>

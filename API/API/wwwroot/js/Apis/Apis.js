@@ -95,6 +95,32 @@ async function UpdateChore(Chore) {
     //console.log("Update was successful");
 }
 
+//Smart devices
+async function GetAllLights() {
+    const response = await fetch("/Light");
+    const result = await response.json();
+    //console.log(result);
+    return result.data;
+}
+
+async function SwitchLight(id, status) {
+    const response = await fetch(`/Light/${id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(status)
+    });
+
+    return response.ok;
+}
+
+async function GetAllTemperatures() {
+    const response = await fetch("/Temperature");
+    const result = await response.json();
+    return result;
+}
+
 //House
 async function GetAllHouse() {
     const response = await fetch("/House");
