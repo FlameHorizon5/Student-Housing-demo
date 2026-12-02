@@ -1,0 +1,1429 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Black&display=swap");
+
+/* ==========================================================================
+   HOUSE LEAGUE THEME
+   --------------------------------------------------------------------------
+   A sporty "league table" look layered on top of styles.css.
+   This file is linked right after styles.css on every page, so every rule
+   here wins over the base rule with the same selector.
+
+   How it is organised (search for the "== N." headings):
+     1.  Colour + font tokens (light mode, purple palette = default)
+     2.  Dark mode tokens        (html.dark)
+     3.  Colour palettes         (html[data-pal="blue" | "green" | "red" | "teal" | "magenta" | "orange" | "navy"])
+     4.  Base elements           (body, links, focus)
+     5.  Brand / logo / badge
+     6.  Header + top nav
+     7.  Theme buttons + profile link + avatar
+     8.  Page layout + headings
+     9.  Cards + stat cards
+     10. Lists
+     11. Buttons
+     12. Forms
+     13. Switch (toggle)
+     14. Tables
+     15. Pills (status chips)
+     16. Banner
+     17. Calendar + legend
+     18. Energy chart + segmented control
+     19. Auth pages (login / new password)
+     20. Message card (chore submitted)
+     21. Profile
+     22. Responsive: tablet (<= 960px)
+     23. Responsive: phone (<= 760px) - bottom tab bar
+     24. Reduced motion
+
+   Rule of thumb for groupmates: change colours ONLY in sections 1-3.
+   Components use the "league" tokens (--ink, --purple, --yellow ...).
+   --purple is the MAIN colour and --yellow is the ACCENT colour; the
+   palettes swap them for blue/orange, green/lime and red/teal, so the
+   names are historical - think "main" and "accent".
+   JS and HTML are untouched: all of this is plain CSS.
+   ========================================================================== */
+
+
+/* == 1. Colour + font tokens (light mode) ================================= */
+
+:root {
+    /* --- League tokens (values from the House League design files) --- */
+    --ink: #0d0d12;          /* main text, borders, shadows               */
+    --purple: #6225e6;       /* MAIN colour: primary buttons, active tab  */
+    --yellow: #fbc638;       /* ACCENT colour: hover shadows, points      */
+    --pitch: #eeedf7;        /* page background                           */
+    --paper: #ffffff;        /* card / input background                   */
+    --grey: #55546a;         /* secondary text                            */
+    --rule: #d3d2e3;         /* dashed dividers, empty switch track       */
+    --lilac: #9b7bff;        /* extra calendar colour                     */
+
+    /* roles that --ink covers in light mode; dark mode splits them up */
+    --bd: var(--ink);        /* 2px borders                               */
+    --sh: var(--ink);        /* hard offset shadows                       */
+    --nav: var(--ink);       /* header / tab bar / table head background  */
+    --ptext: var(--purple);  /* main colour used AS TEXT (links, labels)  */
+    --on-y: var(--ink);      /* text on top of the accent colour          */
+    --chart-line: var(--purple);
+
+    --me-row: #fff4d1;
+    --hover-tint: #f4f1ff;   /* row hover                                 */
+    --hatch-a: #f2f1f8;      /* read-only inputs stripes                  */
+    --hatch-b: #e9e8f2;
+    --dim: #b0afc4;
+    --past: #f6f5fb;         /* week label column in the calendar         */
+    --nav-text: #c9c8da;     /* idle nav links on the dark bar            */
+    --input-bg: var(--paper);
+    --focus: var(--purple);  /* focus ring colour on light surfaces       */
+
+    /* --- Fonts --- */
+    --lg-display: "Archivo Black", "Arial Black", sans-serif;
+    --lg-body: "Archivo", Arial, sans-serif;
+
+    /* --- Map the base stylesheet's variables onto the league tokens --- */
+    --bg: var(--pitch);
+    --surface: var(--paper);
+    --surface-muted: var(--past);
+    --border: var(--bd);
+    --border-soft: var(--rule);
+    --text: var(--ink);
+    --text-muted: var(--grey);
+    --accent: var(--purple);
+    --accent-hover: var(--purple);
+    --accent-soft: var(--hover-tint);
+    --danger: #b42318;
+    --danger-soft: #fdecea;
+    --warning-soft: var(--yellow);
+    --warning-text: var(--on-y);
+    --radius: 0;
+    --radius-sm: 0;
+    --shadow: 6px 6px 0 var(--sh);
+    --font: var(--lg-body);
+
+    /* --- Mobile tab bar height (used for body padding) --- */
+    --tabbar-h: 66px;
+}
+
+
+/* == 2. Dark mode tokens ================================================== */
+/* js/theme.js adds the class "dark" to <html>. */
+
+html.dark {
+    color-scheme: dark;            /* native selects / scrollbars go dark */
+    --ink: #f1f0f8;
+    --purple: #6225e6;
+    --yellow: #fbc638;
+    --pitch: #16151f;
+    --paper: #252434;
+    --grey: #b6b4cc;
+    --rule: #3e3c55;
+    --lilac: #a58bff;
+
+    --bd: #000000;
+    --sh: #000000;
+    --nav: #0a0a0f;
+    --ptext: #b8a3ff;
+    --on-y: #0d0d12;
+    --chart-line: var(--lilac);
+
+    --me-row: #3a3219;
+    --hover-tint: #302b4a;
+    --hatch-a: #1d1c29;
+    --hatch-b: #252433;
+    --dim: #77758f;
+    --past: #1c1b27;
+    --input-bg: #1b1a27;
+    --focus: var(--yellow);
+
+    --danger: #ff8a80;
+    --danger-soft: #3a1d20;
+}
+
+
+/* == 3. Colour palettes =================================================== */
+/* js/theme.js cycles <html data-pal="..."> : none (purple), blue, green, red.
+   Each palette has a light variant (:not(.dark)) and a dark variant. */
+
+html[data-pal="blue"]:not(.dark) {
+    --purple: #1d4ed8; --yellow: #ff8a1f; --lilac: #5b8cff; --pitch: #ecf0f8; --rule: #cdd6e8;
+    --me-row: #ffe9d4; --hover-tint: #eef3ff; --hatch-a: #f0f3f9; --hatch-b: #e6ebf3; --dim: #a9b2c6; --past: #f4f6fb;
+}
+html.dark[data-pal="blue"] {
+    --purple: #1d4ed8; --yellow: #ff8a1f; --lilac: #7aa2ff; --ptext: #93b4ff; --me-row: #3a2a19; --hover-tint: #1f2a4a;
+}
+
+html[data-pal="green"]:not(.dark) {
+    --purple: #0e7a4f; --yellow: #c8f169; --lilac: #3fbf86; --pitch: #ebf3ee; --rule: #cadccf;
+    --me-row: #f1fbd6; --hover-tint: #e8f5ee; --hatch-a: #eef4f0; --hatch-b: #e4ece6; --dim: #a6b8ac; --past: #f2f8f4;
+}
+html.dark[data-pal="green"] {
+    --purple: #0e7a4f; --yellow: #c8f169; --lilac: #4fd39a; --ptext: #6fdca8; --me-row: #2c3519; --hover-tint: #1a3228;
+}
+
+html[data-pal="red"]:not(.dark) {
+    --purple: #d42a2e; --yellow: #2ec4b6; --lilac: #ff8f91; --pitch: #faf4f4; --rule: #e6d3d3;
+    --me-row: #d6f4f0; --hover-tint: #fdeeee; --hatch-a: #f8f1f1; --hatch-b: #efe6e6; --dim: #c4b1b1; --past: #fbf5f5;
+}
+html.dark[data-pal="red"] {
+    --purple: #d42a2e; --yellow: #2ec4b6; --lilac: #ff8f91; --ptext: #ff9c9e; --me-row: #17322f; --hover-tint: #3a2022;
+}
+
+/* teal / coral ("Lagoon") */
+html[data-pal="teal"]:not(.dark) {
+    --purple: #0f766e; --yellow: #ff8a65; --lilac: #4fb7ad; --pitch: #eaf4f3; --rule: #c9dedb;
+    --me-row: #ffe6dc; --hover-tint: #e6f4f2; --hatch-a: #eef5f4; --hatch-b: #e3edeb; --dim: #a3b9b6; --past: #f2f8f7;
+}
+html.dark[data-pal="teal"] {
+    --purple: #0f766e; --yellow: #ff8a65; --lilac: #4fd1c5; --ptext: #6fdccf; --me-row: #3a251c; --hover-tint: #183331;
+}
+
+/* magenta / mint ("Flamingo") */
+html[data-pal="magenta"]:not(.dark) {
+    --purple: #be185d; --yellow: #7ef0c0; --lilac: #f472b6; --pitch: #f9f0f4; --rule: #e8d0dc;
+    --me-row: #dcfbee; --hover-tint: #fceef4; --hatch-a: #f8f0f4; --hatch-b: #efe4ea; --dim: #c6aebb; --past: #fbf5f8;
+}
+html.dark[data-pal="magenta"] {
+    --purple: #be185d; --yellow: #7ef0c0; --lilac: #f472b6; --ptext: #ff8fc3; --me-row: #173a2e; --hover-tint: #3a1d2b;
+}
+
+/* orange / sky ("Blaze") */
+html[data-pal="orange"]:not(.dark) {
+    --purple: #c2410c; --yellow: #8fd3ff; --lilac: #fb923c; --pitch: #fbf3ee; --rule: #ead7cc;
+    --me-row: #dff1ff; --hover-tint: #fdf0e8; --hatch-a: #f9f2ed; --hatch-b: #f0e6df; --dim: #c8b4a8; --past: #fcf7f3;
+}
+html.dark[data-pal="orange"] {
+    --purple: #c2410c; --yellow: #8fd3ff; --lilac: #fb923c; --ptext: #ffa070; --me-row: #16303f; --hover-tint: #3a2418;
+}
+
+/* navy / gold ("Midnight") */
+html[data-pal="navy"]:not(.dark) {
+    --purple: #1b2a6b; --yellow: #f0b400; --lilac: #6b7fd6; --pitch: #edeff6; --rule: #cfd4e6;
+    --me-row: #fff0c2; --hover-tint: #eceffa; --hatch-a: #f0f2f8; --hatch-b: #e5e8f1; --dim: #a8aec6; --past: #f4f5fa;
+}
+html.dark[data-pal="navy"] {
+    --purple: #2f48b0; --yellow: #f0b400; --lilac: #8c9cf0; --ptext: #a9b6ff; --me-row: #3a3115; --hover-tint: #1e2547;
+}
+
+
+/* == 4. Base elements ===================================================== */
+
+/* always keep room for the scrollbar, so pages don't shift sideways
+   when you go from a short page (no scrollbar) to a long one */
+html { overflow-y: scroll; }
+
+/* scrollbar in the theme: page-coloured track, main-colour thumb with an ink
+   outline. Follows the kit and dark mode. */
+/* the scrollbar starts below the header: its top 64px stay dark and continue the
+   (sticky) header bar, so the bar reaches the window's rounded corner instead of
+   ending in a square cut */
+::-webkit-scrollbar { width: 14px; height: 14px; background: var(--nav); }
+::-webkit-scrollbar-track {
+    margin-top: 64px;
+    background: var(--pitch);       /* no edge line: on pages that don't scroll it just looks like page */
+}
+::-webkit-scrollbar-thumb { background: var(--purple); border: 2px solid var(--bd); }
+::-webkit-scrollbar-thumb:hover { background: var(--yellow); }
+::-webkit-scrollbar-corner { background: var(--pitch); }
+/* Firefox has no ::-webkit-scrollbar, only colours */
+@supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: var(--purple) var(--pitch); }
+}
+
+body {
+    font-family: var(--lg-body);
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--ink);
+    background: var(--pitch);
+}
+
+a { color: var(--ptext); font-weight: 700; }
+
+::selection { background: var(--yellow); color: var(--on-y); }
+
+
+/* == 5. Brand / logo / badge ============================================== */
+/* The brand only sits on dark backgrounds (header bar, purple auth page). */
+
+.brand {
+    font: 400 18px var(--lg-display);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #fff;
+    transform: skewX(-12deg);
+    white-space: nowrap;
+}
+
+/* accent-coloured square with the little house cut out in the bar colour */
+.brand__logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 0;
+    background: var(--yellow);
+}
+.brand__logo::before { background: var(--nav); }
+
+/* HOUSEMATES wordmark: the HTML still says the placeholder "Web_name", so the
+   text is hidden (font-size: 0) and the two-tone wordmark is drawn instead:
+   white "HOUSE" + accent-coloured "MATES", joined, like the trailer + posters.
+   Screen readers still read the link (aria-label on the link is not needed:
+   the visible wordmark is real text in the pseudo-elements). */
+.brand {
+    font-size: 0;
+    gap: 0;
+}
+.brand::before,
+.brand::after {
+    font: 400 20px var(--lg-display);
+    letter-spacing: .5px;
+}
+.brand::before { content: "House"; color: #fff; margin-left: 10px; order: 2; }
+.brand::after { content: "mates"; color: var(--yellow); order: 3; }
+.brand__logo { order: 1; }
+.auth .brand::before,
+.auth .brand::after { font-size: 28px; }
+/* "Admin" tag next to the brand */
+.badge {
+    padding: 3px 7px;
+    border: 0;
+    border-radius: 0;
+    background: var(--yellow);
+    color: var(--on-y);
+    font: 800 10px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    transform: skewX(-12deg);
+}
+
+
+/* == 6. Header + top nav (desktop) ======================================== */
+
+/* include.js loads header.html a moment after the page opens. Reserve its
+   space (with the bar colour already there) so the page doesn't jump down
+   when the header arrives. */
+#header { min-height: 64px; background: var(--nav); }
+
+/* the top bar stays at the top while you scroll (its colour continues into the scrollbar) */
+#header { position: sticky; top: 0; z-index: 50; }
+/* smooth page changes: the browser cross-fades between pages of the site,
+   and the header bar stays put while only the content fades.
+   (Chrome / Edge / Safari; other browsers just switch pages as before.) */
+@view-transition { navigation: auto; }
+#header { view-transition-name: site-header; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .18s; }
+
+/* light <-> dark switch: the new theme spreads out in a circle from the button
+   (js/theme.js grows the circle; the whole page, header included, is one picture here) */
+html.theme-anim #header { view-transition-name: none; }
+html.theme-anim::view-transition-old(root),
+html.theme-anim::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+.site-header {
+    height: auto;
+    min-height: 64px;
+    padding: 10px 32px;
+    background: var(--nav);
+    color: #fff;
+    border-bottom: 0;
+}
+html.dark .site-header { box-shadow: 0 1px 0 #2a2938; }
+
+.site-header nav { gap: 4px; }
+
+/* nav tab: skewed block, uppercase */
+.site-header nav a {
+    color: var(--nav-text);
+    font: 700 13px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    padding: 6px 11px;
+    border-bottom: 0;
+    transform: skewX(-15deg);
+    transition: color .2s;
+}
+.site-header nav a:hover { color: var(--yellow); }
+
+/* current page: main colour block with an accent hard shadow */
+.site-header nav a.active {
+    color: #fff;
+    font-weight: 700;
+    background: var(--purple);
+    box-shadow: 4px 4px 0 var(--yellow);
+}
+
+.site-header nav a:focus-visible,
+.profile-link:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+
+/* == 7. Theme buttons + profile link + avatar ============================= */
+
+/* right-hand group of the header. It takes over the "push to the end"
+   role that the base CSS gives to .profile-link */
+.site-header__right {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.theme-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    flex: none;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transform: skewX(-12deg);
+    border-radius: 0;
+}
+.theme-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+/* colour cycler: a skewed square split diagonally in main / accent colour.
+   It updates by itself because it reads the palette variables. */
+.theme-btn--pal {
+    border: 2px solid #f1f0f8;
+    background: linear-gradient(135deg, var(--purple) 0 50%, var(--yellow) 50% 100%);
+}
+
+/* dark-mode toggle: outlined in the accent colour */
+.theme-btn--dark {
+    border: 2px solid var(--yellow);
+    background: transparent;
+    color: var(--yellow);
+}
+.theme-btn--dark:hover,
+.theme-btn--dark[aria-pressed="true"] {
+    background: var(--yellow);
+    color: var(--on-y);
+}
+
+/* the icon: a span painted in currentColor and cut out with an SVG mask.
+   Moon while light mode is on, sun while dark mode is on. */
+.theme-btn__moon {
+    width: 16px;
+    height: 16px;
+    display: block;
+    background: currentColor;
+    transform: skewX(12deg);       /* undo the button's skew */
+    -webkit-mask: var(--icon-moon) center / contain no-repeat;
+            mask: var(--icon-moon) center / contain no-repeat;
+}
+.theme-btn--dark[aria-pressed="true"] .theme-btn__moon {
+    -webkit-mask-image: var(--icon-sun);
+            mask-image: var(--icon-sun);
+}
+
+:root {
+    --icon-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/%3E%3C/svg%3E");
+    --icon-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23000'/%3E%3Cpath d='M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8'/%3E%3C/svg%3E");
+}
+
+/* profile link: accent text + skewed avatar */
+.profile-link {
+    justify-self: auto;            /* .site-header__right does this now */
+    color: var(--yellow);
+    font: 800 13px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: 0;
+}
+.profile-link:hover,
+.profile-link.active { color: #fff; font-weight: 800; }
+
+.avatar {
+    border-radius: 0;
+    background: var(--purple);
+    border: 2px solid var(--yellow);
+    color: #fff;
+    font: 400 12px var(--lg-display);
+    transform: skewX(-12deg);
+}
+.profile-link.active .avatar {
+    background: var(--yellow);
+    color: var(--on-y);
+}
+/* The header avatar is hidden: next to the theme buttons it looked like
+   another colour swatch. The "Profile" label is shown on every screen size. */
+.site-header .avatar { display: none; }
+.site-header .profile-link span:not(.avatar) { display: inline; }
+
+
+/* == 8. Page layout + headings ============================================ */
+
+.page-head { align-items: flex-end; margin-bottom: 28px; }
+
+.page-title {
+    font: 400 clamp(26px, 4vw, 38px) var(--lg-display);
+    text-transform: uppercase;
+    letter-spacing: -.01em;
+    line-height: 1;
+}
+
+.page-subtitle { margin-top: 8px; color: var(--grey); font-weight: 600; }
+
+.section-title {
+    font: 800 15px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin: 36px 0 14px;
+}
+
+.breadcrumb {
+    font: 800 12px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--grey);
+}
+.breadcrumb a { color: var(--ptext); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+/* skewed buttons + hard shadows need a bit more air */
+.actions { gap: 18px; align-items: center; }
+.btn-pair { gap: 12px; }
+
+.grid-2,
+.grid-main-side { gap: 28px; }
+.stack { gap: 24px; }
+
+.empty { color: var(--grey); font-weight: 600; }
+
+
+/* == 9. Cards + stat cards ================================================ */
+
+.card {
+    background: var(--paper);
+    border: 2px solid var(--bd);
+    border-radius: 0;
+    box-shadow: 6px 6px 0 var(--sh);
+    padding: 20px 22px;
+    min-width: 0;
+}
+
+.card__title {
+    font: 800 13px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: 8px;
+}
+
+/* .card--muted holds a single number (Streak / Points). It becomes a
+   slanted "score board" block: first one in the main colour, the next
+   one in the accent colour. */
+.card--muted {
+    background: var(--purple);
+    color: #fff;
+    transform: skewX(-4deg);
+    padding: 14px 16px;
+}
+.card--muted + .card--muted {
+    background: var(--yellow);
+    color: var(--on-y);
+}
+
+.stats { gap: 20px; }
+
+.stat__label {
+    font: 800 11px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: inherit;
+}
+
+.stat__value {
+    font: 400 34px var(--lg-display);
+    line-height: 1.05;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+}
+/* the streak keeps its number only, no fire emoji (like the prototypes) */
+.stat__value > span[aria-hidden="true"] { display: none; }
+
+/* streak bar: 8 little slanted squares, filled ones in the accent colour (js/theme.js) */
+.streak-bar { display: flex; gap: 5px; margin-top: 8px; }
+.streak-bar i {
+    width: 16px;
+    height: 7px;
+    background: rgba(255, 255, 255, .28);
+    transform: skewX(-12deg);
+}
+.streak-bar i.on { background: var(--yellow); }
+
+
+/* == 10. Lists ============================================================ */
+
+.list__item {
+    padding: 11px 0;
+    border-bottom: 2px dashed var(--rule);
+}
+
+.list__title { font-weight: 700; }
+.list__meta { font-size: 12.5px; color: var(--grey); font-weight: 600; }
+
+/* "Room 1", "Room 2" sub-headings on Smart devices */
+.list-group-title {
+    font: 800 11px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--ptext);
+    margin: 14px 0 2px;
+}
+
+
+/* == 11. Buttons ========================================================== */
+/* Based on the Uiverse "cold-bat-89" button: skewed block, hard 6px shadow,
+   shadow grows and turns accent-coloured on hover.
+   The skewed shape is drawn by ::before so the label itself stays upright.
+   Each variant only sets the four --btn-* variables. */
+
+.btn {
+    --btn-bg: var(--paper);
+    --btn-fg: var(--ink);
+    --btn-bd: var(--bd);
+    --btn-sh: 6px 6px 0 var(--sh);
+    --btn-sh-hover: 8px 8px 0 var(--yellow);
+
+    position: relative;
+    isolation: isolate;            /* keeps ::before behind the text only */
+    min-height: 40px;
+    padding: 0 22px;
+    font: 800 14px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--btn-fg);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--btn-bg);
+    border: 2px solid var(--btn-bd);
+    box-shadow: var(--btn-sh);
+    transform: skewX(-15deg);
+    transition: box-shadow 1s;
+}
+
+.btn:hover { background: transparent; }
+.btn:hover::before { box-shadow: var(--btn-sh-hover); transition: box-shadow .5s; }
+
+/* focus: outline drawn on the slanted shape */
+.btn:focus-visible { outline: none; }
+.btn:focus-visible::before { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* primary: main colour, white label */
+.btn--primary {
+    --btn-bg: var(--purple);
+    --btn-fg: #fff;
+    --btn-bd: var(--purple);
+    --btn-sh-hover: 10px 10px 0 var(--yellow);
+    border-color: transparent;
+}
+.btn--primary:hover { background: transparent; }
+
+/* danger: outlined, red label, red hover shadow */
+.btn--danger {
+    --btn-fg: var(--danger);
+    --btn-bd: var(--danger);
+    --btn-sh-hover: 8px 8px 0 var(--danger);
+    border-color: transparent;
+}
+.btn--danger:hover { background: transparent; }
+
+/* small */
+.btn--sm {
+    --btn-sh: 4px 4px 0 var(--sh);
+    --btn-sh-hover: 6px 6px 0 var(--yellow);
+    min-height: 30px;
+    padding: 0 14px;
+    font-size: 12px;
+}
+.btn--danger.btn--sm { --btn-sh-hover: 6px 6px 0 var(--danger); }
+
+/* small action buttons inside a list (e.g. "Done" on My space) get the main
+   colour, like in the prototypes: the plain white ones looked washed out */
+.list__item .btn--sm:not(.btn--danger) {
+    --btn-bg: var(--purple);
+    --btn-fg: #fff;
+    --btn-bd: var(--purple);
+}
+
+
+/* == 12. Forms ============================================================ */
+
+.form-title {
+    font: 400 clamp(24px, 3.4vw, 30px) var(--lg-display);
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 10px;
+}
+
+.form-intro { color: var(--grey); font-weight: 600; }
+
+.form-row { gap: 8px 16px; grid-template-columns: 150px minmax(0, 1fr); }
+
+.form-row label {
+    font: 800 12px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+.form-row--top label { padding-top: 11px; }
+
+.input {
+    min-height: 42px;
+    padding: 9px 11px;
+    font: 500 15px var(--lg-body);
+    color: var(--ink);
+    background: var(--input-bg);
+    border: 2px solid var(--bd);
+    border-radius: 0;
+    transition: box-shadow .2s;
+}
+
+/* focus: hard shadow in the main colour instead of a glow */
+.input:focus,
+.input:focus-visible {
+    border-color: var(--bd);
+    outline: none;
+    box-shadow: 5px 5px 0 var(--purple);
+}
+
+/* read-only (filled in by JS): striped "locked" look */
+.input[readonly],
+.input:disabled {
+    background: repeating-linear-gradient(-45deg, var(--hatch-a) 0 6px, var(--hatch-b) 6px 12px);
+    color: var(--grey);
+    border-color: var(--rule);
+}
+.input[readonly]:focus { box-shadow: none; }
+
+textarea.input { min-height: 90px; }
+
+/* small number box (temperature) */
+.input--sm {
+    width: 80px;
+    min-height: 34px;
+    padding: 4px 8px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.unit-input { color: var(--grey); font-weight: 700; }
+
+/* − value + stepper around temperatures (buttons added by js/theme.js) */
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.stepper .input--sm {
+    width: 4.2em;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+    font: 800 15px var(--lg-body);
+    color: var(--ink);
+    -moz-appearance: textfield;
+}
+.stepper .input--sm::-webkit-inner-spin-button,
+.stepper .input--sm::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper__btn {
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--bd);
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 18px/1 var(--lg-display);
+    transform: skewX(-12deg);
+    cursor: pointer;
+    transition: box-shadow .5s;
+}
+.stepper__btn:hover { box-shadow: 4px 4px 0 var(--yellow); transition: box-shadow .15s; }
+.stepper__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.form-divider { border-top: 2px dashed var(--rule); }
+
+.form-hint { color: var(--grey); font-weight: 600; font-size: 12.5px; }
+
+.form-error {
+    color: var(--danger);
+    background: var(--danger-soft);
+    border: 2px solid var(--danger);
+    border-radius: 0;
+    font-weight: 700;
+}
+
+.form-footer { gap: 18px; }
+
+
+/* == 13. Switch (toggle) ================================================== */
+/* Skewed rectangle. Track is 46x24 with a 2px border (inner 42x20),
+   the knob is 16x16, so it sits 2px from every inner edge in both states:
+   off -> left 2px, on -> 42 - 16 - 2 = 24px. */
+
+.switch__track {
+    width: 46px;
+    height: 24px;
+    border-radius: 0;
+    background: var(--rule);
+    border: 2px solid var(--bd);
+    transform: skewX(-15deg);
+    transition: background .2s;
+}
+
+.switch__track::after {
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 0;
+    background: var(--paper);
+    border: 2px solid var(--bd);
+    box-shadow: none;
+    transition: transform .2s, background .2s;
+}
+
+.switch input:checked + .switch__track { background: var(--purple); }
+.switch input:checked + .switch__track::after {
+    transform: translateX(22px);
+    background: var(--yellow);
+}
+
+.switch input:focus-visible + .switch__track {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+
+/* == 14. Tables =========================================================== */
+
+.table-wrap {
+    background: var(--paper);
+    border: 2px solid var(--bd);
+    border-radius: 0;
+    box-shadow: 6px 6px 0 var(--sh);
+}
+
+.table { font-size: 14px; }
+
+/* header row in the bar colour, like a league table */
+.table th {
+    background: var(--nav);
+    color: #fff;
+    font: 800 11px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    padding: 11px 14px;
+    border-bottom: 0;
+}
+
+.table td {
+    padding: 11px 14px;
+    border-bottom: 2px dashed var(--rule);
+}
+
+.table--clickable tbody tr:hover td { background: var(--hover-tint); }
+.table--clickable tbody tr:hover { background: transparent; }
+
+.table a.row-link { color: var(--ink); font-weight: 800; }
+.table a.row-link:hover { color: var(--ptext); }
+
+
+/* == 15. Pills (status chips) ============================================= */
+
+.pill {
+    padding: 3px 9px;
+    border: 2px solid var(--bd);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 800 11px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    transform: skewX(-12deg);
+}
+
+.pill--done     { background: var(--purple); border-color: var(--purple); color: #fff; }
+.pill--pending  { background: var(--yellow); color: var(--on-y); }
+.pill--declined { background: var(--nav); border-color: var(--nav); color: var(--yellow); }
+html.dark .pill--declined { background: var(--danger); border-color: var(--danger); color: var(--on-y); }
+
+
+/* == 16. Banner =========================================================== */
+/* Accent-coloured strip with a hazard-tape edge on the left. */
+
+.banner {
+    position: relative;
+    overflow: hidden;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding: 12px 18px 12px 36px;
+    background: var(--yellow);
+    color: var(--on-y);
+    border: 2px solid var(--bd);
+    border-radius: 0;
+    box-shadow: 6px 6px 0 var(--sh);
+    font-weight: 700;
+}
+
+.banner::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 18px;
+    background: repeating-linear-gradient(-45deg, var(--nav) 0 6px, var(--yellow) 6px 12px);
+}
+
+.banner__title {
+    font: 800 13px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+}
+
+.banner__text { color: var(--on-y); font-weight: 600; min-width: 200px; }
+
+/* the "Review" button on a yellow strip: paper block with an ink shadow */
+.banner .btn { --btn-bg: #fff; --btn-fg: #0d0d12; --btn-bd: #0d0d12; --btn-sh: 4px 4px 0 #0d0d12; --btn-sh-hover: 6px 6px 0 #0d0d12; }
+
+
+/* == 17. Calendar + legend ================================================ */
+
+.calendar {
+    border: 2px solid var(--bd);
+    border-radius: 0;
+    font-size: 12px;
+}
+
+.calendar__head,
+.calendar__week,
+.calendar__cell {
+    border-right: 2px solid var(--rule);
+    border-bottom: 2px solid var(--rule);
+}
+
+.calendar__head {
+    background: var(--nav);
+    color: #fff;
+    border-color: var(--nav);
+    font: 800 11px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    padding: 8px 6px;
+}
+
+.calendar__week {
+    background: var(--past);
+    color: var(--grey);
+    font: 800 11px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.calendar__cell { padding: 5px 6px; }
+
+/* event chips, one colour per housemate (legend uses the same order) */
+.calendar__event {
+    margin: 0 2px 4px;
+    padding: 2px 7px;
+    border-radius: 0;
+    font: 800 11px var(--lg-body);
+    transform: skewX(-12deg);
+    background: var(--yellow);
+    color: var(--on-y);
+}
+.calendar__event--2 { background: var(--purple); color: #fff; }
+.calendar__event--3 { background: var(--nav); color: #fff; }
+.calendar__event--4 { background: var(--lilac); color: var(--on-y); }
+html.dark .calendar__event--3 { background: var(--ink); color: var(--on-y); }
+
+.legend {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 14px;
+}
+
+.legend i {
+    width: 12px;
+    height: 12px;
+    border-radius: 0;
+    transform: skewX(-15deg);
+    background: var(--yellow);
+}
+.legend i.c2 { background: var(--purple); }
+.legend i.c3 { background: var(--nav); }
+.legend i.c4 { background: var(--lilac); }
+html.dark .legend i.c3 { background: var(--ink); }
+
+
+/* == 18. Energy chart + segmented control ================================= */
+
+.energy__summary { color: var(--grey); font-weight: 600; align-items: baseline; }
+.energy__summary strong {
+    color: var(--ink);
+    font: 400 30px var(--lg-display);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.segmented { gap: 8px; flex-wrap: wrap; }
+
+.segmented button {
+    min-height: 30px;
+    padding: 0 12px;
+    font: 800 12px var(--lg-body);
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--bd);
+    border-radius: 0;
+    transform: skewX(-12deg);
+}
+.segmented button:hover { background: var(--hover-tint); }
+
+.segmented button[aria-pressed="true"] {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
+}
+.segmented button:focus-visible { outline: 3px solid var(--focus); }
+
+.chart .axis { stroke: var(--ink); stroke-width: 2; }
+.chart .grid { stroke: var(--rule); stroke-width: 2; stroke-dasharray: 6 5; }
+.chart .line { stroke: var(--chart-line); stroke-width: 3; }
+.chart .area { fill: var(--purple); opacity: .16; }
+.chart text { fill: var(--grey); font: 700 12px var(--lg-body); }
+
+
+/* == 19. Auth pages (login / new password) ================================ */
+/* Main-colour field with an accent stripe and a thin bar-colour stripe. */
+
+.auth {
+    position: relative;
+    overflow: hidden;
+    background: var(--purple);
+    gap: 22px;
+    padding: 48px 16px;
+}
+
+.auth::before,
+.auth::after {
+    content: "";
+    position: absolute;
+    left: -20%;
+    width: 140%;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+.auth::before { height: 120px; top: 62%; background: var(--yellow); }
+.auth::after  { height: 22px; top: calc(62% + 140px); background: var(--nav); }
+
+/* brand and card sit above the stripes */
+.auth > * { position: relative; z-index: 1; }
+
+.auth .brand { font-size: 0; }      /* wordmark size: see section 5 */
+
+.auth .card {
+    max-width: 460px;
+    padding: 24px 24px 28px;
+    box-shadow: 10px 10px 0 var(--sh);
+}
+html.dark .auth .card { box-shadow: 10px 10px 0 #000; }
+
+/* labels above inputs on the small auth card */
+.auth .form-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+
+
+/* == 20. Message card (chore submitted) =================================== */
+
+.message-card { max-width: 540px; padding: 32px 26px; }
+
+.message-card__icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 0;
+    background: var(--purple);
+    color: #fff;
+    border: 2px solid var(--bd);
+    box-shadow: 5px 5px 0 var(--yellow);
+    transform: skewX(-10deg);
+    font: 400 28px var(--lg-display);
+}
+
+.message-card h1 {
+    font: 400 28px var(--lg-display);
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 10px;
+}
+
+.message-card p { color: var(--grey); font-weight: 600; }
+
+
+/* == 21. Profile ========================================================== */
+
+.avatar--lg {
+    width: 88px;
+    height: 88px;
+    font-size: 30px;
+    border: 3px solid var(--bd);
+    box-shadow: 6px 6px 0 var(--yellow);
+    transform: skewX(-8deg);
+}
+
+.profile-head {
+    gap: 22px;
+    flex-wrap: wrap;
+    border-bottom: 2px dashed var(--rule);
+}
+
+.profile-head__name {
+    font: 400 28px var(--lg-display);
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.profile-head__email { margin-top: 6px; color: var(--grey); font-weight: 600; overflow-wrap: anywhere; }
+
+.details div {
+    padding: 9px 0;
+    border-bottom: 2px dashed var(--rule);
+    font-size: 14.5px;
+}
+
+.details dt {
+    color: var(--ink);
+    font: 800 12px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    align-self: center;
+}
+
+.details dd { font-weight: 600; }
+
+.profile-footer { border-top: 2px dashed var(--rule); gap: 18px; }
+
+
+/* == 21b. Kit shop + point chips ========================================== */
+
+/* points wallet in the header: yellow tag that opens the Kit shop */
+.wallet-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 10px;
+    background: var(--yellow);
+    color: var(--on-y);
+    font: 400 12px var(--lg-display);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transform: skewX(-12deg);
+    white-space: nowrap;
+    transition: box-shadow .5s;
+}
+.wallet-link:hover { box-shadow: 4px 4px 0 var(--purple); transition: box-shadow .15s; color: var(--on-y); }
+.wallet-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.wallet-link::after { content: "\00a0pts"; }
+@media (max-width: 760px) {
+    .wallet-link { min-height: 32px; padding: 0 8px; font-size: 12px; }
+    .wallet-link::after { content: ""; }                    /* phone: just the number */
+    .site-header .theme-btn { width: 34px; height: 34px; }
+    .site-header__right { gap: 8px; }
+    .site-header .brand::before, .site-header .brand::after { font-size: 15px; }
+}
+
+/* wallet scoreboard next to the title (accent colour, like the Points card) */
+.shop-wallet { background: var(--yellow); color: var(--on-y); min-width: 200px; }
+
+.kits {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 24px;
+    margin-top: 8px;
+}
+.kit {
+    background: var(--paper);
+    border: 2px solid var(--bd);
+    box-shadow: 6px 6px 0 var(--sh);
+    padding: 14px 16px 16px;
+    display: grid;
+    gap: 4px;
+}
+.kit--on { box-shadow: 6px 6px 0 var(--purple); }
+html.dark .kit--on { box-shadow: 6px 6px 0 var(--yellow); }
+
+/* the swatch always shows the kit's own two colours */
+.kit__swatch {
+    display: flex;
+    height: 58px;
+    margin: 0 8px 10px;
+    border: 2px solid #0d0d12;
+    transform: skewX(-12deg);
+    overflow: hidden;
+}
+.kit__swatch i { flex: 1; }
+.kit__swatch i + i { flex: .55; border-left: 2px solid #0d0d12; }
+.kit__name { font: 400 18px var(--lg-display); text-transform: uppercase; }
+.kit__foot { display: flex; align-items: center; gap: 12px; margin-top: 10px; min-height: 32px; }
+.kit__price, .pts {
+    display: inline-block;
+    padding: 1px 6px;
+    background: var(--yellow);
+    color: var(--on-y);
+    font: 800 11px var(--lg-body);
+    transform: skewX(-12deg);
+    white-space: nowrap;
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* "Buy this kit?" box */
+.buy-dialog {
+    width: min(360px, calc(100vw - 32px));
+    padding: 20px 22px 22px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--bd);
+    box-shadow: 8px 8px 0 var(--yellow);
+}
+.buy-dialog::backdrop { background: rgba(13, 13, 18, .55); }
+.buy-dialog[open] { animation: buy-pop .2s cubic-bezier(.2, .9, .3, 1.3); }
+@keyframes buy-pop { from { transform: scale(.9); opacity: 0; } }
+.buy-dialog .kit__swatch { margin: 0 8px 14px; }
+.buy-dialog__title { font: 400 22px var(--lg-display); text-transform: uppercase; margin: 0 0 6px; }
+.buy-dialog__text { font-weight: 600; margin: 0 0 18px; }
+.buy-dialog__actions { display: flex; justify-content: flex-end; gap: 12px; }
+@media (prefers-reduced-motion: reduce) { .buy-dialog[open] { animation: none; } }
+
+/* "+10" points chip used in chore lists */
+.pts { margin-left: 6px; }
+
+/* housemate colour square in tables (same colours as the calendar legend) */
+.who {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    vertical-align: -1px;
+    background: var(--yellow);
+    transform: skewX(-12deg);
+}
+.who.c2 { background: var(--purple); }
+.who.c3 { background: var(--nav); outline: 1px solid var(--rule); }
+.who.c4 { background: var(--lilac); }
+
+
+/* == 22. Responsive: tablet (<= 960px) ==================================== */
+
+@media (max-width: 960px) {
+    .site-header { padding: 10px 20px; gap: 12px; }
+    .site-header nav a { padding: 6px 8px; font-size: 12px; letter-spacing: .05em; }
+    .site-header__right { gap: 12px; }
+    .profile-link span:not(.avatar) { display: none; }   /* avatar only */
+}
+
+
+/* == 23. Responsive: phone (<= 760px) ===================================== */
+/* Top bar keeps brand + theme buttons + avatar.
+   The nav turns into a fixed tab bar at the bottom of the screen. */
+
+@media (max-width: 760px) {
+    /* --- top bar --- */
+    #header { min-height: 60px; }   /* reserved space = phone header height */
+    .site-header {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "brand profile";
+        min-height: 60px;
+        padding: max(10px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+        row-gap: 0;
+    }
+    .site-header__left { min-width: 0; }
+    .site-header__right { grid-area: profile; gap: 12px; }
+    .profile-link { grid-area: auto; }
+    .brand::before, .brand::after { font-size: 17px; }
+    /* phone: drop the house icon so the full HOUSEMATES wordmark fits next to the buttons */
+    .site-header .brand__logo { display: none; }
+    .site-header .brand::before { margin-left: 0; }
+
+    /* bigger touch targets for the header buttons */
+    .theme-btn { width: 40px; height: 40px; }
+    .profile-link { min-height: 40px; }
+    .avatar:not(.avatar--lg) { width: 36px; height: 36px; }
+
+    /* --- bottom tab bar --- */
+    .site-header nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 100;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 160px);   /* equal tabs, capped so the */
+        justify-content: center;               /* admin's single tab isn't huge */
+        gap: 4px;
+        overflow: visible;
+        padding: 8px max(6px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
+        background: var(--nav);
+        box-shadow: 0 -2px 0 var(--sh);
+    }
+    html.dark .site-header nav { box-shadow: 0 -1px 0 #2a2938; }
+
+    .site-header nav a {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        place-items: center;
+        min-height: 44px;
+        padding: 4px 4px;
+        transform: none;            /* the tab itself is upright ...      */
+        font: 800 10px var(--lg-body);
+        letter-spacing: .08em;
+        line-height: 1.15;
+        text-align: center;
+        white-space: normal;
+        color: var(--nav-text);
+    }
+
+    /* ... and the active tab gets a skewed block behind its label */
+    .site-header nav a.active {
+        color: #fff;
+        background: transparent;
+        box-shadow: none;
+    }
+    .site-header nav a.active::before {
+        content: "";
+        position: absolute;
+        inset: 0 4px;
+        z-index: -1;
+        background: var(--purple);
+        transform: skewX(-15deg);
+        box-shadow: 3px 3px 0 var(--yellow);
+    }
+
+    /* keep page content clear of the fixed tab bar */
+    #header ~ main {
+        padding-bottom: calc(var(--tabbar-h) + 32px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* --- layout --- */
+    .page { padding-left: 16px; padding-right: 16px; }
+    .page-head { align-items: stretch; gap: 14px; }
+    .card { padding: 16px; }
+
+    /* --- touch targets >= 40px --- */
+    .btn { min-height: 44px; }
+    .btn--sm { min-height: 40px; padding: 0 16px; }
+    .input { min-height: 44px; }
+    .input--sm { min-height: 40px; }
+    .segmented button { min-height: 40px; padding: 0 14px; }
+    .switch { padding: 8px 4px; }   /* the hidden input covers this whole area */
+    .list__item { min-height: 52px; }
+
+    /* --- forms: full width fields, stretched buttons --- */
+    .form-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .form-row--top label { padding-top: 0; }
+    form .actions .btn,
+    .message-card .actions .btn { flex: 1 1 auto; }
+    .form-footer { flex-wrap: wrap; }
+
+    /* --- tables: scroll sideways inside their frame --- */
+    .table-wrap { -webkit-overflow-scrolling: touch; }
+    .table { min-width: 540px; }
+    .table th,
+    .table td { padding: 10px 12px; }
+
+    /* --- stats keep 2 columns, a bit smaller --- */
+    .stat__value { font-size: 28px; }
+
+    /* --- calendar: narrower label column, smaller chips --- */
+    .calendar { grid-template-columns: 40px repeat(7, minmax(0, 1fr)); }
+    .calendar__head { padding: 6px 2px; font-size: 9px; letter-spacing: .04em; }
+    .calendar__week { padding: 6px 3px; font-size: 9px; letter-spacing: 0; }
+    .calendar__cell { padding: 3px 2px; }
+    .calendar__event { margin: 0 1px 3px; padding: 1px 3px; font-size: 9px; }
+
+    /* --- chart: SVG text scales down with the viewBox, so bump it up --- */
+    .chart text { font-size: 16px; }
+    .chart--wide text { font-size: 21px; }
+    .chart--wide .line { stroke-width: 5; }
+
+    /* --- auth --- */
+    .auth .card { padding: 20px 18px 24px; box-shadow: 8px 8px 0 var(--sh); }
+
+    /* --- profile --- */
+    .profile-head .btn { align-self: flex-start; }
+}
+
+
+/* == 24. Reduced motion =================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    @view-transition { navigation: none; }
+}
+
+
+/* == 25. Cel-shaded dark mode ============================================= */
+/* The first dark mode used black borders and black shadows on dark cards,
+   so the hard "comic" outlines disappeared. This version keeps the cel-shaded
+   look in the dark: light ink outlines, shadows in the team colours, flat
+   colour fills and a faint halftone dot pattern on the page.
+   It only overrides the dark tokens above, so light mode is unchanged. */
+
+html.dark {
+    --pitch: #12111b;              /* page */
+    --paper: #1e1c2c;              /* cards */
+    --input-bg: #161522;
+    --bd: #000000;                 /* outlines stay black, like ink lines */
+    --sh: var(--purple);           /* hard shadows: main colour */
+    --rule: #4a4766;               /* dashed row dividers */
+    --hatch-a: #1a1927;
+    --hatch-b: #24223a;
+}
+
+/* Halftone dots behind everything, like a printed comic */
+html.dark body {
+    background-color: var(--pitch);
+    background-image: radial-gradient(rgba(241, 240, 248, .07) 1.1px, transparent 1.6px);
+    background-size: 14px 14px;
+}
+
+/* Top bar and phone tab bar: a hard line in the team colour */
+html.dark .site-header { box-shadow: 0 2px 0 var(--sh); }
+@media (max-width: 760px) {
+    html.dark .site-header nav { box-shadow: 0 -2px 0 var(--sh); }
+}
+
+/* Buttons: black outline, hard shadow in the team colour, accent shadow on hover */
+html.dark .btn--primary {
+    --btn-bd: var(--bd);
+    /* the button is the main colour, so its shadow uses the accent */
+    --btn-sh: 6px 6px 0 var(--yellow);
+    --btn-sh-hover: 10px 10px 0 var(--lilac);
+}
+html.dark .btn--primary.btn--sm {
+    --btn-sh: 4px 4px 0 var(--yellow);
+    --btn-sh-hover: 6px 6px 0 var(--lilac);
+}
+
+/* Login / new password card */
+html.dark .auth .card { box-shadow: 10px 10px 0 var(--yellow); }
+
+/* Score blocks (Streak / Points): outlined so they pop off the dark page */
+html.dark .card--muted { border-color: var(--bd); }
+/* Streak block is filled with the main colour, so its shadow uses the accent
+   instead (otherwise block and shadow merge); Points keeps the main colour. */
+html.dark .card--muted:not(.card--muted + .card--muted) { box-shadow: 6px 6px 0 var(--yellow); }
+
+/* Inputs: outlined; focus gets the accent shadow */
+html.dark .input:focus { box-shadow: 5px 5px 0 var(--yellow); }

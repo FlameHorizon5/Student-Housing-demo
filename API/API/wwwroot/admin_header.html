@@ -6,8 +6,15 @@
     <nav aria-label="Main">
         <a href="admin.html" data-section="admin">Home</a>
     </nav>
-    <a class="profile-link" href="profile.html" data-section="profile">
-        <span class="avatar" id="header-avatar" aria-hidden="true"></span>
-        <span>Profile</span>
-    </a>
+    <div class="site-header__right">
+        <a class="wallet-link" href="kit_shop.html" title="Kit shop: spend your points" data-wallet>0</a>
+        <div class="theme-controls" aria-label="Look">
+            <button class="theme-btn theme-btn--pal" type="button" data-theme-action="pal" title="Next colour style" aria-label="Next colour style"></button>
+            <button class="theme-btn theme-btn--dark" type="button" data-theme-action="dark" aria-pressed="false" aria-label="Dark mode"><span class="theme-btn__moon" aria-hidden="true"></span></button>
+        </div>
+        <a class="profile-link" href="profile.html" data-section="profile">
+            <span class="avatar" id="header-avatar" aria-hidden="true"></span>
+            <span>Profile</span>
+        </a>
+    </div>
 </header>

@@ -1,0 +1,333 @@
+/* ==========================================================================
+   LIGHT COLOUR PAGE (light_color.html) - House League look
+   Linked after theme.css. Uses the League tokens from theme.css
+   (--ink, --bd, --sh, --purple = main colour, --yellow = accent colour,
+   --paper, --rule, --grey, --focus, --lg-display / --lg-body), so it follows
+   the colour palettes (html[data-pal]) and both dark modes automatically.
+   ========================================================================== */
+
+.lc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.lc-label,
+.lc-readout__label {
+    display: block;
+    font: 800 12px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--ink);
+}
+.lc-label { margin-bottom: 10px; }
+
+.lc-field { margin-top: 22px; }
+.lc-field:first-of-type { margin-top: 16px; }
+
+.lc-field--row,
+.lc-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+.lc-field--row .lc-label,
+.lc-label-row .lc-label { margin-bottom: 0; }
+.lc-label-row { margin-bottom: 10px; }
+
+/* ---------- Colour wheel ---------- */
+/* Hue goes clockwise from red at the top (conic-gradient); the white radial
+   layer fades out towards the edge, so centre = white (sat 0), edge = full colour. */
+
+.lc-wheel {
+    position: relative;
+    width: min(100%, 340px);
+    aspect-ratio: 1;
+    margin: 14px auto 34px;
+    border-radius: 50%;
+    border: 6px solid var(--bd);
+    background:
+        radial-gradient(closest-side, #fff, rgba(255, 255, 255, 0)),
+        conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+    box-shadow: 10px 10px 0 var(--purple);
+    touch-action: none;            /* dragging must not scroll the page */
+    cursor: crosshair;
+    transition: filter .2s;
+}
+
+/* comic "shine" on the ring */
+.lc-wheel::after {
+    content: "";
+    position: absolute;
+    top: 9%;
+    left: 15%;
+    width: 18%;
+    height: 7%;
+    background: rgba(255, 255, 255, .55);
+    border-radius: 50%;
+    transform: rotate(-40deg);
+    pointer-events: none;
+}
+
+/* the knob: white ring + dark outline, visible on every colour */
+.lc-wheel__knob {
+    position: absolute;
+    z-index: 1;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    box-shadow: 0 0 0 2px #0d0d12, 3px 3px 0 2px #0d0d12;
+    transform: translate(-50%, -50%);
+    cursor: grab;
+    transition: transform .12s;
+}
+.lc-wheel.is-dragging .lc-wheel__knob {
+    cursor: grabbing;
+    transform: translate(-50%, -50%) scale(1.18);
+}
+.lc-wheel__knob:focus { outline: none; }
+.lc-wheel__knob:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+}
+
+.is-off .lc-wheel { filter: grayscale(1) opacity(.5); }
+
+/* ---------- Live preview: cel-shaded bulb ---------- */
+
+.lc-preview {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-top: 18px;
+    border-top: 2px dashed var(--rule);
+}
+
+.lc-bulb {
+    --bulb: #ffd59e;
+    --glow-1: rgba(255, 213, 158, .6);
+    --glow-2: rgba(255, 213, 158, .3);
+    position: relative;
+    flex: none;
+    width: 112px;
+    height: 128px;
+}
+
+/* glass: flat fill, hard inner shadow, hard-edged glow rings (no blur) */
+.lc-bulb__glass {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    width: 64px;
+    height: 64px;
+    margin-left: -32px;
+    border-radius: 50%;
+    background: var(--bulb);
+    border: 2px solid var(--bd);
+    box-shadow:
+        inset -9px -9px 0 rgba(0, 0, 0, .18),
+        0 0 0 9px var(--glow-1),
+        0 0 0 18px var(--glow-2);
+    transition: background .2s, box-shadow .2s;
+}
+.lc-bulb__glass::after {          /* highlight */
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 12px;
+    width: 14px;
+    height: 8px;
+    background: rgba(255, 255, 255, .8);
+    transform: skewX(-15deg) rotate(-30deg);
+}
+
+/* screw base: striped skewed block */
+.lc-bulb__base {
+    position: absolute;
+    top: 88px;
+    left: 50%;
+    width: 30px;
+    height: 24px;
+    margin-left: -15px;
+    border: 2px solid var(--bd);
+    background: repeating-linear-gradient(180deg, var(--grey) 0 4px, var(--paper) 4px 8px);
+    transform: skewX(-12deg);
+    box-shadow: 3px 3px 0 var(--sh);
+}
+
+.lc-bulb.is-off .lc-bulb__glass {
+    background: var(--rule);
+    box-shadow: inset -9px -9px 0 rgba(0, 0, 0, .18);
+}
+
+.lc-readout { min-width: 0; }
+.lc-readout__label { color: var(--grey); font-size: 11px; letter-spacing: .12em; }
+
+.lc-readout__value {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+    font: 400 19px var(--lg-display);
+    text-transform: uppercase;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.lc-readout__chip {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--bd);
+    background: var(--rule);
+    transform: skewX(-12deg);
+}
+
+/* ---------- Brightness slider ---------- */
+
+.lc-bri-value {
+    font: 400 22px var(--lg-display);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.lc-range {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: calc(100% - 8px);
+    height: 18px;
+    margin: 8px 4px;
+    background: linear-gradient(90deg, var(--purple) var(--fill, 80%), var(--rule) var(--fill, 80%));
+    border: 2px solid var(--bd);
+    border-radius: 0;
+    transform: skewX(-12deg);
+    cursor: pointer;
+}
+.lc-range:focus { outline: none; }
+.lc-range:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+
+.lc-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 30px;
+    background: var(--yellow);
+    border: 2px solid var(--bd);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--bd);
+}
+.lc-range::-moz-range-thumb {
+    width: 14px;
+    height: 26px;
+    background: var(--yellow);
+    border: 2px solid var(--bd);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--bd);
+}
+.lc-range::-moz-range-track { background: transparent; border: 0; }
+
+.is-off .lc-range { filter: grayscale(1); opacity: .6; }
+
+/* ---------- White presets (like the segmented buttons) ---------- */
+
+.lc-whites { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.lc-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 0 13px;
+    font: 800 12px var(--lg-body);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--bd);
+    border-radius: 0;
+    transform: skewX(-12deg);
+    cursor: pointer;
+    transition: box-shadow .2s;
+}
+.lc-white i {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--bd);
+}
+.lc-white:hover { background: var(--hover-tint); }
+.lc-white[aria-pressed="true"] {
+    background: var(--purple);
+    border-color: var(--bd);
+    color: #fff;
+    box-shadow: 4px 4px 0 var(--yellow);
+}
+.lc-white:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- Colour swatches: skewed chips with hard shadows ---------- */
+
+.lc-swatches { display: flex; flex-wrap: wrap; gap: 14px 12px; padding-right: 6px; }
+
+.lc-swatch {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    background: var(--c);
+    border: 2px solid var(--bd);
+    border-radius: 0;
+    transform: skewX(-12deg);
+    box-shadow: 3px 3px 0 var(--sh);
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+}
+.lc-swatch:hover {
+    transform: skewX(-12deg) translate(-1px, -2px);
+    box-shadow: 5px 5px 0 var(--yellow);
+}
+.lc-swatch[aria-pressed="true"] {
+    transform: skewX(-12deg) translate(-1px, -2px);
+    box-shadow: inset 0 0 0 3px #fff, 5px 5px 0 var(--yellow);
+}
+.lc-swatch:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+    .lc-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+    .lc-wheel { width: min(100% - 12px, 320px); margin-bottom: 30px; }
+    .lc-white { min-height: 40px; }
+    .lc-swatch { width: 40px; height: 40px; }
+    .lc-readout__value { font-size: 17px; }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .lc-wheel,
+    .lc-wheel__knob,
+    .lc-bulb__glass,
+    .lc-white,
+    .lc-swatch { transition: none; }
+    .lc-wheel.is-dragging .lc-wheel__knob { transform: translate(-50%, -50%); }
+}
+
+
+/* ---------- rainbow sliders (the slider version of light_color.html) ---------- */
+.lc-tile { height: 130px; margin: 6px 6px 18px; background: var(--lc-col, #ff8000); border: 3px solid var(--bd); box-shadow: 6px 6px 0 var(--sh); transform: skewX(-8deg); position: relative }
+.lc-tile::after { content: ""; position: absolute; left: 16px; top: 14px; width: 26%; height: 14px; background: rgba(255, 255, 255, .45); transform: skewX(8deg) }
+.lc-sliders { margin-bottom: 26px }
+.lc-hue, .lc-sat { -webkit-appearance: none; appearance: none; display: block; width: calc(100% - 12px); height: 30px; margin: 8px 6px 18px; border: 3px solid var(--bd); border-radius: 0; transform: skewX(-12deg); cursor: pointer; box-shadow: 5px 5px 0 var(--sh) }
+.lc-hue { background: linear-gradient(90deg, #f00 0%, #ff0 16.6%, #0f0 33.3%, #0ff 50%, #00f 66.6%, #f0f 83.3%, #f00 100%) }
+.lc-sat { background: linear-gradient(90deg, #fff, var(--sat-end, #f00)) }
+.lc-hue:focus, .lc-sat:focus { outline: none }
+.lc-hue:focus-visible, .lc-sat:focus-visible { outline: 3px solid var(--yellow); outline-offset: 6px }
+.lc-hue::-webkit-slider-thumb, .lc-sat::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 44px; background: var(--thumb, #fff); border: 4px solid #fff; outline: 2px solid #0d0d12; box-shadow: 4px 4px 0 2px #0d0d12 }
+.lc-hue::-moz-range-thumb, .lc-sat::-moz-range-thumb { width: 16px; height: 38px; background: var(--thumb, #fff); border: 4px solid #fff; border-radius: 0; outline: 2px solid #0d0d12; box-shadow: 4px 4px 0 2px #0d0d12 }
+.lc-hue::-moz-range-track, .lc-sat::-moz-range-track { background: transparent; border: 0 }
+.is-off .lc-tile, .is-off .lc-hue, .is-off .lc-sat { filter: grayscale(1) opacity(.5) }
