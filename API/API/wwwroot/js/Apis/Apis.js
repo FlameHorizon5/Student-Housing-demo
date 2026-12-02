@@ -115,6 +115,12 @@ async function SwitchLight(id, status) {
     return response.ok;
 }
 
+async function GetAllTemperatures() {
+    const response = await fetch("/Temperature");
+    const result = await response.json();
+    return result;
+}
+
 //House
 async function GetAllHouse() {
     const response = await fetch("/House");
