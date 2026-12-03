@@ -1,5 +1,10 @@
 const form = document.getElementById("new-password-form");
 
+// First login: the student has to set a password before going anywhere, so no Cancel.
+if (localStorage.getItem("mustChangePassword")) {
+    document.getElementById("cancel-link").hidden = true;
+}
+
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const password = document.getElementById("new-password").value;
@@ -14,6 +19,7 @@ form.addEventListener("submit", async (event) => {
     const saved = await ChangePassword(password);
 
     if (saved) {
+        localStorage.removeItem("mustChangePassword");
         location.href = "my_space.html";
     }
     else {

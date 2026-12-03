@@ -42,8 +42,8 @@ namespace API.API.PL.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateStudentDto student)
         {
-            await _service.Create(student);
-            return Ok();
+            bool emailSent = await _service.Create(student);
+            return Ok(new { emailSent = emailSent });
         }
 
         [HttpPut("password")]

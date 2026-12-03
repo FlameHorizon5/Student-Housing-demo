@@ -32,17 +32,55 @@
                         <th scope="col">Rooms available</th>
                     </tr>
                 </thead>
-                <!-- Example rows: JS will fill this table (link to house_detail.html?id=...) -->
-                <tbody id="houses-table">
-                    <tr><td><a class="row-link" href="house_detail.html?id=1">House 1</a></td><td>Groningen</td><td>4</td><td>1</td></tr>
-                    <tr><td><a class="row-link" href="house_detail.html?id=2">House 2</a></td><td>Groningen</td><td>6</td><td>0</td></tr>
-                    <tr><td><a class="row-link" href="house_detail.html?id=3">House 3</a></td><td>Assen</td><td>3</td><td>2</td></tr>
-                    <tr><td><a class="row-link" href="house_detail.html?id=4">House 4</a></td><td>Leeuwarden</td><td>5</td><td>1</td></tr>
-                </tbody>
+                <!-- Filled by js/admin.js (links to house_detail.html?id=...) -->
+                <tbody id="houses-table"></tbody>
             </table>
         </div>
+
+        <h2 class="section-title">Add house</h2>
+        <section class="card" aria-label="Add house">
+            <form id="add-house-form">
+                <p class="form-error" id="add-house-error" role="alert" hidden>Adding the house failed. Check the details and try again.</p>
+                <p class="form-hint" id="add-house-done" role="status" hidden></p>
+
+                <div class="form-row">
+                    <label for="house-city">City</label>
+                    <input id="house-city" type="text" class="input" required>
+                </div>
+                <div class="form-row">
+                    <label for="house-street">Street</label>
+                    <input id="house-street" type="text" class="input" required>
+                </div>
+                <div class="form-row">
+                    <label for="house-number">House number</label>
+                    <input id="house-number" type="number" min="1" class="input" required>
+                </div>
+                <div class="form-row">
+                    <label for="house-postcode">Postcode (digits)</label>
+                    <input id="house-postcode" type="number" min="0" class="input">
+                </div>
+                <div class="form-row">
+                    <label for="house-size">Total m²</label>
+                    <input id="house-size" type="number" min="1" class="input" required>
+                </div>
+                <div class="form-row">
+                    <label for="house-price">Rent per room (€ / month)</label>
+                    <input id="house-price" type="number" min="0" class="input" required>
+                </div>
+                <div class="form-row">
+                    <label for="house-rooms">Number of rooms</label>
+                    <input id="house-rooms" type="number" min="1" max="50" class="input" required>
+                </div>
+
+                <div class="actions actions--end">
+                    <button class="btn btn--primary" type="submit">Add house</button>
+                </div>
+            </form>
+        </section>
     </main>
 
-    <script src="include.js?v=2"></script>
+    <script src="include.js?v=3"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/admin.js"></script>
 </body>
 </html>

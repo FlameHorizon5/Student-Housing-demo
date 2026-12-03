@@ -40,6 +40,7 @@ namespace API
             builder.Services.AddScoped<StudentService>();
             builder.Services.AddScoped<StudentRepository>();
             builder.Services.AddScoped<AuthenticationService>();
+            builder.Services.AddScoped<EmailService>();
             builder.Services.AddScoped<EmployeeRepository>();
             builder.Services.AddScoped<EmployeeService>();
             builder.Services.AddScoped<AddEmployeesFromCsv>();

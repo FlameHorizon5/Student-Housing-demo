@@ -18,7 +18,13 @@ form.addEventListener("submit", async (event) => {
     if (result.role === "Owner") {
         location.href = "admin.html";
     }
+    else if (result.mustChangePassword) {
+        // first login with the emailed temporary password
+        localStorage.setItem("mustChangePassword", "true");
+        location.href = "new_password.html";
+    }
     else {
+        localStorage.removeItem("mustChangePassword");
         location.href = "my_space.html";
     }
 });

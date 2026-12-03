@@ -48,5 +48,9 @@ if (role === "Owner" && !isOwnerPage) {
 else if (role !== "Owner" && isOwnerPage) {
   location.replace("my_space.html");
 }
+// A student still on the emailed temporary password must choose their own first.
+else if (localStorage.getItem("mustChangePassword") && !location.pathname.endsWith("new_password.html")) {
+  location.replace("new_password.html");
+}
 
 include("header", headerFile).then(highlightCurrentLink);

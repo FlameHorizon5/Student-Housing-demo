@@ -25,18 +25,18 @@ namespace API.API.BLL.Services
             _ownerRepo = ownerRepo;
         }
 
-        public async Task<(string Token, string Role)?> Login(LoginDto login)
+        public async Task<(string Token, string Role, bool MustChangePassword)?> Login(LoginDto login)
         {
             Student student = await _studentRepo.GetByEmail(login.Email);
             if (student != null && VerifyPassword(student, login.Password))
             {
-                return (GenerateToken(student.Id, "Student"), "Student");
+                return (GenerateToken(student.Id, "Student"), "Student", student.MustChangePassword);
             }
 
             Owner owner = await _ownerRepo.GetByEmail(login.Email);
             if (owner != null && VerifyPassword(owner, login.Password))
             {
-                return (GenerateToken(owner.Id, "Owner"), "Owner");
+                return (GenerateToken(owner.Id, "Owner"), "Owner", false);
             }
 
             return null;

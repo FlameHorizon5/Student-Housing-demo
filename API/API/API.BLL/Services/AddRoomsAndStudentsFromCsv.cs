@@ -36,6 +36,7 @@ namespace API.API.BLL.Services
                         string password = _auth.GeneratePassword();
 
                         student.PasswordHash = _auth.HashPassword(password);
+                        student.MustChangePassword = true;
 
                         await _studentService.CreateWithId(student);
 

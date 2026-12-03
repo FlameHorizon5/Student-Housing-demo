@@ -24,7 +24,7 @@ namespace API.API.PL.Controllers
             if (result == null)
                 return Unauthorized();
 
-            return Ok(new { token = result.Value.Token, role = result.Value.Role });
+            return Ok(new { token = result.Value.Token, role = result.Value.Role, mustChangePassword = result.Value.MustChangePassword });
         }
     }
 }

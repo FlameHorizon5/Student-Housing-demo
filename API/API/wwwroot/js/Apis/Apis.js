@@ -151,13 +151,25 @@ async function GetAllTemperatures() {
 async function GetAllHouse() {
     const response = await apiFetch("/House");
     const data = await response.json();
-    console.log(data);
+    return data;
 }
 
 async function GetByIdHouse(id) {
     const response = await apiFetch(`/House/${id}`)
     const data = await response.json();
     console.log(data)
+}
+
+// Owner: creates the address, the house and its free rooms in one go. Returns { id } or null.
+async function AddHouse(House) {
+    const response = await apiFetch("/House/new", {
+        method: "POST",
+        body: JSON.stringify(House)
+    })
+    if (!response.ok) {
+        return null;
+    }
+    return await response.json();
 }
 
 async function CreateHouse(House) {
@@ -197,7 +209,7 @@ async function UpdateHouse(House) {
 async function GetAllLocation() {
     const response = await apiFetch("/Location");
     const data = await response.json();
-    console.log(data);
+    return data;
 }
 
 async function GetByIdLocation(id) {
@@ -356,11 +368,12 @@ async function CreateStudent(Student) {
     const response = await apiFetch("/Student", {
         method: "POST",
         body: JSON.stringify(Student)
-
-
     })
-
-    GetAll();
+    if (!response.ok) {
+        return null;
+    }
+    // { emailSent: true/false }
+    return await response.json();
 }
 
 async function DeleteStudent(id) {
