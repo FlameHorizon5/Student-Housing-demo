@@ -1,5 +1,7 @@
 ﻿using API.API.BLL;
 using API.API.BLL.DTOs;
+using API.API.DAL.Models;
+using API.API.DAL.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.API.PL.Controllers
@@ -9,10 +11,14 @@ namespace API.API.PL.Controllers
     public class HueAuthController : Controller
     {
         private readonly HueAuthClient _hueAuthClient;
+        private readonly HueConnectionRepository _hueConnectionRepository;
+        private const int TEMP_HOUSE_ID = 1;      //  TODO: the logged-in student's house
 
-        public HueAuthController (HueAuthClient hueAuthClient)
+
+        public HueAuthController (HueAuthClient hueAuthClient, HueConnectionRepository hueConnectionRepository)
         {
             _hueAuthClient = hueAuthClient;
+            _hueConnectionRepository = hueConnectionRepository;
         }
 
         [HttpGet("connect")]
@@ -63,8 +69,18 @@ namespace API.API.PL.Controllers
             var hueToken = await _hueAuthClient.ExchangeCodeAsync(code);
             var appKey = await _hueAuthClient.AppKeyAsync(hueToken.AccessToken);
 
-            //return Redirect("/smart_devices.html?hue=connected");
-            return Ok($"Got tokens, valid for {hueToken.ExpiresIn} seconds. Key lenght: {appKey.Length}");
+            var connection = new HueConnection
+            {
+                HouseId = TEMP_HOUSE_ID,
+                AccessToken = hueToken.AccessToken,
+                RefreshToken = hueToken.RefreshToken,
+                AppKey = appKey,
+                ExpiresAt = DateTime.Now.AddSeconds(hueToken.ExpiresIn)
+            };
+
+            await _hueConnectionRepository.SaveConnectionAsync(connection);
+
+            return Redirect("/smart_devices.html?hue=connected");
 
         }
     }

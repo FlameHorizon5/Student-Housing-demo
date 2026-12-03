@@ -51,6 +51,7 @@ namespace API
             builder.Services.AddScoped<OwnerService>();
             builder.Services.AddScoped<AddRoomsAndStudentsFromCsv>();
             builder.Services.AddHttpClient<HueAuthClient>();
+            builder.Services.AddScoped<HueConnectionRepository>();
 
             builder.Services.AddScoped<TemperatureService>();
 
