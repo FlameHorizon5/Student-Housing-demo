@@ -334,6 +334,12 @@ async function GetAllStudent() {
     return data;
 }
 
+async function GetOwnerMe() {
+    const response = await apiFetch("/Owner/me");
+    const data = await response.json();
+    return data;
+}
+
 async function GetMe() {
     const response = await apiFetch("/Student/me");
     const data = await response.json();

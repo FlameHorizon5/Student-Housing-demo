@@ -24,5 +24,10 @@ namespace API.API.DAL.Repositories
         {
             return await _housingDbContext.Owners.FirstOrDefaultAsync(o => o.Email == email);
         }
+
+        public async Task<Owner> GetById(int id)
+        {
+            return await _housingDbContext.Owners.FindAsync(id);
+        }
     }
 }

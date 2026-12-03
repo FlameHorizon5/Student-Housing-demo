@@ -6,5 +6,6 @@ namespace API.API.DAL.Interfaces
     {
         public Task Create(Owner owner);
         public Task<Owner> GetByEmail(string email);
+        public Task<Owner> GetById(int id);
     }
 }

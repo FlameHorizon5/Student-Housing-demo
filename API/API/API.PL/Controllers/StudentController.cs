@@ -18,6 +18,7 @@ namespace API.API.PL.Controllers
             _service = service;
         }
 
+        [Authorize(Roles = "Student")]
         [HttpGet("me")]
         public async Task<IActionResult> GetMe()
         {
