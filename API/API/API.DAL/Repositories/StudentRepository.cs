@@ -38,6 +38,11 @@ namespace API.API.DAL.Repositories
             return await _housingDbContext.Students.FindAsync(id);
         }
 
+        public async Task<Student> GetByEmail(string email)
+        {
+            return await _housingDbContext.Students.FirstOrDefaultAsync(s => s.Email == email);
+        }
+
         public async Task Update(Student student)
         {
 

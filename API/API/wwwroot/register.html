@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Web_name</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/theme.js?v=2"></script>
+</head>
+<body data-page="register">
+    <main class="auth">
+        <a class="brand" href="register.html"><span class="brand__logo" aria-hidden="true"></span>Web_name</a>
+
+        <section class="card" aria-labelledby="register-title">
+            <h1 class="form-title" id="register-title">Register as owner</h1>
+            <p class="form-intro">Create the owner account that manages the houses and students.</p>
+
+            <!-- JS: show this when the registration fails -->
+            <p class="form-error" id="register-error" role="alert" hidden>Registration failed. Try another email.</p>
+
+            <form id="register-form">
+                <div class="form-row">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" class="input" autocomplete="name" required>
+                </div>
+                <div class="form-row">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" class="input" autocomplete="username" required>
+                </div>
+                <div class="form-row">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" class="input" autocomplete="new-password" required>
+                </div>
+                <div class="actions actions--end">
+                    <button class="btn btn--primary" type="submit">Register</button>
+                </div>
+            </form>
+
+            <hr class="form-divider">
+            <p class="form-hint">Already have an account, or are you a student? <a href="login.html">Log in here</a>.</p>
+        </section>
+    </main>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>

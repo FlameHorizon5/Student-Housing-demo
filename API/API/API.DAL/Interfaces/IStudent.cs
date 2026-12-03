@@ -9,5 +9,6 @@ namespace API.Repository.Interfaces
         public Task Delete(int id);
         public Task<List<Student>> GetAll();
         public Task<Student> GetById(int id);
+        public Task<Student> GetByEmail(string email);
     }
 }

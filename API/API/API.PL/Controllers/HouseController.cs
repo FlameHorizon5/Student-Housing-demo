@@ -1,6 +1,7 @@
 ﻿using API.API.BLL.DTOs;
 using API.API.BLL.Services;
 using API.Repository.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.API.PL.Controllers
@@ -32,6 +33,13 @@ namespace API.API.PL.Controllers
         {
             await _service.Create(house);
             return Ok();
+        }
+
+        [Authorize(Roles = "Owner")]
+        [HttpPost("new")]
+        public async Task<IActionResult> CreateWithRooms([FromBody] CreateHouseWithRoomsDto house)
+        {
+            return Ok(new { id = await _service.CreateWithRooms(house) });
         }
 
         [HttpPut("{id}")]

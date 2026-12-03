@@ -10,11 +10,13 @@ namespace API.API.BLL.Services
     {
         private readonly RoomService _roomService;
         private readonly StudentService _studentService;
+        private readonly AuthenticationService _auth;
 
-        public AddRoomsAndStudentsFromCsv(RoomService roomService, StudentService studentService)
+        public AddRoomsAndStudentsFromCsv(RoomService roomService, StudentService studentService, AuthenticationService auth)
         {
             _roomService = roomService;
             _studentService = studentService;
+            _auth = auth;
         }
 
         public async Task Create(string filename)
@@ -31,13 +33,10 @@ namespace API.API.BLL.Services
                     {
                         Student student = new Student(item);
 
-                        string password = RandomNumberGenerator.GetString(
-                            "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789",
-                            10
-                        );
+                        string password = _auth.GeneratePassword();
 
-                        student.PasswordHash = new PasswordHasher<Student>()
-                            .HashPassword(student, password);
+                        student.PasswordHash = _auth.HashPassword(password);
+                        student.MustChangePassword = true;
 
                         await _studentService.CreateWithId(student);
 

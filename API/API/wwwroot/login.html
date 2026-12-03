@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/theme.css">
-    <script src="js/theme.js"></script>
+    <script src="js/theme.js?v=2"></script>
 </head>
 <body data-page="login">
     <main class="auth">
@@ -22,10 +22,10 @@
             <!-- JS: show this when the user/password is wrong -->
             <p class="form-error" id="login-error" role="alert" hidden>Wrong user or password.</p>
 
-            <form id="login-form" action="my_space.html" method="get">
+            <form id="login-form">
                 <div class="form-row">
-                    <label for="user">User</label>
-                    <input id="user" name="user" type="text" class="input" autocomplete="username" required>
+                    <label for="user">Email</label>
+                    <input id="user" name="user" type="email" class="input" autocomplete="username" required>
                 </div>
                 <div class="form-row">
                     <label for="password">Password</label>
@@ -35,7 +35,12 @@
                     <button class="btn btn--primary" type="submit">Enter</button>
                 </div>
             </form>
+
+            <hr class="form-divider">
+            <p class="form-hint">Owner without an account? <a href="register.html">Register here</a>.</p>
         </section>
     </main>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/login.js?v=2"></script>
 </body>
 </html>

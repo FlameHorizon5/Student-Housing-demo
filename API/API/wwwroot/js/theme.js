@@ -18,7 +18,9 @@ var HmTheme = (function () {
     }
 
     // kits the user owns (everyone starts with the purple Home kit)
+    // Owners have no points or kit shop, so they get every kit.
     function owned() {
+        if (get("role", "") === "Owner") return ORDER.slice();
         var list = [];
         try { list = JSON.parse(get("hm-owned", "[]")); } catch (e) {}
         return ["purple"].concat(list.filter(function (k) { return k !== "purple"; }));

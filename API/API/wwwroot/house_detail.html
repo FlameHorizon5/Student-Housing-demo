@@ -9,18 +9,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/theme.css">
-    <script src="js/theme.js"></script>
+    <script src="js/theme.js?v=2"></script>
 </head>
 <body data-section="admin">
     <div id="header" data-src="admin_header.html"></div>
 
     <main class="page">
-        <p class="breadcrumb"><a href="admin.html">Houses</a> / <span id="breadcrumb-house">House 1</span></p>
+        <p class="breadcrumb"><a href="admin.html">Houses</a> / <span id="breadcrumb-house"></span></p>
 
         <div class="page-head">
             <div>
-                <h1 class="page-title" id="house-title">House 1</h1>
-                <p class="page-subtitle" id="house-address">Groningen</p>
+                <h1 class="page-title" id="house-title"></h1>
+                <p class="page-subtitle" id="house-address"></p>
             </div>
         </div>
 
@@ -36,15 +36,56 @@
                         <th scope="col">Room</th>
                     </tr>
                 </thead>
-                <!-- Example rows: JS will fill this table -->
-                <tbody id="house-people-table">
-                    <tr><td>Anna</td><td>Rossi</td><td>21</td><td>€ 450</td><td>3</td></tr>
-                    <tr><td>Marco</td><td>Bianchi</td><td>23</td><td>€ 420</td><td>1</td></tr>
-                    <tr><td>Lena</td><td>Weber</td><td>20</td><td>€ 450</td><td>2</td></tr>
-                    <tr><td>Tom</td><td>de Vries</td><td>22</td><td>€ 480</td><td>4</td></tr>
-                </tbody>
+                <!-- Filled by js/house_detail.js -->
+                <tbody id="house-people-table"></tbody>
             </table>
         </div>
+
+        <h2 class="section-title">Free rooms</h2>
+        <section class="card" aria-labelledby="add-student-title">
+            <p class="empty" id="no-free-rooms" hidden>No free rooms in this house.</p>
+
+            <form id="add-student-form" hidden>
+                <h3 class="form-title" id="add-student-title">Add student</h3>
+                <p class="form-intro">The student gets an email with a temporary password and chooses their own after the first login.</p>
+
+                <p class="form-error" id="add-student-error" role="alert" hidden>Creating the account failed. Check the details and try again.</p>
+                <p class="form-hint" id="add-student-done" role="status" hidden></p>
+
+                <div class="form-row">
+                    <label for="student-room">Room</label>
+                    <select id="student-room" class="input" required></select>
+                </div>
+                <div class="form-row">
+                    <label for="student-first-name">First name</label>
+                    <input id="student-first-name" type="text" class="input" required>
+                </div>
+                <div class="form-row">
+                    <label for="student-last-name">Last name</label>
+                    <input id="student-last-name" type="text" class="input" required>
+                </div>
+                <div class="form-row">
+                    <label for="student-email">Email</label>
+                    <input id="student-email" type="email" class="input" required>
+                </div>
+                <div class="form-row">
+                    <label for="student-phone">Phone</label>
+                    <input id="student-phone" type="tel" class="input" required>
+                </div>
+                <div class="form-row">
+                    <label for="student-birth">Date of birth</label>
+                    <input id="student-birth" type="date" class="input" required>
+                </div>
+                <div class="form-row">
+                    <label for="student-nationality">Nationality</label>
+                    <input id="student-nationality" type="text" class="input">
+                </div>
+
+                <div class="actions actions--end">
+                    <button class="btn btn--primary" type="submit">Create account</button>
+                </div>
+            </form>
+        </section>
 
         <h2 class="section-title">Energy use</h2>
         <section class="card" aria-label="Energy use">
@@ -78,6 +119,8 @@
         </section>
     </main>
 
-    <script src="include.js"></script>
+    <script src="include.js?v=3"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/house_detail.js"></script>
 </body>
 </html>

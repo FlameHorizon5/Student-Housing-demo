@@ -27,5 +27,11 @@ namespace API.API.BLL.Services
             await _repo.Create(createable);
             return _auth.GenerateToken(createable.Id, "Owner");
         }
+
+        public async Task<GetOwnerDto> GetById(int id)
+        {
+            Owner owner = await _repo.GetById(id);
+            return _mapper.Map<GetOwnerDto>(owner);
+        }
     }
 }

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile | Web_name Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/theme.js?v=2"></script>
+</head>
+<body data-section="profile">
+    <div id="header" data-src="admin_header.html"></div>
+
+    <main class="page" style="max-width: 820px;">
+        <section class="card">
+            <div class="profile-head">
+                <span class="avatar avatar--lg" id="profile-avatar" aria-hidden="true"></span>
+                <div class="profile-head__info">
+                    <h1 class="profile-head__name" id="profile-name"></h1>
+                    <p class="profile-head__email" id="profile-email"></p>
+                </div>
+            </div>
+
+            <dl class="details">
+                <div><dt>Name</dt><dd id="profile-full-name"></dd></div>
+                <div><dt>Email</dt><dd id="profile-email-detail"></dd></div>
+                <div><dt>Role</dt><dd>Owner</dd></div>
+            </dl>
+
+            <div class="profile-footer">
+                <a class="btn" href="admin.html">Back to houses</a>
+                <a class="btn btn--danger" href="login.html" id="logout">Log out</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="include.js?v=3"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/owner_profile.js"></script>
+</body>
+</html>
