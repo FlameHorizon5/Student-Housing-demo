@@ -22,5 +22,21 @@ namespace API.API.PL.Controllers
             await _csv.Create("House-Student records.csv");
             return Ok();
         }
+
+        // Emails and passwords of the students made by the CSV import
+        [Authorize(Roles = "Owner")]
+        [HttpGet("passwords")]
+        public IActionResult ImportedPasswords()
+        {
+            return File(System.IO.File.ReadAllBytes("Student-Password.csv"), "text/csv", "Student-Password.csv");
+        }
+
+        // Emails and passwords of the students the owner made one by one
+        [Authorize(Roles = "Owner")]
+        [HttpGet("created")]
+        public IActionResult CreatedPasswords()
+        {
+            return File(System.IO.File.ReadAllBytes("Created-Students.csv"), "text/csv", "Created-Students.csv");
+        }
     }
 }

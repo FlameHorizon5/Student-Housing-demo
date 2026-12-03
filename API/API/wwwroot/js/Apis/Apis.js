@@ -28,6 +28,20 @@ async function Login(email, password) {
     return await response.json();
 }
 
+async function RegisterOwner(name, email, password) {
+    const response = await fetch("/Owner/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name: name, email: email, password: password })
+    })
+    if (!response.ok) {
+        return null;
+    }
+    return await response.text();
+}
+
 // Assignment
 async function GetAllAssignment() {
     const response = await apiFetch("/Assignment");

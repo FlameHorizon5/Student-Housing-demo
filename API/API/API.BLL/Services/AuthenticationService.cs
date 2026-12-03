@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace API.API.BLL.Services
@@ -39,6 +40,14 @@ namespace API.API.BLL.Services
             }
 
             return null;
+        }
+
+        public string GeneratePassword()
+        {
+            return RandomNumberGenerator.GetString(
+                "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789",
+                10
+            );
         }
 
         public string HashPassword(string password)

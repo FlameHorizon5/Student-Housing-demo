@@ -22,8 +22,15 @@ namespace API.API.BLL.Services
         public async Task Create(CreateStudentDto student)
         {
             Student createable = _mapper.Map<Student>(student);
-            createable.PasswordHash = _auth.HashPassword(student.PasswordHash);
+            string password = _auth.GeneratePassword();
+            createable.PasswordHash = _auth.HashPassword(password);
             await _repo.Create(createable);
+
+            if (!File.Exists("Created-Students.csv"))
+            {
+                File.WriteAllText("Created-Students.csv", "Email,Password" + Environment.NewLine);
+            }
+            File.AppendAllText("Created-Students.csv", $"{createable.Email},{password}" + Environment.NewLine);
         }
 
         public async Task ChangePassword(int id, string password)
