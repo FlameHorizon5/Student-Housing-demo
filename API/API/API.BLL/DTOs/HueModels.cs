@@ -42,4 +42,24 @@ namespace API.API.BLL.DTOs
     {
         public string Name { get; set; }
     }
+
+    public class HueToken
+    {
+        [JsonPropertyName("access_token")]
+        public string AccessToken { get; set; }
+        [JsonPropertyName("expires_in")]
+        public int ExpiresIn { get; set; }
+        [JsonPropertyName("refresh_token")]
+        public string RefreshToken { get; set; }
+    }
+
+    public class HueLinkSuccess
+    {
+        public string Username {  get; set; }
+    }
+
+    public class HueLinkResult
+    {
+        public HueLinkSuccess Success {  get; set; }
+    }
 }

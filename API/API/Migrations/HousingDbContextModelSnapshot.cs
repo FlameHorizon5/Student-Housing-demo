@@ -95,6 +95,39 @@ namespace API.Migrations
                     b.ToTable("Employee");
                 });
 
+            modelBuilder.Entity("API.API.DAL.Models.HueConnection", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AccessToken")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("AppKey")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("HouseId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RefreshToken")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HouseId");
+
+                    b.ToTable("HueConnections");
+                });
+
             modelBuilder.Entity("API.API.DAL.Models.Owner", b =>
                 {
                     b.Property<int>("Id")
@@ -352,6 +385,17 @@ namespace API.Migrations
                         .IsRequired();
 
                     b.Navigation("LocationNav");
+                });
+
+            modelBuilder.Entity("API.API.DAL.Models.HueConnection", b =>
+                {
+                    b.HasOne("API.Repository.Models.House", "HouseNav")
+                        .WithMany()
+                        .HasForeignKey("HouseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("HouseNav");
                 });
 
             modelBuilder.Entity("API.Repository.Models.Assignment", b =>

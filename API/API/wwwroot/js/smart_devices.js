@@ -59,3 +59,21 @@ async function showTemperatures() {
 }
 
 showTemperatures();
+
+const params = new URLSearchParams(location.search);
+const hue = params.get("hue");      
+if(hue === "denied"){
+    const message = document.getElementById("response-message");
+    message.textContent = `Connection denied.`;
+    message.hidden = false;
+}
+else if(hue === "connected"){
+    const message = document.getElementById("response-message");
+    message.textContent = `Connected.`;
+    message.hidden = false;
+}
+else if(hue === "error"){
+    const message = document.getElementById("response-message");
+    message.textContent = `Error in connection.`;
+    message.hidden = false;
+}
