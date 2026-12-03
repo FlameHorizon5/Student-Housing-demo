@@ -126,7 +126,15 @@ namespace API
             var app = builder.Build();
             app.UseForwardedHeaders();
             app.UseDefaultFiles();
-            app.UseStaticFiles();
+            // no-cache: Cloudflare and browsers must check for a newer version of the
+            // html/js/css on every load, so a deploy shows up right away
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                OnPrepareResponse = context =>
+                {
+                    context.Context.Response.Headers.CacheControl = "no-cache";
+                }
+            });
 
             // `dotnet API.dll --migrate` applies pending EF Core migrations and exits
             // (the Dockerfile runs this before starting the API).
