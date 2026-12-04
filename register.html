@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+</head>
+<body class="lg" data-page="register">
+    <main class="scr auth-scr on">
+        <div class="auth">
+            <div class="lg-logo">HOUSE<em>MATES</em></div>
+            <div class="card">
+                <h3>Register as owner</h3>
+                <p class="hint" style="margin-top:-8px">Create the owner account that manages the houses and students.</p>
+                <!-- JS: show this when the registration fails -->
+                <p class="form-error" id="register-error" role="alert" hidden><span>Registration failed. Try another email.</span></p>
+                <form id="register-form">
+                    <div class="form">
+                        <div class="fld"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+                        <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required></div>
+                        <div class="fld"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" required></div>
+                    </div>
+                    <div class="auth-foot">
+                        <a class="link" href="login.html">Back to login</a>
+                        <button class="cta" type="submit"><span class="span">Register</span></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+    <script src="js/config.js"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>

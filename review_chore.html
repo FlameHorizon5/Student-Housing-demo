@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Review chore | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+</head>
+<body class="lg" data-section="chores">
+    <div id="header"></div>
+
+    <main class="lg-body scr on narrow">
+        <section class="card" style="width:min(760px,100%);margin-inline:auto">
+            <div class="crumb"><a href="chores.html" style="font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ptext);text-decoration:none">Chores</a> / Vote</div>
+            <div class="lg-title" style="margin:8px 0 6px">
+                <div>
+                    <h3>New chore waiting for approval</h3>
+                    <p id="review-created-by">Added by Lena on 18 November.</p>
+                </div>
+            </div>
+
+            <div class="card flush" style="box-shadow:none;margin:16px 0">
+                <div class="tbl-wrap">
+                    <table class="tbl">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">How often</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">Points</th>
+                            </tr>
+                        </thead>
+                        <!-- Example row: JS will fill this -->
+                        <tbody id="review-chore">
+                            <tr>
+                                <td><b>Clean the bathroom</b></td>
+                                <td>Every 2 weeks</td>
+                                <td>Sink, shower, toilet and floor.</td>
+                                <td><span class="pts" style="margin:0">+25</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="row" style="padding-top:0">
+                <div>
+                    <b>Votes</b>
+                    <small>Jesse approved · Mila and you still to vote</small>
+                </div>
+                <span class="votes"><span class="vbar"><i style="width:33%"></i></span><span>1 of 3</span></span>
+            </div>
+
+            <div class="form-actions">
+                <a class="cta ghost" href="edit_chore.html" id="review-modify"><span class="span">Suggest a change</span></a>
+                <button class="cta ghost" type="button" id="review-decline"><span class="span">Decline</span></button>
+                <button class="cta" type="button" id="review-approve"><span class="span">Approve</span></button>
+            </div>
+        </section>
+    </main>
+
+    <script src="include.js?v=4"></script>
+</body>
+</html>

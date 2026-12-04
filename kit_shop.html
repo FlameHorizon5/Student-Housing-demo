@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kit shop | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+    <style>
+        /* native <dialog> chrome -> house-league modal look (backdrop + centering) */
+        #buy-dialog::backdrop { background: rgba(13,13,18,.55) }
+        #buy-dialog { inset: 0; margin: auto; max-width: min(440px, calc(100% - 40px)) }
+    </style>
+</head>
+<body class="lg" data-section="profile">
+    <div id="header"></div>
+
+    <main class="lg-body scr on">
+        <div class="shop-head">
+            <div>
+                <div class="crumb"><button type="button" data-back="profile.html">Profile</button> / Kit shop</div>
+                <div class="lg-title" style="margin-top:8px">
+                    <div>
+                        <h3>Kit shop</h3>
+                        <p>Spend your points on a new colour style for the app.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat y"><small>Your points</small><b id="shop-wallet">0</b><small>pts to spend</small></div>
+            </div>
+        </div>
+
+        <!-- js/kit_shop.js fills this with one card per kit -->
+        <div class="kits" id="kit-grid"></div>
+    </main>
+
+    <!-- "Buy this kit?" box, opened by js/kit_shop.js -->
+    <dialog class="modal" id="buy-dialog" aria-labelledby="buy-title">
+        <form method="dialog">
+            <span class="kit-sw" id="buy-swatch" aria-hidden="true"><i></i><i></i></span>
+            <h3 id="buy-title">Buy kit?</h3>
+            <p id="buy-text"></p>
+            <div class="form-actions">
+                <button class="cta ghost sm" value="cancel"><span class="span">Not now</span></button>
+                <button class="cta sm" value="buy"><span class="span">Buy and wear it</span></button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="include.js?v=4"></script>
+    <script src="js/kit_shop.js"></script>
+</body>
+</html>

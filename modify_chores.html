@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modify chores | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+</head>
+<body class="lg" data-section="chores">
+    <div id="header"></div>
+
+    <main class="lg-body scr on">
+        <div class="stack">
+            <div class="lg-title">
+                <div>
+                    <h3>Modify chores</h3>
+                    <p>Pick a chore to edit or delete it.</p>
+                </div>
+                <div class="lg-actions">
+                    <a class="cta ghost" href="chores.html"><span class="span">Back to calendar</span></a>
+                </div>
+            </div>
+
+            <div class="banner" id="saved-message" hidden><div class="b-t">Chore saved.</div></div>
+            <div class="banner" id="deleted-message" hidden><div class="b-t">Chore deleted.</div></div>
+
+            <div class="card flush">
+                <div class="tbl-wrap">
+                    <table class="tbl">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">How often</th>
+                                <th scope="col">Created by</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <!-- Filled by modify_chores.js -->
+                        <tbody id="modify-chore-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="include.js?v=4"></script>
+    <script src="js/config.js"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/modify_chores.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+</head>
+<body class="lg" data-section="profile">
+    <div id="header" data-src="admin_header.html"></div>
+
+    <main class="lg-body scr on narrow">
+        <div class="card" style="padding:24px">
+            <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+                <div class="prof-head">
+                    <div class="avatar" id="profile-avatar" aria-hidden="true"></div>
+                    <div>
+                        <h4 id="profile-name"></h4>
+                        <p id="profile-email"></p>
+                    </div>
+                </div>
+                <div class="lg-actions">
+                    <a class="cta ghost sm" href="admin.html"><span class="span">Back to houses</span></a>
+                    <a class="cta ink sm" href="login.html" id="logout"><span class="span">Log out</span></a>
+                </div>
+            </div>
+
+            <hr class="divider" style="margin:22px 0">
+
+            <dl class="kv">
+                <dt>Name</dt><dd id="profile-full-name"></dd>
+                <dt>Email</dt><dd id="profile-email-detail"></dd>
+                <dt>Role</dt><dd>Owner</dd>
+            </dl>
+        </div>
+    </main>
+
+    <script src="include.js?v=4"></script>
+    <script src="js/config.js"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/owner_profile.js"></script>
+</body>
+</html>

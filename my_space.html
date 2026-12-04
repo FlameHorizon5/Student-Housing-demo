@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My space | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+</head>
+<body class="lg" data-section="my_space">
+    <div id="header"></div>
+
+    <main class="lg-body scr on">
+        <div class="lg-title">
+            <div>
+                <h3>Welcome<span id="welcome-name"></span></h3>
+                <p id="house-name">Here's what's happening in your house this week.</p>
+            </div>
+            <a class="cta" href="chores.html"><span class="span">See all chores</span></a>
+        </div>
+
+        <div class="cols">
+            <!-- To-do this week -->
+            <section class="card" aria-labelledby="todo-title">
+                <div class="card-h" id="todo-title">To-do this week</div>
+                <!-- JS fills this list with .row items -->
+                <div id="todo-list">
+                    <p class="hint">Loading your chores…</p>
+                </div>
+            </section>
+
+            <div class="stack">
+                <div class="stats">
+                    <section class="stat" aria-label="Streak">
+                        <small>Streak</small>
+                        <b><span id="streak-value">0</span></b>
+                        <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div>
+                    </section>
+                    <section class="stat y" aria-label="Points">
+                        <small>Points</small>
+                        <b id="points-value">0</b>
+                    </section>
+                </div>
+
+                <!-- Control your room -->
+                <section class="card" aria-labelledby="room-title">
+                    <div class="card-h" id="room-title">Control your room</div>
+                    <div class="row">
+                        <b>Light</b>
+                        <label class="sw"><input type="checkbox" id="room-light" role="switch" aria-label="Room light"></label>
+                    </div>
+                    <div class="row">
+                        <b>Temperature</b>
+                        <span><input type="number" id="room-temperature" min="10" max="30" step="0.5" value="21" style="width:76px;border:2px solid var(--bd);background:var(--paper);padding:7px 9px;font:700 14px var(--lg-body);color:var(--ink);border-radius:0"> °C</span>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="include.js?v=4"></script>
+    <script src="js/config.js"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/my_space.js"></script>
+</body>
+</html>

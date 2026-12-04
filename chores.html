@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chores | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+</head>
+<body class="lg" data-section="chores">
+    <div id="header"></div>
+
+    <main class="lg-body scr on">
+        <!-- Approval banner: JS removes "hidden" when a housemate added a chore that needs approval -->
+        <div class="banner" id="approval-banner" aria-live="polite" hidden>
+            <div class="b-t">
+                <b>New chore needs your vote</b>
+                <span id="approval-banner-text">A housemate added a new chore. Have a look and approve or decline it.</span>
+            </div>
+            <a class="cta ink sm" href="review_chore.html"><span class="span">Review</span></a>
+        </div>
+
+        <div class="lg-title">
+            <div>
+                <h3>Chores</h3>
+                <p>Who does what in the house this month.</p>
+            </div>
+            <div class="lg-actions">
+                <a class="cta ghost" href="modify_chores.html"><span class="span">Modify</span></a>
+                <a class="cta" href="add_chore.html"><span class="span">Add chore</span></a>
+            </div>
+        </div>
+
+        <div class="cols wide-left">
+            <!-- Calendar (presentational placeholder, mock .cal grid) -->
+            <section class="card" aria-labelledby="calendar-title">
+                <div class="card-h" id="calendar-title">Calendar</div>
+                <div class="cal-wrap">
+                    <div class="cal" id="calendar">
+                        <div class="cal-head"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                        <div class="cweek">
+                            <div class="day dim">23</div>
+                            <div class="day today"><span>24</span></div>
+                            <div class="day">25</div>
+                            <div class="day">26</div>
+                            <div class="day">27</div>
+                            <div class="day">28</div>
+                            <div class="day">29</div>
+                            <div class="ev sam">Trash</div>
+                            <div class="ev noor">Kitchen</div>
+                            <div class="ev jesse">Bathroom</div>
+                        </div>
+                        <div class="cweek">
+                            <div class="day">30</div>
+                            <div class="day dim">1</div>
+                            <div class="day dim">2</div>
+                            <div class="day dim">3</div>
+                            <div class="day dim">4</div>
+                            <div class="day dim">5</div>
+                            <div class="day dim">6</div>
+                            <div class="ev sam">Trash</div>
+                            <div class="ev mila">Hallway</div>
+                            <div class="ev pending">Groceries</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="legend" id="calendar-legend">
+                    <span class="who"><i style="background:var(--yellow);outline:1px solid var(--ink)"></i>Anna</span>
+                    <span class="who"><i style="background:var(--purple)"></i>Marco</span>
+                    <span class="who"><i style="background:var(--ink)"></i>Lena</span>
+                    <span class="who"><i style="background:var(--lilac)"></i>Tom</span>
+                    <span class="who"><i style="background:transparent;outline:2px dashed var(--purple);outline-offset:-2px"></i>Waiting for votes</span>
+                </div>
+            </section>
+
+            <!-- My to-do list -->
+            <section class="card" aria-labelledby="my-todo-title">
+                <div class="card-h" id="my-todo-title">My to-do list</div>
+                <div id="my-todo-list">
+                    <div class="row">
+                        <div><b>Take out the trash</b><small>Thursday</small></div>
+                        <button class="cta sm" type="button"><span class="span">Done</span></button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Chore list -->
+        <div>
+            <div class="card-h" style="margin-bottom:12px">Chore list</div>
+            <div class="card flush">
+                <div class="tbl-wrap">
+                    <table class="tbl">
+                        <thead>
+                            <tr>
+                                <th scope="col">Chore</th>
+                                <th scope="col">How often</th>
+                                <th scope="col">Assigned to</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Approval</th>
+                            </tr>
+                        </thead>
+                        <!-- JS fills this table -->
+                        <tbody id="chore-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="include.js?v=4"></script>
+    <script src="js/config.js"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/chores.js"></script>
+</body>
+</html>

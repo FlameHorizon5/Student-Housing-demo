@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart devices | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+    <style>
+        /* .banner sets display:flex, which would override the hidden attribute */
+        .banner[hidden] { display: none }
+        /* Inline energy chart (SVG) drawn in House League colours */
+        #energy-chart .grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 3 }
+        #energy-chart .axis { stroke: var(--bd); stroke-width: 1.5 }
+        #energy-chart .line { fill: none; stroke: var(--chart-line); stroke-width: 2.5; stroke-linejoin: round }
+        #energy-chart .area { fill: var(--lilac); opacity: .35 }
+        #energy-chart text { font-size: 11px; fill: var(--grey); font-family: var(--lg-body) }
+    </style>
+</head>
+<body class="lg" data-section="smart_devices">
+    <div id="header"></div>
+
+    <main class="lg-body scr on">
+
+        <div class="lg-title">
+            <div>
+                <h3>Smart devices</h3>
+                <p>Lights, heating and energy for the whole house.</p>
+            </div>
+            <div class="lg-actions">
+                <a class="cta sm" href="light_color.html"><span class="span">Change light color</span></a>
+            </div>
+        </div>
+
+        <div class="banner" id="response-message" hidden><div class="b-t"></div></div>
+
+        <div class="cols even">
+            <div class="stack">
+                <!-- Common area lights -->
+                <section class="card" aria-labelledby="lights-title" id="common-lights-card" hidden>
+                    <div class="card-h" id="lights-title">Common area lights</div>
+                    <!-- JS will fill this list -->
+                    <div id="common-lights"></div>
+                </section>
+
+                <!-- Temperature -->
+                <section class="card" aria-labelledby="temp-title" id="common-temperature-card" hidden>
+                    <div class="card-h" id="temp-title">Temperature</div>
+                    <div id="common-temperature"></div>
+                </section>
+
+                <!-- Rooms (grouped per room) -->
+                <!-- TODO: REMOVE PLACEHOLDER -->
+                <section class="card" aria-labelledby="rooms-title">
+                    <div class="card-h" id="rooms-title">Rooms</div>
+                    <div id="rooms">
+                        <div class="sub-h">Room 1</div>
+                        <div class="row"><b><label for="r1-light">Ceiling light</label></b><span class="sw"><input type="checkbox" id="r1-light" role="switch"></span></div>
+                        <div class="row"><b><label for="r1-desk">Desk lamp</label></b><span class="sw"><input type="checkbox" id="r1-desk" role="switch"></span></div>
+                        <div class="sub-h">Room 2</div>
+                        <div class="row"><b><label for="r2-light">Ceiling light</label></b><span class="sw"><input type="checkbox" id="r2-light" role="switch"></span></div>
+                        <div class="row"><b><label for="r2-desk">Desk lamp</label></b><span class="sw"><input type="checkbox" id="r2-desk" role="switch"></span></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="stack">
+                <!-- Energy -->
+                <section class="card" aria-labelledby="energy-title">
+                    <div class="card-h" id="energy-title">Energy</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:6px 0 12px">
+                        <div><div class="big-num" id="energy-total">12.4 kWh</div><span class="hint">Used in this period</span></div>
+                    </div>
+                    <div class="ranges" role="group" aria-label="Time range" style="margin-bottom:10px">
+                        <button type="button" data-range="1D" class="on" aria-pressed="true">1D</button>
+                        <button type="button" data-range="1W" aria-pressed="false">1W</button>
+                        <button type="button" data-range="1M" aria-pressed="false">1M</button>
+                        <button type="button" data-range="1Y" aria-pressed="false">1Y</button>
+                        <button type="button" data-range="Max" aria-pressed="false">Max</button>
+                    </div>
+                    <!-- Placeholder chart: JS will draw the real data here -->
+                    <div class="chart" id="energy-chart">
+                        <svg viewBox="0 0 600 240" role="img" aria-label="Energy use over the selected period">
+                            <line class="grid" x1="40" y1="20" x2="590" y2="20"/>
+                            <line class="grid" x1="40" y1="110" x2="590" y2="110"/>
+                            <line class="axis" x1="40" y1="200" x2="590" y2="200"/>
+                            <line class="axis" x1="40" y1="20" x2="40" y2="200"/>
+                            <text x="32" y="24" text-anchor="end">2</text>
+                            <text x="32" y="114" text-anchor="end">1</text>
+                            <text x="32" y="204" text-anchor="end">0</text>
+                            <path class="area" d="M40 196 L66 188 L112 168 L158 156 L180 146 L210 128 L240 96 L264 62 L290 128 L314 146 L350 156 L390 172 L420 190 L456 158 L490 120 L520 104 L550 98 L590 96 L590 200 L40 200 Z"/>
+                            <path class="line" d="M40 196 L66 188 L112 168 L158 156 L180 146 L210 128 L240 96 L264 62 L290 128 L314 146 L350 156 L390 172 L420 190 L456 158 L490 120 L520 104 L550 98 L590 96"/>
+                            <text x="40" y="222" text-anchor="middle">00:00</text>
+                            <text x="177" y="222" text-anchor="middle">06:00</text>
+                            <text x="315" y="222" text-anchor="middle">12:00</text>
+                            <text x="452" y="222" text-anchor="middle">18:00</text>
+                            <text x="585" y="222" text-anchor="end">24:00</text>
+                        </svg>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="include.js?v=4"></script>
+    <script src="js/config.js"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/smart_devices.js"></script>
+</body>
+</html>

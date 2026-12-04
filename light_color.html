@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Light colour | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+</head>
+<body class="lg" data-section="smart_devices">
+    <div id="header"></div>
+
+    <main class="lg-body scr on" id="light-color">
+        <div class="crumb"><a href="smart_devices.html">Smart devices</a> / Light colour</div>
+
+        <div class="lg-title">
+            <div>
+                <h3>Light colour</h3>
+                <p>Pick a colour and brightness for a Hue light.</p>
+            </div>
+        </div>
+
+        <div class="cols">
+            <!-- Colour wheel + live preview -->
+            <section class="card" aria-labelledby="wheel-title">
+                <div class="card-h" id="wheel-title">Colour</div>
+
+                <div class="lc-wheel" id="hue-wheel">
+                    <div class="lc-wheel__knob" id="hue-knob" tabindex="0" role="slider"
+                         aria-label="Colour: arrow left and right change the hue, up and down the saturation"
+                         aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div>
+                </div>
+
+                <div class="lc-preview">
+                    <div class="lc-bulb" id="hue-preview" aria-hidden="true">
+                        <span class="lc-bulb__glass"></span>
+                        <span class="lc-bulb__base"></span>
+                    </div>
+                    <div class="lc-readout">
+                        <span class="lc-readout__label">Now showing</span>
+                        <p class="lc-readout__value" aria-live="polite">
+                            <span class="lc-readout__chip" id="hue-readout-swatch"></span>
+                            <span id="hue-readout">Hue 0&deg; &middot; Sat 0% &middot; Bri 80%</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controls -->
+            <section class="card" aria-labelledby="controls-title">
+                <div class="card-h" id="controls-title">Controls</div>
+
+                <div class="fld lc-field">
+                    <label class="lc-label" for="hue-light">Light</label>
+                    <!-- Example lights: groupmates fill this list from the Hue API (value = light id) -->
+                    <select id="hue-light">
+                        <option value="1">Your room &middot; Ceiling light</option>
+                        <option value="2">Your room &middot; Desk lamp</option>
+                        <option value="3">Living room</option>
+                        <option value="4">Kitchen</option>
+                    </select>
+                </div>
+
+                <div class="lc-field lc-row">
+                    <label class="lc-label" for="hue-on">Light on</label>
+                    <span class="sw"><input type="checkbox" id="hue-on" role="switch" checked></span>
+                </div>
+
+                <div class="lc-field">
+                    <div class="lc-label-row">
+                        <label class="lc-label" for="hue-bri">Brightness</label>
+                        <output class="lc-bri-value" id="hue-bri-value" for="hue-bri">80%</output>
+                    </div>
+                    <input class="lc-range" type="range" id="hue-bri" min="1" max="100" step="1" value="80">
+                </div>
+
+                <div class="lc-field">
+                    <span class="lc-label" id="whites-label">White</span>
+                    <div class="lc-whites" role="group" aria-labelledby="whites-label">
+                        <button type="button" class="lc-white" data-white="warm" aria-pressed="false"><i style="background:#ffa657"></i>Warm</button>
+                        <button type="button" class="lc-white" data-white="neutral" aria-pressed="false"><i style="background:#ffcea6"></i>Neutral</button>
+                        <button type="button" class="lc-white" data-white="cool" aria-pressed="false"><i style="background:#ebeeff"></i>Cool</button>
+                    </div>
+                </div>
+
+                <div class="lc-field">
+                    <span class="lc-label" id="swatches-label">Colours</span>
+                    <div class="lc-swatches" role="group" aria-labelledby="swatches-label">
+                        <button type="button" class="lc-swatch" data-hue="0"   data-sat="100" aria-pressed="false" aria-label="Red"    style="--c:#ff0000"></button>
+                        <button type="button" class="lc-swatch" data-hue="30"  data-sat="100" aria-pressed="false" aria-label="Orange" style="--c:#ff8000"></button>
+                        <button type="button" class="lc-swatch" data-hue="55"  data-sat="100" aria-pressed="false" aria-label="Yellow" style="--c:#ffea00"></button>
+                        <button type="button" class="lc-swatch" data-hue="120" data-sat="100" aria-pressed="false" aria-label="Green"  style="--c:#00ff00"></button>
+                        <button type="button" class="lc-swatch" data-hue="180" data-sat="100" aria-pressed="false" aria-label="Cyan"   style="--c:#00ffff"></button>
+                        <button type="button" class="lc-swatch" data-hue="230" data-sat="100" aria-pressed="false" aria-label="Blue"   style="--c:#0040ff"></button>
+                        <button type="button" class="lc-swatch" data-hue="275" data-sat="100" aria-pressed="false" aria-label="Purple" style="--c:#9900ff"></button>
+                        <button type="button" class="lc-swatch" data-hue="320" data-sat="80"  aria-pressed="false" aria-label="Pink"   style="--c:#ff33bb"></button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="include.js?v=4"></script>
+    <script src="js/color-wheel.js"></script>
+</body>
+</html>

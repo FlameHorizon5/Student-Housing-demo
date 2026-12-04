@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+</head>
+<body class="lg" data-section="profile">
+    <div id="header"></div>
+
+    <main class="lg-body scr on narrow">
+        <div class="card" style="padding:24px">
+            <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+                <div class="prof-head">
+                    <div class="avatar" id="profile-avatar" aria-hidden="true">AR</div>
+                    <div>
+                        <h4 id="profile-name">Anna Rossi</h4>
+                        <p id="profile-email">anna@example.com</p>
+                    </div>
+                </div>
+                <div class="lg-actions">
+                    <button class="cta ghost sm" type="button" id="edit-profile"><span class="span">Edit</span></button>
+                    <a class="cta ink sm" href="login.html" id="logout"><span class="span">Log out</span></a>
+                </div>
+            </div>
+
+            <hr class="divider" style="margin:22px 0">
+
+            <div class="cols">
+                <dl class="kv">
+                    <dt>First name</dt><dd id="profile-first-name">Anna</dd>
+                    <dt>Last name</dt><dd id="profile-last-name">Rossi</dd>
+                    <dt>Age</dt><dd id="profile-age">21</dd>
+                    <dt>House</dt><dd id="profile-house">House 1</dd>
+                    <dt>Room</dt><dd id="profile-room">3</dd>
+                    <dt>Kit</dt><dd><a class="link" href="kit_shop.html">Kit shop ›</a></dd>
+                    <dt>Password</dt><dd><a class="link" href="new_password.html">Change password ›</a></dd>
+                </dl>
+                <div class="stack">
+                    <div class="stats">
+                        <div class="stat"><small>Streak</small><b>0</b><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div></div>
+                        <div class="stat y"><small>Points</small><b>0</b></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="include.js?v=4"></script>
+    <script src="js/config.js"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

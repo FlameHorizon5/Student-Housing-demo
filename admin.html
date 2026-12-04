@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Houses | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+</head>
+<body class="lg" data-section="admin">
+    <div id="header" data-src="admin_header.html"></div>
+
+    <main class="lg-body scr on">
+        <div class="lg-title">
+            <div>
+                <h3>Houses</h3>
+                <p>All the houses you manage.</p>
+            </div>
+            <a class="cta" href="#add-house"><span class="span">Add house</span></a>
+        </div>
+
+        <div class="card flush">
+            <div class="tbl-wrap">
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th scope="col">House</th>
+                            <th scope="col">City</th>
+                            <th scope="col"># Tenants</th>
+                            <th scope="col">Rooms available</th>
+                            <th scope="col">Energy vs last month</th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <!-- Filled by js/admin.js (rows link to house_detail.html?id=...) -->
+                    <tbody id="houses-table"></tbody>
+                </table>
+            </div>
+        </div>
+        <span class="hint">Energy is compared with last month. Click a house to open it.</span>
+
+        <div class="card" id="add-house" style="margin-top:24px">
+            <div class="card-h">Add house</div>
+            <form id="add-house-form" class="form">
+                <p class="form-error" id="add-house-error" role="alert" hidden><span>Adding the house failed. Check the details and try again.</span></p>
+                <p class="hint" id="add-house-done" role="status" hidden></p>
+
+                <div class="fld"><label for="house-city">City</label><input id="house-city" type="text" required></div>
+                <div class="fld"><label for="house-street">Street</label><input id="house-street" type="text" required></div>
+                <div class="fld"><label for="house-number">House number</label><input id="house-number" type="number" min="1" required></div>
+                <div class="fld"><label for="house-postcode">Postcode (digits)</label><input id="house-postcode" type="number" min="0"></div>
+                <div class="fld"><label for="house-size">Total m²</label><input id="house-size" type="number" min="1" required></div>
+                <div class="fld"><label for="house-price">Rent per room (€ / month)</label><input id="house-price" type="number" min="0" required></div>
+                <div class="fld"><label for="house-rooms">Number of rooms</label><input id="house-rooms" type="number" min="1" max="50" required></div>
+
+                <div class="form-actions">
+                    <button class="cta" type="submit"><span class="span">Add house</span></button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="include.js?v=4"></script>
+    <script src="js/config.js"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

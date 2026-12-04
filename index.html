@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Housemates</title>
+<script>if(!/[?&]v=/.test(location.search)&&matchMedia('(max-width: 760px)').matches)location.replace('mobile.html?v=m')</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Archivo:wght@400;500;600;700;800&family=Archivo+Black&display=swap">
+<style>
+/* Layout: a demo panel on the left and a desktop browser window on the right; below 1000px the panel sits above the window. */
+:root {
+  --bg: #f5f5f8; --fg: #16161d; --muted: #5d5d6e; --line: #dadae3; --chip: #e8e8ef;
+  --f-head: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --ink: #0d0d12; --purple: #6225e6; --yellow: #fbc638; --pitch: #eeedf7; --paper: #ffffff; --grey: #55546a; --rule: #d3d2e3; --lilac: #9b7bff;
+  /* roles that --ink covers in light mode; dark mode gives each its own value */
+  --bd: var(--ink); --sh: var(--ink); --nav: var(--ink); --ptext: var(--purple); --on-y: var(--ink); --chart-line: var(--purple);
+  --me-row: #fff4d1; --hover-tint: #f4f1ff; --hatch-a: #f2f1f8; --hatch-b: #e9e8f2; --dim: #b0afc4; --past: #f6f5fb;
+  --lg-display: "Archivo Black", "Arial Black", sans-serif;
+  --lg-body: "Archivo", "Arial", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111117; --fg: #ececf3; --muted: #9b9bad; --line: #2b2b37; --chip: #24242e; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #111117; --fg: #ececf3; --muted: #9b9bad; --line: #2b2b37; --chip: #24242e; color-scheme: dark }
+
+* { box-sizing: border-box }
+html, body { margin: 0 }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); line-height: 1.5; min-height: 100vh;
+  display: flex; justify-content: center; align-items: flex-start; gap: 36px; padding: 32px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)) }
+
+/* Demo panel */
+.side { width: 300px; flex: none; display: grid; gap: 18px; position: sticky; top: 32px }
+.side .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-weight: 600 }
+.side h1 { font-family: var(--f-head); font-size: 32px; line-height: 1.05; letter-spacing: -.02em; margin: 6px 0 0 }
+.side p { margin: 0; color: var(--muted); font-size: 14.5px }
+.side h2 { font-family: var(--f-head); font-size: 15px; margin: 0 0 8px }
+.side ol { margin: 0; padding-left: 20px; font-size: 14px; display: grid; gap: 5px }
+.jump { display: flex; flex-wrap: wrap; gap: 6px }
+.jump button { font: 500 13px var(--f-body); background: var(--chip); color: var(--fg); border: 0; padding: 5px 11px; border-radius: 99px; cursor: pointer }
+.jump button:hover { background: var(--line) }
+.jump button.on { background: var(--fg); color: var(--bg) }
+.reset { justify-self: start; font: 600 13px var(--f-body); background: transparent; color: var(--fg); border: 1px solid var(--line); padding: 6px 12px; border-radius: 8px; cursor: pointer }
+.reset:hover { background: var(--chip) }
+.side-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.reset.mode { display: inline-flex; align-items: center; gap: 8px }
+.reset.mode i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid currentColor }
+.reset.mode.on { background: var(--fg); color: var(--bg); border-color: var(--fg) }
+.reset.mode.on i { background: currentColor }
+
+/* Browser window */
+.win { flex: 0 1 1100px; min-width: 0; height: calc(100vh - 64px); min-height: 560px; display: flex; flex-direction: column;
+  border: 1px solid #c9c9d4; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -24px rgba(13,13,18,.4) }
+.chrome { flex: none; display: flex; align-items: center; gap: 16px; padding: 9px 14px; background: #e9e9ef; border-bottom: 1px solid #d3d3dc }
+.dots { display: flex; gap: 7px; flex: none }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57 }
+.dots i:nth-child(2) { background: #febc2e } .dots i:nth-child(3) { background: #28c840 }
+.addr { flex: 1; max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #d3d3dc; border-radius: 7px; padding: 4px 12px;
+  font: 500 13px var(--f-body); color: #5d5d6e; white-space: nowrap; overflow: hidden }
+.addr svg { width: 12px; height: 12px; flex: none }
+.addr b { color: #16161d; font-weight: 600 }
+.chrome-end { width: 55px; flex: none }
+html.dark .chrome { background: #1d1c27; border-color: #000 }
+html.dark .addr { background: #2a2938; border-color: #000; color: #9b9bad }
+html.dark .addr b { color: #ececf3 }
+html.dark .win { border-color: #000 }
+@media (max-width: 999px) {
+  body { display: block; padding-top: 20px }
+  .side { position: static; width: auto; max-width: 720px; margin: 0 auto 24px }
+  .win { height: min(860px, calc(100vh - 32px)) }
+  .chrome-end { display: none }
+}
+
+/* ===== House League app ===== */
+.lg { font-family: var(--lg-body); color: var(--ink); background: var(--pitch); font-size: 15px; line-height: 1.45 }
+.lg h3, .lg h4 { margin: 0 }
+.app { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; isolation: isolate }
+html.dark .app { color-scheme: dark }
+
+/* Top nav (built by JS) */
+.lg-nav { flex: none; background: var(--nav); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 12px 24px; flex-wrap: wrap; position: relative; z-index: 2 }
+.app.bare .lg-nav { display: none }
+.lg-logo { font: 400 18px var(--lg-display); letter-spacing: .5px; transform: skewX(-12deg); display: inline-flex; align-items: center; gap: 0; white-space: nowrap; color: inherit; background: none; border: 0; padding: 0 } .lg-logo .admin { margin-left: 10px }
+button.lg-logo { cursor: pointer }
+.lg-logo em { font-style: normal; color: var(--yellow) }
+.lg-logo .admin { font: 800 10px var(--lg-body); letter-spacing: .14em; background: var(--yellow); color: var(--ink); padding: 3px 7px }
+.lg-links { display: flex; gap: 4px; flex-wrap: wrap }
+.lg-link { position: relative; color: #c9c8da; font: 700 13px var(--lg-body); text-transform: uppercase; letter-spacing: .08em; padding: 6px 11px; transform: skewX(-15deg); background: transparent; border: 0; cursor: pointer }
+.lg-link:hover:not(.on) { color: var(--yellow) }
+.lg-link.on { background: var(--purple); color: #fff; box-shadow: 4px 4px 0 var(--yellow) }
+.lg-link .dot { position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; background: var(--yellow); border: 2px solid var(--nav) }
+.lg-right { display: inline-flex; align-items: center; gap: 14px }
+.lg-me { font: 800 13px var(--lg-body); color: var(--yellow); background: transparent; border: 0; cursor: pointer; padding: 6px 10px; transform: skewX(-12deg); font-variant-numeric: tabular-nums; text-transform: uppercase; letter-spacing: .04em }
+.lg-me:hover { box-shadow: inset 0 0 0 2px var(--yellow) }
+.lg-me.on { background: var(--yellow); color: #0d0d12 }
+.mode-top { width: 32px; height: 32px; display: grid; place-items: center; background: transparent; border: 2px solid var(--yellow); color: var(--yellow); transform: skewX(-12deg); cursor: pointer; padding: 0; flex: none }
+.mode-top svg { width: 16px; height: 16px; transform: skewX(12deg) }
+.mode-top .sun, .mode-top.on .moon { display: none }
+.mode-top.on .sun { display: block }
+.mode-top:hover, .mode-top.on { background: var(--yellow); color: #0d0d12 }
+.mode-top:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px }
+.pal-top { width: 32px; height: 32px; border: 2px solid #f1f0f8; transform: skewX(-12deg); cursor: pointer; padding: 0; flex: none; background: linear-gradient(135deg, var(--purple) 0 50%, var(--yellow) 50% 100%) }
+.pal-top:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px }
+.pump { animation: pump .5s; display: inline-block }
+@keyframes pump { 40% { transform: scale(1.25) } }
+
+/* Scrolling page area: one .scr per screen */
+.view { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; position: relative; container-type: inline-size }
+.scr { display: none; padding: 28px 28px 40px; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start }
+.scr.on { display: grid; animation: slide .28s ease-out }
+.scr.fwd.on { animation-name: slideIn }
+.scr.narrow { justify-items: center }
+@keyframes slide { from { opacity: 0; transform: translateY(8px) } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(28px) } }
+
+.lg-title { display: flex; flex-wrap: wrap; gap: 16px 24px; justify-content: space-between; align-items: end }
+.lg-title h3 { font: 400 clamp(26px, 4vw, 38px) var(--lg-display); text-transform: uppercase; letter-spacing: -.01em; line-height: 1 }
+.lg-title p { margin: 8px 0 0; font-weight: 600 }
+.lg-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center }
+.crumb { font: 800 12px var(--lg-body); text-transform: uppercase; letter-spacing: .1em; color: var(--grey) }
+.crumb button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--ptext); background: none; border: 0; padding: 0; cursor: pointer }
+.crumb button:hover { text-decoration: underline }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start }
+.cols.wide-left { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) }
+.cols.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+.stack { display: grid; gap: 24px; align-content: start }
+@container (max-width: 820px) { .cols, .cols.wide-left, .cols.even { grid-template-columns: minmax(0, 1fr) } }
+
+/* Buttons (mobinkakei / cold-bat-89) */
+.cta { display: inline-flex; align-items: center; justify-content: center; padding: 9px 24px; font: 800 16px var(--lg-body); text-transform: uppercase; letter-spacing: .02em; color: #fff; background: var(--purple); transition: 1s; box-shadow: 6px 6px 0 var(--sh); transform: skewX(-15deg); border: 0; cursor: pointer; white-space: nowrap }
+.cta:focus { outline: none } .cta:focus-visible { box-shadow: 6px 6px 0 var(--sh), 0 0 0 3px var(--yellow) }
+.cta:hover { transition: .5s; box-shadow: 10px 10px 0 var(--yellow) }
+.cta:active { transition: .1s; box-shadow: 2px 2px 0 var(--sh); translate: 3px 3px }
+.cta > .span { transform: skewX(15deg); display: inline-block }
+.cta .second { width: 20px; margin-left: 20px; transition: .5s; display: flex }
+/* the button keeps its size on hover (growing it made the hover flicker); the arrow just slides */
+.cta:hover .second { transform: translateX(6px) }
+.cta .second svg { width: 40px; height: 17px; overflow: visible }
+.cta .one { transition: .4s; transform: translateX(-60%) }
+.cta .two { transition: .5s; transform: translateX(-30%) }
+.cta:hover .three { animation: lgcol 1s infinite .2s }
+.cta:hover .one { transform: translateX(0); animation: lgcol 1s infinite .6s }
+.cta:hover .two { transform: translateX(0); animation: lgcol 1s infinite .4s }
+@keyframes lgcol { 0% { fill: #fff } 50% { fill: var(--yellow) } 100% { fill: #fff } }
+.cta.sm { font-size: 12px; padding: 6px 14px; box-shadow: 4px 4px 0 var(--sh) }
+.cta.sm:hover { box-shadow: 6px 6px 0 var(--yellow) }
+.cta.ghost { background: var(--paper); color: var(--ink); outline: 2px solid var(--bd); outline-offset: -2px }
+.cta.ghost:hover { box-shadow: 8px 8px 0 var(--yellow) }
+.cta.ghost.sm:hover { box-shadow: 6px 6px 0 var(--yellow) }
+.cta.ink { background: var(--nav); color: #fff; box-shadow: 6px 6px 0 var(--purple) }
+.cta.ink.sm { box-shadow: 4px 4px 0 var(--purple) }
+.cta.ink:hover { box-shadow: 8px 8px 0 #ff5a5a }
+
+/* Cards */
+.card { background: var(--paper); border: 2px solid var(--bd); box-shadow: 6px 6px 0 var(--sh); padding: 16px 18px; min-width: 0 }
+.card.flush { padding: 0 }
+.card-h { font: 800 13px var(--lg-body); text-transform: uppercase; letter-spacing: .1em; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px }
+.card.flush .card-h { padding: 14px 18px 8px; margin: 0 }
+.sub-h { font: 800 11px var(--lg-body); text-transform: uppercase; letter-spacing: .12em; color: var(--ptext); margin-top: 10px }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; min-height: 50px }
+.row + .row { border-top: 2px dashed var(--rule) }
+.row small { display: block; font-size: 12.5px; color: var(--grey); font-weight: 600 }
+.row.fade { opacity: .5 }
+.row.fade > div:first-child { text-decoration: line-through }
+.pts { font: 800 12px var(--lg-body); background: var(--yellow); padding: 2px 7px; transform: skewX(-12deg); display: inline-block; margin-left: 6px; white-space: nowrap }
+.hint { font-size: 12.5px; color: var(--grey); font-weight: 600 }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+.stat { background: var(--purple); color: #fff; border: 2px solid var(--bd); box-shadow: 6px 6px 0 var(--sh); padding: 12px 14px; transform: skewX(-4deg) }
+.stat.y { background: var(--yellow); color: var(--ink) }
+.stat small { font: 800 11px var(--lg-body); text-transform: uppercase; letter-spacing: .12em; display: block }
+.stat b { display: block; font: 400 34px var(--lg-display); line-height: 1.05; font-variant-numeric: tabular-nums }
+.bars { display: flex; gap: 4px; margin-top: 6px }
+.bars i { width: 14px; height: 8px; background: var(--yellow); transform: skewX(-15deg) }
+.bars i.off { background: rgba(255,255,255,.28) }
+
+/* Toggles, steppers */
+.sw { width: 46px; height: 24px; background: var(--rule); border: 2px solid var(--bd); position: relative; transform: skewX(-15deg); flex: none; cursor: pointer; padding: 0; vertical-align: middle }
+.sw::after { content: ""; box-sizing: border-box; position: absolute; width: 16px; height: 16px; background: var(--paper); border: 2px solid var(--bd); top: 2px; left: 2px; transition: left .2s, background .2s }
+.sw.on { background: var(--purple) }
+.sw.on::after { left: 24px; background: var(--yellow) }
+.sw:focus-visible { outline: 3px solid var(--yellow) }
+.step { display: inline-flex; align-items: center; font: 800 14px var(--lg-body); font-variant-numeric: tabular-nums }
+.step button { width: 28px; height: 28px; border: 2px solid var(--bd); background: var(--paper); font: 800 15px var(--lg-body); cursor: pointer; transform: skewX(-12deg); padding: 0; color: var(--ink) }
+.step button:hover, .step button:active { background: var(--yellow) }
+.step span { min-width: 72px; text-align: center }
+
+/* Chips, people, votes */
+.chip { display: inline-block; font: 800 11px var(--lg-body); text-transform: uppercase; letter-spacing: .08em; padding: 3px 9px; transform: skewX(-12deg); white-space: nowrap; border: 2px solid var(--bd) }
+.chip.done { background: var(--purple); color: #fff; border-color: var(--purple) }
+.chip.todo { background: var(--paper) }
+.chip.wait { background: var(--yellow) }
+.chip.late { background: var(--nav); color: var(--yellow) }
+.chip.ok { background: var(--paper); color: var(--ptext); border-color: var(--purple) }
+.who { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap }
+.who i { width: 10px; height: 10px; transform: skewX(-15deg); display: inline-block; flex: none }
+.votes { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-weight: 700 }
+.vbar { width: 70px; height: 9px; background: var(--rule); position: relative; transform: skewX(-15deg) }
+.vbar i { position: absolute; inset: 0 auto 0 0; background: var(--purple); transition: width .5s }
+.yn { display: inline-flex; gap: 10px; align-items: center; margin-left: 8px }
+
+/* Tables */
+.tbl-wrap { overflow-x: auto }
+.tbl { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 14px }
+.tbl th { background: var(--nav); color: #fff; text-align: left; font: 800 11px var(--lg-body); text-transform: uppercase; letter-spacing: .1em; padding: 10px 14px; white-space: nowrap }
+.tbl td { padding: 11px 14px; border-top: 2px dashed var(--rule); vertical-align: middle }
+.tbl tr:first-child td { border-top: 0 }
+.tbl td.num { font-variant-numeric: tabular-nums; font-weight: 700 }
+.tbl tr.me td { background: var(--me-row) }
+.tbl .rk { font: 400 18px var(--lg-display); width: 36px }
+.tbl tbody tr.click { cursor: pointer }
+.tbl tbody tr.click:hover td { background: var(--hover-tint) }
+.tbl .chev { font: 800 18px var(--lg-body); color: var(--ptext); text-align: right }
+
+/* Forms */
+.form { display: grid; gap: 14px }
+.fld { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 16px; align-items: center }
+.fld.fld-top { align-items: start }
+.fld label, .fld > span { font: 800 12px var(--lg-body); text-transform: uppercase; letter-spacing: .08em }
+.fld input, .fld textarea, .fld select { width: 100%; border: 2px solid var(--bd); background: var(--paper); padding: 9px 11px; font: 500 15px var(--lg-body); color: var(--ink); border-radius: 0; transition: box-shadow .2s; -webkit-appearance: none; appearance: none }
+.fld select { background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat }
+.fld textarea { min-height: 84px; resize: vertical }
+.fld input:focus, .fld textarea:focus, .fld select:focus { outline: none; box-shadow: 5px 5px 0 var(--purple) }
+.fld input[readonly] { background: repeating-linear-gradient(-45deg, var(--hatch-a) 0 6px, var(--hatch-b) 6px 12px); color: var(--grey); border-color: var(--rule) }
+.divider { border: 0; border-top: 2px dashed var(--rule); margin: 4px 0; width: 100% }
+.form-actions { display: flex; justify-content: flex-end; gap: 18px; flex-wrap: wrap; padding-top: 6px }
+@container (max-width: 600px) { .fld { grid-template-columns: minmax(0, 1fr) } }
+.pts-pick { display: flex; gap: 8px; flex-wrap: wrap }
+.pts-pick button, .ranges button { font: 800 13px var(--lg-body); border: 2px solid var(--bd); background: var(--paper); padding: 6px 12px; transform: skewX(-12deg); cursor: pointer; color: var(--ink) }
+.pts-pick button.on { background: var(--yellow) }
+.ranges { display: flex; gap: 6px; flex-wrap: wrap }
+.ranges button { font-size: 12px; padding: 3px 10px }
+.ranges button.on { background: var(--purple); color: #fff; border-color: var(--purple) }
+#f-ratings .fld { gap: 12px }
+#f-ratings .ranges { margin-top: 2px }
+
+/* Login / new password: full window, purple field with the yellow slash */
+.scr.auth-scr { min-height: 100%; padding: 48px 20px; background: var(--purple); position: relative; overflow: hidden; place-items: center }
+.scr.auth-scr::before { content: ""; position: absolute; width: 140%; height: 120px; background: var(--yellow); transform: rotate(-12deg); top: 62%; left: -20% }
+.scr.auth-scr::after { content: ""; position: absolute; width: 140%; height: 22px; background: var(--nav); transform: rotate(-12deg); top: calc(62% + 140px); left: -20% }
+.auth { position: relative; z-index: 1; width: min(460px, 100%); display: grid; gap: 18px }
+.auth .lg-logo { color: #fff; font-size: 26px; justify-self: center }
+.auth .card { padding: 24px 24px 28px; box-shadow: 10px 10px 0 var(--sh) }
+.auth h3 { font: 400 30px var(--lg-display); text-transform: uppercase; margin-bottom: 16px }
+.auth .fld { grid-template-columns: minmax(0, 1fr); gap: 6px }
+.auth-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px }
+.link { font: 700 13px var(--lg-body); color: var(--ptext); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
+.auth .land { justify-self: center; color: #fff; background: var(--nav); text-decoration: none; padding: 7px 14px; transform: skewX(-12deg); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 800 }
+.meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: -4px 0 18px }
+.meter i { height: 9px; background: var(--rule); transform: skewX(-15deg); transition: background .2s }
+.meter i.on { background: var(--purple) }
+.meter-l { font: 800 11px var(--lg-body); text-transform: uppercase; letter-spacing: .1em; margin: -10px 0 16px; color: var(--ptext) }
+.rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 13px; font-weight: 600 }
+.rules li::before { content: "✓"; display: inline-block; width: 20px; color: var(--ptext); font-weight: 800 }
+.rules li.no { color: var(--grey) }
+.rules li.no::before { content: "–"; color: var(--grey) }
+
+/* Vote banner */
+.banner { display: flex; align-items: center; gap: 16px 22px; flex-wrap: wrap; background: var(--yellow); border: 2px solid var(--bd); box-shadow: 6px 6px 0 var(--sh); padding: 12px 18px; position: relative; overflow: hidden; cursor: pointer }
+.banner::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 18px; background: repeating-linear-gradient(-45deg, var(--nav) 0 6px, var(--yellow) 6px 12px) }
+.banner .b-t { padding-left: 14px; flex: 1; min-width: 220px; font-weight: 600 }
+.banner b { font: 800 13px var(--lg-body); text-transform: uppercase; letter-spacing: .1em; display: block }
+
+/* Calendar (built by JS) */
+.cal-wrap { overflow-x: auto }
+.cal { min-width: 560px; display: grid; border: 2px solid var(--bd) }
+.cal-head { display: grid; grid-template-columns: repeat(7, 1fr); background: var(--nav); color: #fff; font: 800 11px var(--lg-body); text-transform: uppercase; letter-spacing: .1em }
+.cal-head span { padding: 8px 10px }
+.cweek { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: min-content; row-gap: 5px; padding-bottom: 10px; min-height: 92px;
+  background-image: linear-gradient(to right, var(--rule) 2px, transparent 2px); background-size: calc(100% / 7) 100%; border-top: 2px solid var(--rule) }
+.cweek:first-of-type { border-top: 0 }
+.day { grid-row: 1; padding: 6px 10px 0; font: 800 12px var(--lg-body); font-variant-numeric: tabular-nums; color: var(--grey) }
+.day.today { color: var(--ink) }
+.day.today span { background: var(--yellow); padding: 1px 6px; transform: skewX(-12deg); display: inline-block }
+.day.dim { color: var(--dim) }
+.ev { font: 800 11px var(--lg-body); padding: 3px 8px; margin: 0 6px; transform: skewX(-12deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; min-width: 0 }
+.ev.sam { background: var(--yellow); color: var(--ink) }
+.ev.noor { background: var(--purple) }
+.ev.jesse { background: var(--nav) }
+.ev.mila { background: var(--lilac) }
+.ev.done { opacity: .45; text-decoration: line-through }
+.ev.pending { background: transparent; color: var(--ink); outline: 2px dashed var(--purple); outline-offset: -2px }   /* new chore, waiting for votes */
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; font-weight: 700; margin-top: 12px }
+
+/* Processing */
+.proc-wrap { min-height: 420px; display: grid; place-items: center }
+.proc { display: grid; justify-items: center; text-align: center; gap: 14px; width: min(540px, 100%); padding: 28px 24px }
+.arrows { width: 120px; height: 78px; transform: skewX(-8deg) }
+.arrows path { fill: var(--purple); animation: lgproc 1.2s infinite }
+.arrows .two { animation-delay: .2s } .arrows .one { animation-delay: .4s }
+@keyframes lgproc { 0%, 100% { fill: var(--purple) } 50% { fill: var(--yellow) } }
+.proc h3 { font: 400 32px var(--lg-display); text-transform: uppercase; line-height: 1.05 }
+.proc p { margin: 0; font-weight: 600; color: var(--grey) }
+
+/* Energy */
+.chart svg { width: 100%; height: auto; display: block }
+.big-num { font: 400 30px var(--lg-display); line-height: 1; font-variant-numeric: tabular-nums }
+.goal { height: 14px; background: var(--rule); position: relative; transform: skewX(-15deg); margin: 10px 0 6px; border: 2px solid var(--bd) }
+.goal i { position: absolute; inset: 0 auto 0 0; background: var(--purple) }
+.goal b { position: absolute; top: -6px; bottom: -6px; width: 3px; background: var(--nav) }
+
+/* Profile */
+.avatar { width: 84px; height: 84px; background: var(--purple); color: #fff; display: grid; place-items: center; font: 400 30px var(--lg-display); transform: skewX(-8deg); border: 3px solid var(--bd); box-shadow: 6px 6px 0 var(--yellow); flex: none }
+.prof-head { display: flex; gap: 22px; align-items: center; flex-wrap: wrap }
+.prof-head h4 { font: 400 28px var(--lg-display); text-transform: uppercase; line-height: 1 }
+.prof-head p { margin: 6px 0 0; font-weight: 600; color: var(--grey) }
+.kv { display: grid; grid-template-columns: 1fr auto; font-size: 14.5px; margin: 0 }
+.kv dt, .kv dd { padding: 9px 0; border-top: 2px dashed var(--rule); margin: 0 }
+.kv dt:first-of-type, .kv dd:first-of-type { border-top: 0 }
+.kv dt { font: 800 12px var(--lg-body); text-transform: uppercase; letter-spacing: .08em; display: flex; align-items: center }
+.kv dd { font-weight: 600; text-align: right }
+.trophies { display: flex; gap: 10px; flex-wrap: wrap }
+.trophy { border: 2px solid var(--bd); padding: 6px 12px; font: 800 12px var(--lg-body); text-transform: uppercase; letter-spacing: .06em; transform: skewX(-12deg); background: var(--paper) }
+.trophy.gold { background: var(--yellow) }
+
+/* Toast, delete dialog, confetti (all inside the window) */
+.toast { position: absolute; right: 24px; bottom: 24px; width: min(380px, calc(100% - 48px)); z-index: 30; background: var(--yellow); color: var(--ink); border: 2px solid var(--bd); box-shadow: 5px 5px 0 var(--sh);
+  padding: 11px 14px; font: 800 13.5px var(--lg-body); transform: translateY(20px) skewX(-4deg); opacity: 0; pointer-events: none; transition: .25s }
+.toast.on { opacity: 1; transform: translateY(0) skewX(-4deg) }
+.toast.purple { background: var(--purple); color: #fff }
+.modal-bg { position: absolute; inset: 0; background: rgba(13,13,18,.55); z-index: 40; display: none; place-items: center; padding: 20px }
+.modal-bg.on { display: grid }
+.modal { background: var(--pitch); width: min(440px, 100%); border: 3px solid var(--bd); box-shadow: 10px 10px 0 var(--purple); padding: 24px; display: grid; gap: 12px; animation: pop .2s ease-out }
+@keyframes pop { from { transform: scale(.94); opacity: 0 } }
+.modal h3 { font: 400 24px var(--lg-display); text-transform: uppercase; margin: 0 }
+.modal p { margin: 0 0 10px; font-weight: 600; color: var(--grey) }
+.confetti { position: absolute; inset: 0; pointer-events: none; z-index: 35; overflow: hidden }
+.confetti i { position: absolute; top: -20px; width: 10px; height: 16px; transform: skewX(-15deg); animation: fall 1.6s ease-in forwards }
+@keyframes fall { to { top: 110%; rotate: 400deg } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important } }
+
+/* ===== Dark mode: everything below only applies while <html> has the class "dark" ===== */
+/* it only changes the app inside the window; the page around it keeps its own colours */
+html.dark, html.dark[data-theme] {
+  --ink: #f1f0f8; --purple: #6225e6; --yellow: #fbc638; --pitch: #16151f; --paper: #252434;
+  --grey: #b6b4cc; --rule: #3e3c55; --lilac: #a58bff;
+  --bd: #000000; --sh: var(--purple); --nav: #0a0a0f; --ptext: #b8a3ff; --on-y: #0d0d12; --chart-line: var(--lilac);
+  --me-row: #3a3219; --hover-tint: #302b4a; --hatch-a: #1d1c29; --hatch-b: #252433; --dim: #77758f; --past: #1c1b27;
+}
+/* dark text wherever the background is yellow, plus a few dark-only fixes */
+:where(html.dark) .fld input:not([readonly]),
+:where(html.dark) .fld textarea,
+:where(html.dark) .fld select { background-color: #1b1a27 }
+:where(html.dark) .lg-logo .admin,
+:where(html.dark) .stat.y,
+:where(html.dark) .pts,
+:where(html.dark) .chip.wait,
+:where(html.dark) .banner,
+:where(html.dark) .trophy.gold,
+:where(html.dark) .pts-pick button.on,
+:where(html.dark) .step button:hover,
+:where(html.dark) .step button:active,
+:where(html.dark) .day.today span,
+:where(html.dark) .ev.sam,
+:where(html.dark) .toast { color: var(--on-y) }
+:where(html.dark) .toast.purple { color: #fff }
+:where(html.dark) .ev.jesse { background: var(--ink); color: var(--on-y) }
+:where(html.dark) .ev.mila { color: var(--on-y) }
+:where(html.dark) .goal b { background: var(--ink) }
+
+/* ---------- cel-shaded dark mode ----------
+   Outlines stay black; hard shadows use the team colour. Blocks that are
+   already the main colour (Streak, main buttons) get the accent
+   shadow so block and shadow don't merge. Faint halftone dots on the page. */
+:where(html.dark) .view { background-image: radial-gradient(rgba(241, 240, 248, .07) 1.1px, transparent 1.6px); background-size: 14px 14px }
+:where(html.dark) .lg-nav { box-shadow: 0 2px 0 var(--sh) }
+:where(html.dark) .stat:not(.y) { box-shadow: 6px 6px 0 var(--yellow) }
+:where(html.dark) .cta:not(.ghost):not(.ink) { box-shadow: 6px 6px 0 var(--yellow) }
+:where(html.dark) .cta:not(.ghost):not(.ink):hover { box-shadow: 10px 10px 0 var(--lilac) }
+:where(html.dark) .cta.sm:not(.ghost):not(.ink) { box-shadow: 4px 4px 0 var(--yellow) }
+:where(html.dark) .cta.sm:not(.ghost):not(.ink):hover { box-shadow: 6px 6px 0 var(--lilac) }
+:where(html.dark) .cta:not(.ghost):not(.ink):active { box-shadow: 2px 2px 0 var(--yellow) }
+
+/* ---------- colour themes (cycled from the app bar) ---------- */
+html[data-pal="blue"]:not(.dark) { --purple: #1d4ed8; --yellow: #ff8a1f; --lilac: #5b8cff; --pitch: #ecf0f8; --rule: #cdd6e8; --me-row: #ffe9d4; --hover-tint: #eef3ff; --hatch-a: #f0f3f9; --hatch-b: #e6ebf3; --dim: #a9b2c6; --past: #f4f6fb }
+html.dark[data-pal="blue"] { --purple: #1d4ed8; --yellow: #ff8a1f; --lilac: #7aa2ff; --ptext: #93b4ff; --me-row: #3a2a19; --hover-tint: #1f2a4a }
+html[data-pal="green"]:not(.dark) { --purple: #0e7a4f; --yellow: #c8f169; --lilac: #3fbf86; --pitch: #ebf3ee; --rule: #cadccf; --me-row: #f1fbd6; --hover-tint: #e8f5ee; --hatch-a: #eef4f0; --hatch-b: #e4ece6; --dim: #a6b8ac; --past: #f2f8f4 }
+html.dark[data-pal="green"] { --purple: #0e7a4f; --yellow: #c8f169; --lilac: #4fd39a; --ptext: #6fdca8; --me-row: #2c3519; --hover-tint: #1a3228 }
+html[data-pal="red"]:not(.dark) { --purple: #d42a2e; --yellow: #2ec4b6; --lilac: #ff8f91; --pitch: #faf4f4; --rule: #e6d3d3; --me-row: #d6f4f0; --hover-tint: #fdeeee; --hatch-a: #f8f1f1; --hatch-b: #efe6e6; --dim: #c4b1b1; --past: #fbf5f5 }
+html.dark[data-pal="red"] { --purple: #d42a2e; --yellow: #2ec4b6; --lilac: #ff8f91; --ptext: #ff9c9e; --me-row: #17322f; --hover-tint: #3a2022 }
+/* kits you unlock in the Kit shop (same values as the phone demo) */
+html[data-pal="teal"]:not(.dark) { --purple: #0f766e; --yellow: #ff8a65; --lilac: #4fb7ad; --pitch: #eaf4f3; --rule: #c9dedb; --me-row: #ffe6dc; --hover-tint: #e6f4f2; --hatch-a: #eef5f4; --hatch-b: #e3edeb; --dim: #a3b9b6; --past: #f2f8f7 }
+html.dark[data-pal="teal"] { --purple: #0f766e; --yellow: #ff8a65; --lilac: #4fd1c5; --ptext: #6fdccf; --me-row: #3a251c; --hover-tint: #183331 }
+html[data-pal="magenta"]:not(.dark) { --purple: #be185d; --yellow: #7ef0c0; --lilac: #f472b6; --pitch: #f9f0f4; --rule: #e8d0dc; --me-row: #dcfbee; --hover-tint: #fceef4; --hatch-a: #f8f0f4; --hatch-b: #efe4ea; --dim: #c6aebb; --past: #fbf5f8 }
+html.dark[data-pal="magenta"] { --purple: #be185d; --yellow: #7ef0c0; --lilac: #f472b6; --ptext: #ff8fc3; --me-row: #173a2e; --hover-tint: #3a1d2b }
+html[data-pal="orange"]:not(.dark) { --purple: #c2410c; --yellow: #8fd3ff; --lilac: #fb923c; --pitch: #fbf3ee; --rule: #ead7cc; --me-row: #dff1ff; --hover-tint: #fdf0e8; --hatch-a: #f9f2ed; --hatch-b: #f0e6df; --dim: #c8b4a8; --past: #fcf7f3 }
+html.dark[data-pal="orange"] { --purple: #c2410c; --yellow: #8fd3ff; --lilac: #fb923c; --ptext: #ffa070; --me-row: #16303f; --hover-tint: #3a2418 }
+html[data-pal="navy"]:not(.dark) { --purple: #1b2a6b; --yellow: #f0b400; --lilac: #6b7fd6; --pitch: #edeff6; --rule: #cfd4e6; --me-row: #fff0c2; --hover-tint: #eceffa; --hatch-a: #f0f2f8; --hatch-b: #e5e8f1; --dim: #a8aec6; --past: #f4f5fa }
+html.dark[data-pal="navy"] { --purple: #2f48b0; --yellow: #f0b400; --lilac: #8c9cf0; --ptext: #a9b6ff; --me-row: #3a3115; --hover-tint: #1e2547 }
+
+/* points tag in the top bar: your points, opens the Kit shop */
+.pts-tag { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; background: var(--yellow); color: #0d0d12; font: 400 12px var(--lg-display); letter-spacing: .04em; text-transform: uppercase; border: 2px solid #0d0d12; box-shadow: 3px 3px 0 var(--purple); cursor: pointer; transform: skewX(-12deg); white-space: nowrap; font-variant-numeric: tabular-nums; transition: box-shadow .15s, transform .15s; flex: none }
+.pts-tag:hover { box-shadow: 5px 5px 0 var(--purple); transform: skewX(-12deg) translate(-1px,-1px) }
+.pts-tag:active { box-shadow: 1px 1px 0 var(--purple); transform: skewX(-12deg) translate(2px,2px) }
+.pts-tag::after { content: " ›"; font-weight: 700 }
+.pts-tag:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px }
+/* light <-> dark: the new look spreads out in a circle from the button (see swapDark) */
+html.theme-anim::view-transition-old(root),
+html.theme-anim::view-transition-new(root) { animation: none; mix-blend-mode: normal }
+/* scrollbar in the app's colours */
+.view::-webkit-scrollbar { width: 14px; background: var(--pitch) }
+.view::-webkit-scrollbar-thumb { background: var(--purple); border: 2px solid var(--bd) }
+.view::-webkit-scrollbar-thumb:hover { background: var(--yellow) }
+@supports not selector(::-webkit-scrollbar) { .view { scrollbar-color: var(--purple) var(--pitch) } }
+/* ---------- Kit shop ---------- */
+.shop-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr); gap: 24px; align-items: end }
+@container (max-width: 820px) { .shop-head { grid-template-columns: minmax(0, 1fr) } }
+.kits { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 24px }
+.kit { background: var(--paper); border: 2px solid var(--bd); box-shadow: 6px 6px 0 var(--sh); padding: 14px 16px 16px; display: grid; gap: 2px; align-content: start; min-width: 0 }
+.kit.on { box-shadow: 6px 6px 0 var(--purple) }
+:where(html.dark) .kit.on { box-shadow: 6px 6px 0 var(--yellow) }
+/* the swatch always shows the kit's own colours, whatever kit you wear */
+.kit-sw { display: flex; height: 58px; margin: 0 8px 12px; transform: skewX(-12deg); border: 2px solid #0d0d12; overflow: hidden }
+.kit-sw i { flex: 1 }
+.kit-sw i + i { flex: .55; border-left: 2px solid #0d0d12 }
+.kit b { font: 400 18px var(--lg-display); text-transform: uppercase; line-height: 1.1 }
+.kit small { font-size: 12.5px; color: var(--grey); font-weight: 600 }
+.kit-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; min-height: 32px }
+.kit-foot .pts { margin: 0 }
+.kit .cta.locked, .kit .cta.locked:hover { opacity: .55; box-shadow: none; cursor: not-allowed; translate: none }
+.modal .kit-sw { height: 46px; margin: 0 8px 4px }
+
+/* ---------- Light colour (same look as the app's light_color page) ----------
+   Uses the League tokens, so it follows the kits and the dark mode. */
+.lc-dot { display: inline-block; width: 14px; height: 14px; margin-right: 9px; vertical-align: -2px; border: 2px solid var(--bd); background: var(--rule); transform: skewX(-12deg) }
+.lc-row-r { display: inline-flex; align-items: center; gap: 16px; flex: none }
+.lc-label { display: block; font: 800 12px var(--lg-body); text-transform: uppercase; letter-spacing: .08em; color: var(--ink); margin-bottom: 10px }
+.lc-field.fld { grid-template-columns: minmax(0, 1fr); gap: 0 }
+.lc-field.fld label { margin-bottom: 10px }
+.lc-field { margin-top: 20px }
+.card-h + .lc-field { margin-top: 10px }
+.lc-row { display: flex; align-items: center; justify-content: space-between; gap: 16px }
+.lc-row .lc-label { margin-bottom: 0 }
+.lc-label-row { margin-bottom: 10px }
+/* hue clockwise from red at the top; the white radial layer makes the centre white (sat 0) */
+.lc-wheel { position: relative; width: min(100% - 16px, 340px); aspect-ratio: 1; margin: 14px auto 34px; border-radius: 50%; border: 6px solid var(--bd);
+  background: radial-gradient(closest-side, #fff, rgba(255, 255, 255, 0)), conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  box-shadow: 10px 10px 0 var(--purple); touch-action: none; cursor: crosshair; transition: filter .2s }
+.lc-wheel::after { content: ""; position: absolute; top: 9%; left: 15%; width: 18%; height: 7%; background: rgba(255, 255, 255, .55); border-radius: 50%; transform: rotate(-40deg); pointer-events: none }
+.lc-wheel__knob { position: absolute; z-index: 1; width: 30px; height: 30px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 0 0 2px #0d0d12, 3px 3px 0 2px #0d0d12; transform: translate(-50%, -50%); cursor: grab; transition: transform .12s }
+.lc-wheel.is-dragging .lc-wheel__knob { cursor: grabbing; transform: translate(-50%, -50%) scale(1.18) }
+.lc-wheel__knob:focus { outline: none }
+.lc-wheel__knob:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px }
+.is-off .lc-wheel { filter: grayscale(1) opacity(.5) }
+.lc-preview { display: flex; align-items: center; gap: 22px; padding-top: 18px; border-top: 2px dashed var(--rule) }
+.lc-bulb { --bulb: #ffd59e; --glow-1: rgba(255, 213, 158, .6); --glow-2: rgba(255, 213, 158, .3); position: relative; flex: none; width: 112px; height: 128px }
+.lc-bulb__glass { position: absolute; top: 22px; left: 50%; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; background: var(--bulb); border: 2px solid var(--bd);
+  box-shadow: inset -9px -9px 0 rgba(0, 0, 0, .18), 0 0 0 9px var(--glow-1), 0 0 0 18px var(--glow-2); transition: background .2s, box-shadow .2s }
+.lc-bulb__glass::after { content: ""; position: absolute; top: 11px; left: 12px; width: 14px; height: 8px; background: rgba(255, 255, 255, .8); transform: skewX(-15deg) rotate(-30deg) }
+.lc-bulb__base { position: absolute; top: 88px; left: 50%; width: 30px; height: 24px; margin-left: -15px; border: 2px solid var(--bd); background: repeating-linear-gradient(180deg, var(--grey) 0 4px, var(--paper) 4px 8px); transform: skewX(-12deg); box-shadow: 3px 3px 0 var(--sh) }
+.lc-bulb.is-off .lc-bulb__glass { background: var(--rule); box-shadow: inset -9px -9px 0 rgba(0, 0, 0, .18) }
+.lc-readout { min-width: 0 }
+.lc-readout__label { display: block; font: 800 11px var(--lg-body); text-transform: uppercase; letter-spacing: .12em; color: var(--grey) }
+.lc-readout__value { display: flex; align-items: center; gap: 10px; margin: 6px 0 0; font: 400 19px var(--lg-display); text-transform: uppercase; line-height: 1.2; font-variant-numeric: tabular-nums }
+.lc-readout__chip { flex: none; width: 18px; height: 18px; border: 2px solid var(--bd); background: var(--rule); transform: skewX(-12deg) }
+.lc-bri-value { font: 400 22px var(--lg-display); line-height: 1; font-variant-numeric: tabular-nums }
+.lc-range { -webkit-appearance: none; appearance: none; display: block; width: calc(100% - 8px); height: 18px; margin: 8px 4px; background: linear-gradient(90deg, var(--purple) var(--fill, 80%), var(--rule) var(--fill, 80%)); border: 2px solid var(--bd); border-radius: 0; transform: skewX(-12deg); cursor: pointer }
+.lc-range:focus { outline: none }
+.lc-range:focus-visible { outline: 3px solid var(--yellow); outline-offset: 5px }
+.lc-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 30px; background: var(--yellow); border: 2px solid var(--bd); border-radius: 0; box-shadow: 3px 3px 0 var(--bd) }
+.lc-range::-moz-range-thumb { width: 14px; height: 26px; background: var(--yellow); border: 2px solid var(--bd); border-radius: 0; box-shadow: 3px 3px 0 var(--bd) }
+.lc-range::-moz-range-track { background: transparent; border: 0 }
+.is-off .lc-range { filter: grayscale(1); opacity: .6 }
+.lc-whites { display: flex; flex-wrap: wrap; gap: 10px }
+.lc-white { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 13px; font: 800 12px var(--lg-body); text-transform: uppercase; letter-spacing: .04em; color: var(--ink); background: var(--paper); border: 2px solid var(--bd); border-radius: 0; transform: skewX(-12deg); cursor: pointer; transition: box-shadow .2s }
+.lc-white i { width: 12px; height: 12px; border: 2px solid var(--bd) }
+.lc-white:hover { background: var(--hover-tint) }
+.lc-white[aria-pressed="true"] { background: var(--purple); color: #fff; box-shadow: 4px 4px 0 var(--yellow) }
+.lc-white:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px }
+.lc-swatches { display: flex; flex-wrap: wrap; gap: 14px 12px; padding-right: 6px }
+.lc-swatch { width: 38px; height: 38px; padding: 0; background: var(--c); border: 2px solid var(--bd); border-radius: 0; transform: skewX(-12deg); box-shadow: 3px 3px 0 var(--sh); cursor: pointer; transition: transform .15s, box-shadow .15s }
+.lc-swatch:hover, .lc-swatch[aria-pressed="true"] { transform: skewX(-12deg) translate(-1px, -2px); box-shadow: 5px 5px 0 var(--yellow) }
+.lc-swatch[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #fff, 5px 5px 0 var(--yellow) }
+.lc-swatch:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px }
+@media (prefers-reduced-motion: reduce) { .lc-wheel.is-dragging .lc-wheel__knob { transform: translate(-50%, -50%) } }
+
+/* ===== Mobile shell (from house-league-mobile.html): bottom tab bar on small screens ===== */
+.tabs { display: none }
+.app.bare .tabs { display: none }
+.tab { background: transparent; border: 0; color: #c9c8da; cursor: pointer; display: grid; justify-items: center; gap: 4px; padding: 6px 0 4px; font: 800 10px var(--lg-body); text-transform: uppercase; letter-spacing: .08em; position: relative; z-index: 0 }
+.tab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round }
+.tab.on { color: #fff }
+.tab.on::before { content: ""; position: absolute; inset: 0 4px; background: var(--purple); transform: skewX(-15deg); box-shadow: 3px 3px 0 var(--yellow); z-index: -1 }
+.tab .dot { position: absolute; top: 2px; right: 16px; width: 9px; height: 9px; background: var(--yellow); border: 2px solid var(--bd); transform: skewX(-15deg) }
+@media (max-width: 760px) {
+  .lg-nav { padding: 10px 14px }
+  .lg-nav .lg-links { display: none }
+  .lg-nav .pts-tag, .lg-nav .pal-top { display: none }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; background: var(--nav); padding: 8px 6px max(10px, env(safe-area-inset-bottom, 0px)); gap: 4px; z-index: 40 }
+  .view { padding-bottom: 86px }
+  /* tables become stacked labelled rows (the mobile demo uses row lists, not tables) */
+  .tbl-wrap { overflow-x: visible }
+  .tbl { min-width: 0 }
+  .tbl thead { display: none }
+  .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100% }
+  .tbl tr { border-top: 2px dashed var(--rule); padding: 10px 14px }
+  .tbl tbody tr:first-child { border-top: 0 }
+  .tbl td { border: 0; padding: 3px 0; display: flex; align-items: baseline; justify-content: space-between; gap: 14px; white-space: normal }
+  .tbl td::before { content: attr(data-label); font: 800 10px var(--lg-body); text-transform: uppercase; letter-spacing: .1em; color: var(--grey); flex: none }
+  .tbl td.opt { display: none }
+  .tbl td.num { justify-content: flex-end }
+  .tbl tr.me { background: var(--me-row) }
+  .tbl .chev { text-align: right }
+}
+
+/* ===== Full-page webapp: the gallery chrome (.side/.win/.chrome/.jump) is removed; the app fills the viewport ===== */
+body { display: block; padding: 0; background: var(--pitch); color: var(--ink); font-family: var(--lg-body) }
+.app { display: flex; flex-direction: column; height: 100dvh; min-height: 100vh }
+</style>
+<script>/* apply the saved theme before first paint (same keys as the phone demo) */try { if (localStorage.getItem('hl-theme') === 'dark') document.documentElement.classList.add('dark') } catch (e) {} try { var hp = localStorage.getItem('hl-pal'); if (hp && hp !== 'purple') document.documentElement.setAttribute('data-pal', hp) } catch (e) {}</script>
+<script src="js/config.js"></script>
+
+
+
+<div class="app lg bare" id="app">
+    <header class="lg-nav" id="top"></header>
+    <main class="view" id="view">
+
+      <!-- LOGIN -->
+      <section class="scr auth-scr" data-id="login">
+        <div class="auth">
+          <div class="lg-logo">HOUSE<em>MATES</em></div>
+          <div class="card">
+            <h3>Login</h3>
+            <div class="form">
+              <div class="fld"><label for="l-user">Your name</label><input id="l-user" placeholder="e.g. Alex" autocomplete="off"></div>
+              <div class="fld"><label for="l-pass">Password</label><input id="l-pass" type="password" value="example-only"></div>
+            </div>
+            <div class="auth-foot"><button class="link" data-go="newpw">Forgot password?</button><button class="cta" data-act="login"><span class="span">Enter</span><span class="second"></span></button></div>
+          </div>
+          <button class="link land" data-act="landlord">Landlord login</button>
+        </div>
+      </section>
+
+      <!-- NEW PASSWORD -->
+      <section class="scr auth-scr" data-id="newpw">
+        <div class="auth">
+          <div class="lg-logo">HOUSE<em>MATES</em></div>
+          <div class="card">
+            <h3>New password</h3>
+            <div class="meter" id="meter"><i></i><i></i><i></i><i></i></div>
+            <div class="meter-l" id="meterL">Start typing</div>
+            <div class="form">
+              <div class="fld"><label for="p-new">New password</label><input id="p-new" type="password" placeholder="At least 10 characters"></div>
+              <div class="fld"><label for="p-conf">Confirm password</label><input id="p-conf" type="password"></div>
+              <ul class="rules" id="rules"><li class="no" data-r="len">At least 10 characters</li><li class="no" data-r="num">A number</li><li class="no" data-r="sym">A symbol</li><li class="no" data-r="match">Both fields match</li></ul>
+            </div>
+            <div class="auth-foot"><button class="link" data-go="login">Back to login</button><button class="cta" data-act="newpw"><span class="span">Submit</span><span class="second"></span></button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY SPACE -->
+      <section class="scr" data-id="space">
+        <div class="lg-title"><div><h3 id="spaceTitle">Week 48. Let's go, Sam</h3><p id="chase">2 chores between you and first place</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="cta ghost sm" data-act="endDemo"><span class="span">End demo</span></button><button class="cta" data-go="chores"><span class="span">See all chores</span><span class="second"></span></button></div></div>
+        <div class="cols">
+          <div class="card">
+            <div class="card-h">To-do this week</div>
+            <div data-todos></div>
+          </div>
+          <div class="stack">
+            <div class="stats">
+              <div class="stat"><small>Streak</small><b>6</b><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div></div>
+              <div class="stat y"><small>Points</small><b data-bind="pts">240</b><small data-bind="place">2nd place</small></div>
+            </div>
+            <div class="card">
+              <div class="card-h">Control your room</div>
+              <div class="row"><b><i class="lc-dot" data-lcdot="room2" aria-hidden="true"></i>Light</b><button class="sw" data-light="room2" aria-label="Room light"></button></div>
+              <div class="row"><b>Temperature</b><span class="step" data-temp="room2"><button aria-label="Lower" data-d="-1">−</button><span></span><button aria-label="Raise" data-d="1">+</button></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHORES -->
+      <section class="scr" data-id="chores">
+        <div class="banner" id="banner" data-go="review" role="button" tabindex="0"><div class="b-t"><b>New chore needs your vote</b>Noor added "Water the plants" · +10 pts · 1 of 3 votes so far</div><button class="cta ink sm" data-go="review"><span class="span">Review</span></button></div>
+        <div class="lg-title"><div><h3>Chores</h3><p>Week 48 · 23–29 November</p></div><div class="lg-actions"><button class="cta ghost" data-go="modify"><span class="span">Modify</span></button><button class="cta" data-go="add"><span class="span">Add chore</span></button></div></div>
+        <div class="cols wide-left">
+          <div class="card">
+            <div class="card-h">Calendar<span class="ranges"><button>‹</button><button class="on">Nov – Dec</button><button>›</button></span></div>
+            <div class="cal-wrap"><div class="cal" id="cal"></div></div>
+            <div class="legend"><span class="who"><i style="background:var(--yellow);outline:1px solid var(--ink)"></i><span data-bind="meFirst">Sam</span> (you)</span><span class="who"><i style="background:var(--purple)"></i>Noor</span><span class="who"><i style="background:var(--ink)"></i>Jesse</span><span class="who"><i style="background:var(--lilac)"></i>Mila</span><span class="who"><i style="background:transparent;outline:2px dashed var(--purple);outline-offset:-2px"></i>Waiting for votes</span></div>
+          </div>
+          <div class="card">
+            <div class="card-h">My to-do list</div>
+            <div data-todos></div>
+          </div>
+        </div>
+        <div>
+          <div class="card-h" style="margin-bottom:12px">Chore list</div>
+          <div class="card flush"><div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Chore</th><th>How often</th><th>Assigned to</th><th>Status</th><th>Approval</th></tr></thead>
+            <tbody id="choreList"></tbody>
+          </table></div></div>
+        </div>
+      </section>
+
+      <!-- ADD -->
+      <section class="scr fwd narrow" data-id="add">
+        <div class="card" style="width:min(640px,100%)">
+          <div class="crumb"><button data-go="chores">Chores</button> / New</div>
+          <div class="lg-title" style="margin:8px 0 18px"><h3>Add chore</h3></div>
+          <div class="form">
+            <div class="fld"><label for="a-name">Name</label><input id="a-name" value="Water the plants"></div>
+            <div class="fld"><label for="a-often">How often</label><select id="a-often"><option>Every 3 days</option><option>Daily</option><option>Weekly</option><option>Twice a week</option><option>Monthly</option></select></div>
+            <div class="fld fld-top"><label for="a-desc">Description</label><textarea id="a-desc">Living room and kitchen window sill. Half a glass each, the cactus only once a week.</textarea></div>
+            <div class="fld"><span>Points</span><div class="pts-pick" id="a-pts"><button>+5</button><button class="on">+10</button><button>+15</button><button>+20</button></div></div>
+            <hr class="divider">
+            <div class="fld"><label for="a-by">Created by</label><input id="a-by" readonly></div>
+            <div class="fld"><label for="a-date">Creation date</label><input id="a-date" value="25 Nov 2026" readonly></div>
+            <div class="form-actions"><button class="cta ghost" data-go="chores"><span class="span">Cancel</span></button><button class="cta" data-act="add"><span class="span">Submit</span><span class="second"></span></button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESSING -->
+      <section class="scr fwd" data-id="proc">
+        <div class="proc-wrap">
+          <div class="card proc">
+            <svg class="arrows" viewBox="0 0 66 43" aria-hidden="true"><path class="one" d="M40.15 3.89 44.03.14a.5.5 0 0 1 .7 0l20.95 20.15a1 1 0 0 1 .01 1.43L44.73 42.86a.5.5 0 0 1-.7 0l-3.88-3.75a.5.5 0 0 1-.01-.71L56.98 21.9a.5.5 0 0 0 0-.72L40.15 4.61a.5.5 0 0 1 0-.72z"/><path class="two" d="M20.15 3.89 24.03.14a.5.5 0 0 1 .7 0l20.95 20.15a1 1 0 0 1 .01 1.43L24.73 42.86a.5.5 0 0 1-.7 0l-3.88-3.75a.5.5 0 0 1-.01-.71L36.98 21.9a.5.5 0 0 0 0-.72L20.15 4.61a.5.5 0 0 1 0-.72z"/><path class="three" d="M.15 3.89 4.03.14a.5.5 0 0 1 .7 0l20.95 20.15a1 1 0 0 1 .01 1.43L4.73 42.86a.5.5 0 0 1-.7 0L.15 39.11a.5.5 0 0 1-.01-.71L16.98 21.9a.5.5 0 0 0 0-.72L.15 4.61a.5.5 0 0 1 0-.72z"/></svg>
+            <h3>Chore sent to the house</h3>
+            <p id="procText">It's on the calendar now, dashed until Noor, Jesse and Mila approve it.</p>
+            <div class="lg-actions" style="justify-content:center;margin-top:10px"><button class="cta ghost sm" data-go="chores"><span class="span">Back to calendar</span></button><button class="cta ghost sm" data-go="add"><span class="span">Add another</span></button><button class="cta sm" data-go="modify"><span class="span">Modify</span></button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REVIEW -->
+      <section class="scr fwd narrow" data-id="review">
+        <div class="card" style="width:min(760px,100%)">
+          <div class="crumb"><button data-go="chores">Chores</button> / Vote</div>
+          <div class="lg-title" style="margin:8px 0 6px"><div><h3>New chore waiting for approval</h3><p>Added by Noor on 25 Nov · needs 3 votes</p></div></div>
+          <div class="card flush" style="box-shadow:none;margin:16px 0"><div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Name</th><th>How often</th><th>Description</th><th>Points</th></tr></thead>
+            <tbody><tr><td data-label="Name"><b>Water the plants</b></td><td class="opt" data-label="How often">Every 3 days</td><td class="opt" data-label="Description">Living room and kitchen window sill. Half a glass each, the cactus only once a week.</td><td data-label="Points"><span class="pts" style="margin:0">+10</span></td></tr></tbody>
+          </table></div></div>
+          <div class="row" style="padding-top:0"><div><b>Votes</b><small id="voteText">Jesse approved · Mila and you still to vote</small></div><span class="votes"><span class="vbar"><i id="voteBar" style="width:33%"></i></span><span id="voteNum">1 of 3</span></span></div>
+          <div class="form-actions"><button class="cta ghost" data-act="suggest"><span class="span">Suggest a change</span></button><button class="cta ghost" data-act="decline"><span class="span">Decline</span></button><button class="cta" data-act="approve"><span class="span">Approve</span><span class="second"></span></button></div>
+        </div>
+      </section>
+
+      <!-- MODIFY -->
+      <section class="scr fwd" data-id="modify">
+        <div class="lg-title"><div><h3>Modify chores</h3><p>Pick a chore to change it. Changes go to a house vote.</p></div><button class="cta ghost" data-go="chores"><span class="span">Back to calendar</span></button></div>
+        <div class="card flush"><div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Name</th><th>Description</th><th>How often</th><th>Created by</th><th></th></tr></thead>
+          <tbody id="modList"></tbody>
+        </table></div></div>
+      </section>
+
+      <!-- EDIT -->
+      <section class="scr fwd narrow" data-id="edit">
+        <div class="card" style="width:min(640px,100%)">
+          <div class="crumb"><button data-go="modify">Modify chores</button> / <span id="e-crumb">Recycling</span></div>
+          <div class="lg-title" style="margin:8px 0 18px"><h3>Edit chore</h3></div>
+          <div class="form">
+            <div class="fld"><label for="e-name">Name</label><input id="e-name"></div>
+            <div class="fld"><label for="e-often">How often</label><select id="e-often"><option>Daily</option><option>Every 3 days</option><option>Twice a week</option><option>Weekly</option><option>Monthly</option></select></div>
+            <div class="fld fld-top"><label for="e-desc">Description</label><textarea id="e-desc"></textarea></div>
+            <div class="fld"><span>Points</span><div class="pts-pick" id="e-pts"><button>+5</button><button class="on">+10</button><button>+15</button><button>+20</button></div></div>
+            <hr class="divider">
+            <div class="fld"><label for="e-by">Created by</label><input id="e-by" readonly></div>
+            <div class="fld"><label for="e-cd">Creation date</label><input id="e-cd" value="2 Sep 2026" readonly></div>
+            <div class="fld"><label for="e-mb">Modified by</label><input id="e-mb" readonly></div>
+            <div class="fld"><label for="e-md">Modification date</label><input id="e-md" value="25 Nov 2026" readonly></div>
+            <hr class="divider">
+            <div class="row" style="padding:0"><div><b>Delete this chore</b><small>Removes it from the calendar for everyone, after a house vote</small></div><button class="cta ink sm" data-act="askDelete"><span class="span">Delete</span></button></div>
+            <div class="form-actions"><button class="cta ghost" data-go="modify"><span class="span">Cancel</span></button><button class="cta" data-act="save"><span class="span">Save</span><span class="second"></span></button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEVICES -->
+      <section class="scr" data-id="devices">
+        <div class="lg-title"><div><h3>Smart devices</h3><p id="devSum">3 lights on · house at 20 °C</p></div><button class="cta sm" data-act="openLight" data-id="room2"><span class="span">Change light colour</span></button></div>
+        <div class="cols even">
+          <div class="stack">
+            <div class="card">
+              <div class="card-h">Your room · Room 2</div>
+              <div class="row"><b><i class="lc-dot" data-lcdot="room2" aria-hidden="true"></i>Ceiling light</b><button class="sw" data-light="room2" aria-label="Your ceiling light"></button></div>
+              <div class="row"><b><i class="lc-dot" data-lcdot="desk2" aria-hidden="true"></i>Desk lamp</b><button class="sw" data-light="desk2" aria-label="Your desk lamp"></button></div>
+              <div class="row"><b>Heater</b><button class="sw" data-light="heater2" aria-label="Room 2 heater"></button></div>
+              <div class="row"><b>Temperature</b><span class="step" data-temp="room2"><button aria-label="Lower" data-d="-1">−</button><span></span><button aria-label="Raise" data-d="1">+</button></span></div>
+            </div>
+            <div class="card">
+              <div class="card-h">Common area lights</div>
+              <div class="row"><b>Kitchen</b><button class="sw" data-light="kitchen" aria-label="Kitchen light"></button></div>
+              <div class="row"><b>Living room</b><button class="sw" data-light="living" aria-label="Living room light"></button></div>
+              <div class="row"><b>Hallway</b><button class="sw" data-light="hall" aria-label="Hallway light"></button></div>
+              <div class="row"><b>Bathroom</b><button class="sw" data-light="bath" aria-label="Bathroom light"></button></div>
+            </div>
+            <div class="card">
+              <div class="card-h">Temperature</div>
+              <div class="row"><b>Living room</b><span class="step" data-temp="living"><button aria-label="Lower" data-d="-1">−</button><span></span><button aria-label="Raise" data-d="1">+</button></span></div>
+              <div class="row"><b>Kitchen</b><span class="step" data-temp="kitchen"><button aria-label="Lower" data-d="-1">−</button><span></span><button aria-label="Raise" data-d="1">+</button></span></div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="card-h">Energy</div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:6px 0 12px">
+                <div><div class="big-num">27.9 kWh</div><span class="hint">Today so far</span></div>
+                <span class="chip wait">−12% vs last Wed</span>
+              </div>
+              <div class="ranges" style="margin-bottom:10px"><button class="on">1D</button><button>1W</button><button>1M</button><button>1Y</button><button>Max</button></div>
+              <div class="chart"></div>
+            </div>
+            <div class="card">
+              <div class="card-h">House goal · November</div>
+              <b>Use 10% less energy than October</b>
+              <div class="goal"><i style="width:80%"></i><b style="left:100%"></b></div>
+              <span class="hint">At −8% with 5 days to go · everyone gets +25 pts if the house makes it</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIGHT COLOUR -->
+      <section class="scr fwd" data-id="light" id="lcScr">
+        <div>
+          <div class="crumb"><button data-go="devices">Smart devices</button> / Light colour</div>
+          <div class="lg-title" style="margin-top:8px"><div><h3>Light colour</h3><p>Pick a colour and brightness for a light in your room.</p></div></div>
+        </div>
+        <div class="cols">
+          <div class="card">
+            <div class="card-h">Colour</div>
+            <div class="lc-wheel" id="lcWheel"><div class="lc-wheel__knob" id="lcKnob" tabindex="0" role="slider" aria-label="Colour: arrow left and right change the hue, up and down the saturation" aria-valuemin="0" aria-valuemax="359" aria-valuenow="30"></div></div>
+            <div class="lc-preview">
+              <div class="lc-bulb" id="lcBulb" aria-hidden="true"><span class="lc-bulb__glass"></span><span class="lc-bulb__base"></span></div>
+              <div class="lc-readout"><span class="lc-readout__label">Now showing</span><p class="lc-readout__value" aria-live="polite"><span class="lc-readout__chip" id="lcChip"></span><span id="lcRead">Hue 30° · Sat 60% · Bri 80%</span></p></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h">Controls</div>
+            <div class="fld lc-field"><label for="lcLight">Light</label><select id="lcLight"><option value="room2">Your room · Ceiling light</option><option value="desk2">Your room · Desk lamp</option></select></div>
+            <div class="lc-field lc-row"><span class="lc-label">Light on</span><button class="sw" id="lcPower" data-light="room2" aria-label="Light on"></button></div>
+            <div class="lc-field">
+              <div class="lc-row lc-label-row"><label class="lc-label" for="lcBri">Brightness</label><output class="lc-bri-value" id="lcBriOut" for="lcBri">80%</output></div>
+              <input class="lc-range" type="range" id="lcBri" min="1" max="100" step="1" value="80">
+            </div>
+            <div class="lc-field"><span class="lc-label" id="lcWhitesL">White</span>
+              <div class="lc-whites" role="group" aria-labelledby="lcWhitesL">
+                <button type="button" class="lc-white" data-act="lcWhite" data-white="warm" aria-pressed="false"><i style="background:#ffa657"></i>Warm</button>
+                <button type="button" class="lc-white" data-act="lcWhite" data-white="neutral" aria-pressed="false"><i style="background:#ffcea6"></i>Neutral</button>
+                <button type="button" class="lc-white" data-act="lcWhite" data-white="cool" aria-pressed="false"><i style="background:#ebeeff"></i>Cool</button>
+              </div>
+            </div>
+            <div class="lc-field"><span class="lc-label" id="lcSwL">Colours</span>
+              <div class="lc-swatches" role="group" aria-labelledby="lcSwL">
+                <button type="button" class="lc-swatch" data-act="lcSwatch" data-hue="0" data-sat="100" aria-pressed="false" aria-label="Red" style="--c:#ff0000"></button>
+                <button type="button" class="lc-swatch" data-act="lcSwatch" data-hue="30" data-sat="100" aria-pressed="false" aria-label="Orange" style="--c:#ff8000"></button>
+                <button type="button" class="lc-swatch" data-act="lcSwatch" data-hue="55" data-sat="100" aria-pressed="false" aria-label="Yellow" style="--c:#ffea00"></button>
+                <button type="button" class="lc-swatch" data-act="lcSwatch" data-hue="120" data-sat="100" aria-pressed="false" aria-label="Green" style="--c:#00ff00"></button>
+                <button type="button" class="lc-swatch" data-act="lcSwatch" data-hue="180" data-sat="100" aria-pressed="false" aria-label="Cyan" style="--c:#00ffff"></button>
+                <button type="button" class="lc-swatch" data-act="lcSwatch" data-hue="230" data-sat="100" aria-pressed="false" aria-label="Blue" style="--c:#0040ff"></button>
+                <button type="button" class="lc-swatch" data-act="lcSwatch" data-hue="275" data-sat="100" aria-pressed="false" aria-label="Purple" style="--c:#9900ff"></button>
+                <button type="button" class="lc-swatch" data-act="lcSwatch" data-hue="320" data-sat="80" aria-pressed="false" aria-label="Pink" style="--c:#ff33bb"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOUSE -->
+      <section class="scr" data-id="house">
+        <div class="lg-title"><div><h3>My house</h3><p>House Strijp · 4 housemates · season ends 31 Dec</p></div></div>
+        <div class="card flush">
+          <div class="card-h">The table</div>
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>#</th><th>Name</th><th>Last name</th><th>Age</th><th>Streak</th><th>Points</th><th>To-do</th><th>Room</th></tr></thead>
+            <tbody id="league"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="scr narrow" data-id="me">
+        <div class="card" style="width:min(820px,100%);padding:24px">
+          <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+            <div class="prof-head"><div class="avatar" data-bind="meAvatar">SV</div><div><h4 data-bind="meFull">Sam Visser</h4><p>Room 2 · House Strijp · player since Sep 2026</p></div></div>
+            <div class="lg-actions"><button class="cta ghost sm" data-act="editProfile"><span class="span">Edit</span></button><button class="cta ghost sm" data-act="endDemo"><span class="span">End demo</span></button><button class="cta ink sm" data-act="logout"><span class="span">Log out</span></button></div>
+          </div>
+          <hr class="divider" style="margin:22px 0">
+          <div class="cols">
+            <dl class="kv"><dt>First name</dt><dd data-bind="meFirst">Sam</dd><dt>Last name</dt><dd data-bind="meLast">Visser</dd><dt>Age</dt><dd>21</dd><dt>House</dt><dd>House Strijp</dd><dt>Room</dt><dd>2</dd><dt>Kit</dt><dd><span data-bind="kitName">Home kit</span> · <button class="link" data-go="shop">Kit shop ›</button></dd><dt>Dark mode</dt><dd><button class="sw" data-dark aria-label="Dark mode" aria-pressed="false"></button></dd></dl>
+            <div class="stack" style="gap:18px">
+              <div class="stats">
+                <div class="stat"><small>Streak</small><b>6</b><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div></div>
+                <div class="stat y"><small>Points</small><b data-bind="pts">240</b><small data-bind="place">2nd place</small></div>
+              </div>
+              <div class="trophies" id="trophies"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KIT SHOP -->
+      <section class="scr fwd" data-id="shop">
+        <div class="shop-head">
+          <div>
+            <div class="crumb"><button id="shopBack" data-go="me">Profile</button> / Kit shop</div>
+            <div class="lg-title" style="margin-top:8px"><div><h3>Kit shop</h3><p>Unlock new colours with your points. Spending points doesn't lower your league rank: it still counts everything you earned.</p></div></div>
+          </div>
+          <div class="stats">
+            <div class="stat y"><small>Your points</small><b data-bind="wallet">240</b><small>pts to spend</small></div>
+            <div class="stat"><small>Earned</small><b data-bind="pts">240</b><small><span data-bind="spent">0</span> spent · +1000 demo bonus</small></div>
+          </div>
+        </div>
+        <div class="kits" id="kitGrid"></div>
+      </section>
+
+      <!-- ADMIN -->
+      <section class="scr" data-id="admin">
+        <div class="lg-title"><div><h3>Houses</h3><p>4 houses · 15 tenants · 2 rooms free</p></div><button class="cta" data-act="addHouse"><span class="span">Add house</span></button></div>
+        <div class="card flush"><div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>House</th><th>City</th><th># Tenants</th><th>Rooms available</th><th>Energy vs last month</th><th></th></tr></thead>
+          <tbody>
+            <tr class="click" data-go="ahouse"><td data-label="House"><b>House Strijp</b></td><td data-label="City">Eindhoven</td><td class="num" data-label="# Tenants">4</td><td class="num opt" data-label="Rooms free">0</td><td class="opt" data-label="Energy vs last month"><span class="chip ok">−8%</span></td><td class="chev" data-label="">›</td></tr>
+            <tr class="click" data-go="ahouse"><td data-label="House"><b>House Woensel</b></td><td data-label="City">Eindhoven</td><td class="num" data-label="# Tenants">5</td><td class="num opt" data-label="Rooms free">1</td><td class="opt" data-label="Energy vs last month"><span class="chip todo">+3%</span></td><td class="chev" data-label="">›</td></tr>
+            <tr class="click" data-go="ahouse"><td data-label="House"><b>House Stratum</b></td><td data-label="City">Eindhoven</td><td class="num" data-label="# Tenants">3</td><td class="num opt" data-label="Rooms free">1</td><td class="opt" data-label="Energy vs last month"><span class="chip ok">−4%</span></td><td class="chev" data-label="">›</td></tr>
+            <tr class="click" data-go="ahouse"><td data-label="House"><b>House Spoorzone</b></td><td data-label="City">Tilburg</td><td class="num" data-label="# Tenants">3</td><td class="num opt" data-label="Rooms free">0</td><td class="opt" data-label="Energy vs last month"><span class="chip late">+11%</span></td><td class="chev" data-label="">›</td></tr>
+          </tbody>
+        </table></div></div>
+        <span class="hint">Energy is compared with last month. Click a house to open it.</span>
+      </section>
+
+      <!-- ADMIN HOUSE -->
+      <section class="scr fwd" data-id="ahouse">
+        <div class="crumb"><button data-go="admin">Houses</button> / House Strijp</div>
+        <div class="lg-title" style="margin-top:-12px"><div><h3>House Strijp</h3><p>Eindhoven · 4 rooms · all taken</p></div></div>
+        <div class="cols even">
+        <div>
+          <div class="card-h" style="margin-bottom:12px">People</div>
+          <div class="card flush"><div class="tbl-wrap"><table class="tbl" style="min-width:420px">
+            <thead><tr><th>Name</th><th>Last name</th><th>Age</th><th>Monthly pay</th><th>Room</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Name"><b>Jesse</b></td><td data-label="Last name">Janssen</td><td class="num opt" data-label="Age">23</td><td class="num opt" data-label="Monthly pay">€ 545</td><td class="num" data-label="Room">1</td></tr>
+              <tr><td data-label="Name"><b id="ahouseN">Sam</b></td><td data-label="Last name" id="ahouseL">Visser</td><td class="num opt" data-label="Age">21</td><td class="num opt" data-label="Monthly pay">€ 520</td><td class="num" data-label="Room">2</td></tr>
+              <tr><td data-label="Name"><b>Noor</b></td><td data-label="Last name">Bakker</td><td class="num opt" data-label="Age">22</td><td class="num opt" data-label="Monthly pay">€ 580</td><td class="num" data-label="Room">3</td></tr>
+              <tr><td data-label="Name"><b>Mila</b></td><td data-label="Last name">de Wit</td><td class="num opt" data-label="Age">20</td><td class="num opt" data-label="Monthly pay">€ 495</td><td class="num" data-label="Room">4</td></tr>
+            </tbody>
+          </table></div></div>
+        </div>
+        <div class="card">
+          <div class="card-h">Energy use</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:6px 0 12px">
+            <div><div class="big-num">27.9 kWh</div><span class="hint">Today so far</span></div>
+            <div class="ranges"><button class="on">1D</button><button>1W</button><button>1M</button><button>1Y</button><button>Max</button></div>
+          </div>
+          <div class="chart"></div>
+        </div>
+        </div>
+      </section>
+
+      <!-- END DEMO / QUESTIONNAIRE -->
+      <section class="scr auth-scr" data-id="end" style="overflow-y:auto">
+        <div class="auth" style="width:min(760px,100%)">
+          <div class="lg-logo">HOUSE<em>MATES</em></div>
+          <div class="card" style="padding:24px 24px 28px">
+            <div id="f-form">
+              <h3 style="font:400 28px var(--lg-display);text-transform:uppercase;margin-bottom:6px">Thank you for trying it out!</h3>
+              <p class="hint" style="margin-bottom:16px">What did you think of it? A few quick questions &mdash; under a minute.</p>
+              <div class="form">
+                <div class="fld"><label for="f-name">Your name</label><input id="f-name" autocomplete="off"></div>
+                <div class="fld fld-top"><span>Pick 5 words that describe it</span>
+                  <div class="pts-pick" id="f-words" style="gap:6px"></div>
+                  <small class="hint">Required &mdash; pick exactly 5 (positive or negative).</small>
+                </div>
+                <div id="f-ratings" class="stack" style="gap:22px"></div>
+                <small class="hint">1 = strongly disagree &middot; 5 = strongly agree</small>
+                <div class="fld fld-top"><label for="f-comment">What did you like? What should change? (optional)</label><textarea id="f-comment" rows="3"></textarea></div>
+              </div>
+              <div class="auth-foot">
+                <span class="hint">Your answers are sent to the study organizer.</span>
+                <button class="cta" type="button" data-act="submitFeedback"><span class="span">Send answers</span></button>
+              </div>
+            </div>
+            <div id="f-done" hidden>
+              <h3 style="font:400 28px var(--lg-display);text-transform:uppercase;margin-bottom:10px">Thanks, <span id="f-doneName"></span>!</h3>
+              <p id="f-sent" class="hint"></p>
+              <div class="form-actions" style="margin-top:16px">
+                <button class="cta sm" type="button" data-act="restartDemo"><span class="span">Start the demo again</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <nav class="tabs" id="tabs" aria-label="Main"></nav>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="modal-bg" id="sheet"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="delTitle"><h3 id="delTitle">Delete <span id="delName">chore</span>?</h3><p>The house votes on it first. Until then it stays on the calendar.</p><div class="form-actions"><button class="cta ghost sm" data-act="closeSheet"><span class="span">Keep it</span></button><button class="cta ink sm" data-act="doDelete"><span class="span">Send delete vote</span></button></div></div></div>
+    <div class="modal-bg" id="buySheet"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="buyTitle"><span class="kit-sw" id="buySw" aria-hidden="true"></span><h3 id="buyTitle">Buy <span id="buyName">kit</span>?</h3><p id="buyText"></p><div class="form-actions"><button class="cta ghost sm" data-act="closeBuy"><span class="span">Not now</span></button><button class="cta sm" data-act="doBuy"><span class="span">Buy and wear it</span></button></div></div></div>
+    <div class="confetti" id="confetti"></div>
+  </div>
+
+<template id="chartTpl">
+  <svg viewBox="0 0 640 226" role="img" aria-label="Power use over today, peaking at 2.7 kW around noon">
+    <g font-family="Archivo, Arial, sans-serif" font-size="11" font-weight="700" style="fill:var(--grey)">
+      <line x1="44" x2="630" y1="20" y2="20" stroke-width="1" stroke-dasharray="4 4" style="stroke:var(--rule)"/>
+      <line x1="44" x2="630" y1="105" y2="105" stroke-width="1" stroke-dasharray="4 4" style="stroke:var(--rule)"/>
+      <line x1="44" x2="630" y1="190" y2="190" stroke-width="2" style="stroke:var(--ink)"/>
+      <text x="36" y="24" text-anchor="end">3 kW</text><text x="36" y="109" text-anchor="end">1.5</text><text x="36" y="194" text-anchor="end">0</text>
+      <text x="44" y="212" text-anchor="middle">00:00</text><text x="190.5" y="212" text-anchor="middle">06:00</text><text x="337" y="212" text-anchor="middle">12:00</text><text x="483.5" y="212" text-anchor="middle">18:00</text><text x="616" y="212" text-anchor="middle">24:00</text>
+    </g>
+    <polygon fill-opacity=".14" points="44,173 92.8,175.8 141.7,178.7 190.5,161.7 239.3,127.7 288.2,105 337,37 385.8,116.3 434.7,133.3 483.5,156 532.3,99.3 581.2,76.7 630,71 630,190 44,190" style="fill:var(--chart-line)"/>
+    <polyline fill="none" stroke-width="3" stroke-linejoin="round" points="44,173 92.8,175.8 141.7,178.7 190.5,161.7 239.3,127.7 288.2,105 337,37 385.8,116.3 434.7,133.3 483.5,156 532.3,99.3 581.2,76.7 630,71" style="stroke:var(--chart-line)"/>
+    <rect x="331" y="31" width="12" height="12" stroke-width="2" transform="skewX(-12) translate(7 0)" style="fill:var(--yellow);stroke:var(--ink)"/>
+    <text x="352" y="34" font-family="Archivo, Arial, sans-serif" font-size="12" font-weight="800" style="fill:var(--ink)">Peak 2.7 kW</text>
+    <rect x="624" y="65" width="12" height="12" stroke-width="2" style="fill:var(--chart-line);stroke:var(--ink)"/>
+  </svg>
+</template>
+
+<script>
+(function () {
+  var ARROW = '<svg viewBox="0 0 66 43" aria-hidden="true"><g fill="#fff">' +
+    '<path class="one" d="M40.15 3.89 44.03.14a.5.5 0 0 1 .7 0l20.95 20.15a1 1 0 0 1 .01 1.43L44.73 42.86a.5.5 0 0 1-.7 0l-3.88-3.75a.5.5 0 0 1-.01-.71L56.98 21.9a.5.5 0 0 0 0-.72L40.15 4.61a.5.5 0 0 1 0-.72z"/>' +
+    '<path class="two" d="M20.15 3.89 24.03.14a.5.5 0 0 1 .7 0l20.95 20.15a1 1 0 0 1 .01 1.43L24.73 42.86a.5.5 0 0 1-.7 0l-3.88-3.75a.5.5 0 0 1-.01-.71L36.98 21.9a.5.5 0 0 0 0-.72L20.15 4.61a.5.5 0 0 1 0-.72z"/>' +
+    '<path class="three" d="M.15 3.89 4.03.14a.5.5 0 0 1 .7 0l20.95 20.15a1 1 0 0 1 .01 1.43L4.73 42.86a.5.5 0 0 1-.7 0L.15 39.11a.5.5 0 0 1-.01-.71L16.98 21.9a.5.5 0 0 0 0-.72L.15 4.61a.5.5 0 0 1 0-.72z"/></g></svg>';
+  document.querySelectorAll('.cta .second').forEach(function (s) { s.innerHTML = ARROW; });
+  var tpl = document.getElementById('chartTpl');
+  document.querySelectorAll('.chart').forEach(function (c) { c.appendChild(tpl.content.cloneNode(true)); });
+
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var COL = { sam: 'var(--yellow)', noor: 'var(--purple)', jesse: 'var(--ink)', mila: 'var(--lilac)' };
+  var sq = function (w) { return '<i style="background:' + COL[w] + (w === 'sam' ? ';outline:1px solid var(--ink)' : '') + '"></i>'; };
+
+  /* ---------- kits (colour themes) ----------
+     Each kit is a palette in the CSS (html[data-pal="id"]). You start with the Home kit;
+     the others are bought in the Kit shop with wallet points (earned minus spent).
+     main / acc are the light-mode colours, used for the shop swatches. Same kits and storage keys as the phone demo. */
+  var KITS = [
+    { id: 'purple', name: 'Home kit', cols: 'Purple · yellow', main: '#6225e6', acc: '#fbc638', price: 0 },
+    { id: 'blue', name: 'Away kit', cols: 'Blue · orange', main: '#1d4ed8', acc: '#ff8a1f', price: 50 },
+    { id: 'green', name: 'Forest', cols: 'Green · lime', main: '#0e7a4f', acc: '#c8f169', price: 80 },
+    { id: 'red', name: 'Derby', cols: 'Red · teal', main: '#d42a2e', acc: '#2ec4b6', price: 80 },
+    { id: 'teal', name: 'Lagoon', cols: 'Teal · coral', main: '#0f766e', acc: '#ff8a65', price: 100 },
+    { id: 'magenta', name: 'Flamingo', cols: 'Magenta · mint', main: '#be185d', acc: '#7ef0c0', price: 120 },
+    { id: 'orange', name: 'Blaze', cols: 'Orange · sky', main: '#c2410c', acc: '#8fd3ff', price: 150 },
+    { id: 'navy', name: 'Midnight', cols: 'Navy · gold', main: '#1b2a6b', acc: '#f0b400', price: 200 }
+  ];
+  var K = { owned: ['purple'], spent: 0, buying: null };
+  function kit(id) { return KITS.filter(function (k) { return k.id === id; })[0]; }
+  function worn() { return document.documentElement.getAttribute('data-pal') || 'purple'; }
+  function owns(id) { return K.owned.indexOf(id) >= 0; }
+  /* demo only: a bonus so testers can unlock every kit; league ranking still uses earned points */
+  var DEMO_BONUS = 1000;
+  function wallet() { return Math.max(0, S.pts + DEMO_BONUS - K.spent); }
+  function setPal(p) {
+    if (p === 'purple') document.documentElement.removeAttribute('data-pal'); else document.documentElement.setAttribute('data-pal', p);
+    try { localStorage.setItem('hl-pal', p); } catch (e) {}
+    if (S) render();
+  }
+  function saveKits() {
+    try { localStorage.setItem('hl-owned', JSON.stringify(K.owned)); localStorage.setItem('hl-spent', String(K.spent)); } catch (e) {}
+  }
+  function loadKits() {
+    try {
+      var o = JSON.parse(localStorage.getItem('hl-owned') || 'null');
+      if (Array.isArray(o)) K.owned = ['purple'].concat(o.filter(function (id) { return id !== 'purple' && kit(id); }));
+      K.spent = Math.max(0, parseInt(localStorage.getItem('hl-spent'), 10) || 0);
+    } catch (e) {}
+    if (!kit(worn()) || !owns(worn())) setPal('purple');   /* a saved colour you never bought goes back to the Home kit */
+  }
+  function resetKits() {
+    K = { owned: ['purple'], spent: 0, buying: null };
+    try { localStorage.removeItem('hl-owned'); localStorage.removeItem('hl-spent'); } catch (e) {}
+    setPal('purple');
+  }
+  function swatch(k) { return '<i style="background:' + k.main + '"></i><i style="background:' + k.acc + '"></i>'; }
+  function kitCard(k) {
+    var foot;
+    if (k.id === worn()) foot = '<span class="chip done">Wearing</span>';
+    else if (owns(k.id)) foot = '<span class="chip ok">Owned</span><button class="cta ghost sm" data-act="wearKit" data-id="' + k.id + '"><span class="span">Wear</span></button>';
+    else if (wallet() >= k.price) foot = '<span class="pts">' + k.price + ' PTS</span><button class="cta sm" data-act="buyKit" data-id="' + k.id + '"><span class="span">Buy</span></button>';
+    else foot = '<span class="pts">' + k.price + ' PTS</span><button class="cta ghost sm locked" disabled><span class="span">Need ' + (k.price - wallet()) + ' more</span></button>';
+    return '<div class="kit' + (k.id === worn() ? ' on' : '') + '"><span class="kit-sw" aria-hidden="true">' + swatch(k) + '</span><b>' + k.name + '</b><small>' + k.cols + '</small><div class="kit-foot">' + foot + '</div></div>';
+  }
+
+  /* ---------- light / dark ---------- */
+  var root = document.documentElement;
+  function isDark() { return root.classList.contains('dark'); }
+  function setDark(on) {
+    root.classList.toggle('dark', !!on);
+    try { localStorage.setItem('hl-theme', on ? 'dark' : 'light'); } catch (e) {}
+    syncDark();
+  }
+  function syncDark() {
+    var on = isDark();
+    document.querySelectorAll('[data-dark]').forEach(function (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function calm() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  /* dark mode on/off: the new look spreads out in a circle from the button, and the moon / sun spins in */
+  function swapDark(btn) {
+    function flip() {
+      setDark(!isDark());
+      var ic = btn && btn.classList.contains('mode-top') && btn.querySelector(isDark() ? '.sun' : '.moon');
+      if (ic && ic.animate && !calm()) ic.animate([{ transform: 'skewX(12deg) rotate(-120deg) scale(.3)', opacity: 0 }, { transform: 'skewX(12deg) rotate(0) scale(1)', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.2, .9, .3, 1.2)' });
+    }
+    if (!document.startViewTransition || calm() || !btn) return flip();
+    var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('theme-anim');
+    var t = document.startViewTransition(flip);
+    t.ready.then(function () {
+      root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)'] },
+                   { duration: 450, easing: 'cubic-bezier(.6, 0, .3, 1)', pseudoElement: '::view-transition-new(root)' });
+    }, function () {});
+    function done() { root.classList.remove('theme-anim'); }
+    t.finished.then(done, done);
+  }
+  document.querySelectorAll('[data-dark]:not(.mode-top)').forEach(function (b) { b.addEventListener('click', function () { swapDark(b); }); });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.mode-top'); if (b) swapDark(b); });
+  new MutationObserver(syncDark).observe(root, { attributes: true, attributeFilter: ['class'] });
+  syncDark();
+
+  /* ---------- state ---------- */
+  var S;
+  function fresh() {
+    return {
+      pts: 240, noor: 255, voted: null, groc: null, deleted: {},
+      name: (function () { try { return localStorage.getItem('hl-name') || 'Guest'; } catch (e) { return 'Guest'; } })(),
+      todos: [
+        { id: 'rec', name: 'Take out recycling', pts: 10, when: 'Thu 26 Nov', st: 'todo' },
+        { id: 'kit', name: 'Clean kitchen counters', pts: 15, when: 'Fri 27 Nov', st: 'todo' },
+        { id: 'hall', name: 'Vacuum hallway', pts: 10, when: 'Waiting for 1 more vote', st: 'review' }
+      ],
+      lights: { room2: true, desk2: false, heater2: true, kitchen: true, living: true, hall: false, bath: false },
+      lc: lcFresh(), lcSel: 'room2',
+      temp: { room2: 20.5, living: 20.5, kitchen: 19 },
+      added: [], cur: 'login', editing: 'rec'
+    };
+  }
+  var CHORES = [
+    { id: 'bath', name: 'Bathroom', often: 'Weekly', who: 'jesse', desc: 'Toilet, sink, shower, floor', by: 'Jesse Janssen', status: '<span class="chip done">Done</span>' },
+    { id: 'groc', name: 'Groceries run', often: 'Weekly', who: 'noor', desc: 'Shared list on the fridge', by: 'Noor Bakker' },
+    { id: 'hall', name: 'Vacuum hallway', often: 'Weekly', who: 'sam', desc: 'Hallway and stairs, empty the bag', by: 'Noor Bakker', votes: [1, 2] },
+    { id: 'rec', name: 'Recycling', often: 'Twice a week', who: 'sam', desc: 'Paper bin out Tuesday night, plastic Friday night. Rinse the bottles first.', by: 'Mila de Wit' },
+    { id: 'kit', name: 'Kitchen counters', often: 'Weekly', who: 'sam', desc: 'Wipe down, clear the drying rack', by: 'Sam Visser' }
+  ];
+  /* new chores go on the calendar from tomorrow, following "How often" (dashed until the house approves them).
+     Days are counted from Mon 23 Nov = 0; today is Wed 25 = 2. */
+  function choreDays(often) {
+    var out = [];
+    for (var g = 3; g < 28; g++) {
+      var wd = g % 7;
+      if (often === 'Daily' ||
+          (often === 'Every 3 days' && (g - 3) % 3 === 0) ||
+          (often === 'Twice a week' && (wd === 1 || wd === 4)) ||
+          (often === 'Weekly' && wd === 3) ||
+          (often === 'Monthly' && g === 3)) out.push(g);
+    }
+    return out;
+  }
+  /* Calendar: four weeks; each event is [who, label, first column, span, already done, linked to-do id] */
+  var CAL = [
+    { days: [23, 24, 25, 26, 27, 28, 29], dim: 2, today: 2, ev: [['jesse', 'Bathroom · Jesse', 1, 2, 1], ['sam', 'Vacuum', 3, 1, 0, 'hall'], ['sam', 'Recycling', 4, 1, 0, 'rec'], ['sam', 'Kitchen', 5, 1, 0, 'kit'], ['noor', 'Groceries run · Noor', 4, 4], ['mila', 'Hallway · Mila', 6, 2]] },
+    { days: [30, 1, 2, 3, 4, 5, 6], ev: [['sam', 'Hallway', 2, 2], ['noor', 'Bathroom · Noor', 4, 4], ['jesse', 'Kitchen · Jesse', 4, 4]] },
+    { days: [7, 8, 9, 10, 11, 12, 13], ev: [['mila', 'Recycling · Mila', 2, 1], ['sam', 'Bathroom', 4, 3], ['noor', 'Hallway · Noor', 4, 2]] },
+    { days: [14, 15, 16, 17, 18, 19, 20], ev: [['jesse', 'Recycling · Jesse', 4, 2]] }
+  ];
+  /* path: what the fake address bar shows after housemates.app */
+  var META = {
+    login: { bare: 1, label: 'Login', path: '/login' }, newpw: { bare: 1, label: 'New password', path: '/reset-password' },
+    space: { tab: 'space', label: 'My space', path: '/my-space' }, chores: { tab: 'chores', label: 'Chores', path: '/chores' },
+    add: { tab: 'chores', label: 'Add chore', path: '/chores/new' },
+    proc: { tab: 'chores', label: 'Processing', path: '/chores/new/sent' },
+    review: { tab: 'chores', label: 'Review', path: '/chores/vote/water-the-plants' },
+    modify: { tab: 'chores', label: 'Modify', path: '/chores/modify' },
+    edit: { tab: 'chores', label: 'Edit chore', path: '/chores/modify/' },
+    devices: { tab: 'devices', label: 'Devices', path: '/smart-devices' },
+    light: { tab: 'devices', label: 'Light colour', path: '/smart-devices/light-colour' },
+    house: { tab: 'house', label: 'My house', path: '/my-house' },
+    me: { tab: 'me', label: 'Profile', path: '/profile' }, shop: { tab: 'me', label: 'Kit shop', path: '/kit-shop' },
+    admin: { admin: 1, tab: 'admin', label: 'Admin', path: '/admin/houses' }, ahouse: { admin: 1, tab: 'admin', label: 'Admin house', path: '/admin/houses/strijp' },
+    end: { bare: 1, label: 'End demo', path: '/thanks' }
+  };
+  var LINKS = [['space', 'My space'], ['chores', 'Chores'], ['devices', 'Smart devices'], ['house', 'My house']];
+
+  /* ---------- navigation ---------- */
+  var app = $('#app'), top = $('#top'), view = $('#view'), tabs = $('#tabs');
+  var TABS = [
+    ['space', 'Space', '<path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/>'],
+    ['chores', 'Chores', '<path d="M5 5h14v15H5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'],
+    ['devices', 'Devices', '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/>'],
+    ['house', 'House', '<path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/>'],
+    ['me', 'Me', '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>']
+  ];
+  if (tabs) tabs.innerHTML = TABS.map(function (t) {
+    return '<button class="tab" data-go="' + t[0] + '">' + (t[0] === 'chores' ? '<span class="dot" hidden></span>' : '') +
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' + t[2] + '</svg>' + t[1] + '</button>';
+  }).join('');
+  if ($('#jump')) $('#jump').innerHTML = Object.keys(META).map(function (k) { return '<button data-go="' + k + '">' + META[k].label + '</button>'; }).join('');
+
+  function go(id) {
+    var m = META[id]; if (!m) return;
+    /* the Kit shop's crumb leads back to wherever you opened it from */
+    if (id === 'shop' && S.cur !== 'shop') {
+      var from = META[S.cur], back = from && !from.bare && !from.admin ? S.cur : 'me';
+      $('#shopBack').dataset.go = back; $('#shopBack').textContent = META[back].label;
+    }
+    S.cur = id;
+    $$('.scr').forEach(function (s) { s.classList.toggle('on', s.dataset.id === id); });
+    app.classList.toggle('bare', !!m.bare);
+    $$('#jump button').forEach(function (b) { b.classList.toggle('on', b.dataset.go === id); });
+    top.innerHTML = m.bare ? '' : navHtml(m);
+    if (tabs) tabs.style.display = (m.bare || m.admin) ? 'none' : '';
+    $$('.tab').forEach(function (t) { t.classList.toggle('on', t.dataset.go === m.tab); });
+    if ($('#addr')) $('#addr').textContent = m.path;
+    view.scrollTop = 0;
+    render();
+  }
+  function navHtml(m) {
+    if (m.admin) return '<button class="lg-logo" data-go="admin">HOUSE<em>MATES</em><span class="admin">ADMIN</span></button>' +
+      '<nav class="lg-links" aria-label="Admin"><button class="lg-link on" data-go="admin">Houses</button></nav>' +
+      '<div class="lg-right">' + modeBtns(true) + '<button class="lg-me" data-act="logout">Log out</button></div>';
+    return '<button class="lg-logo" data-go="space">HOUSE<em>MATES</em></button>' +
+      '<nav class="lg-links" aria-label="Main">' + LINKS.map(function (l) {
+        return '<button class="lg-link' + (l[0] === m.tab ? ' on' : '') + '" data-go="' + l[0] + '">' + l[1] + (l[0] === 'chores' ? '<span class="dot" hidden></span>' : '') + '</button>';
+      }).join('') + '</nav>' +
+      '<div class="lg-right"><button class="pts-tag" data-go="shop" title="Kit shop: spend your points"><span data-bind="wallet">' + wallet() + '</span>&nbsp;PTS</button>' + modeBtns() + '<button class="lg-me' + (m.tab === 'me' ? ' on' : '') + '" data-go="me">Profile</button></div>';   /* points tag: what you can spend, opens the Kit shop */
+  }
+  /* the colour square opens the Kit shop; the landlord has no points, so there it switches between the kits already owned */
+  function modeBtns(admin) {
+    var on = isDark();
+    return (admin ? '<button class="pal-top" type="button" data-act="nextKit" aria-label="Next colour" title="Next colour"></button>' :
+      '<button class="pal-top" type="button" data-act="nextKit" aria-label="Next colour style" title="Next colour style"></button>') +
+      '<button class="mode-top' + (on ? ' on' : '') + '" type="button" data-dark aria-label="Dark mode" aria-pressed="' + on + '">' +
+      '<svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>' +
+      '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button>';
+  }
+
+  /* ---------- rendering ---------- */
+  function place() { return S.pts > S.noor ? '1st place' : '2nd place'; }
+  function todo(id) { return S.todos.filter(function (x) { return x.id === id; })[0]; }
+  function votes(n, of, extra) { return '<span class="votes"><span class="vbar"><i style="width:' + Math.round(n / of * 100) + '%"></i></span>' + n + ' of ' + of + (extra || '') + '</span>'; }
+  function render() {
+    var np = nameParts();
+    $$('[data-bind="meFirst"]').forEach(function (e) { e.textContent = np.first; });
+    $$('[data-bind="meLast"]').forEach(function (e) { e.textContent = np.last; });
+    $$('[data-bind="meFull"]').forEach(function (e) { e.textContent = np.full; });
+    $$('[data-bind="meAvatar"]').forEach(function (e) { e.textContent = np.initials; });
+    var st = $('#spaceTitle'); if (st) st.textContent = "Week 48. Let's go, " + np.first;
+    var ab = $('#a-by'); if (ab) ab.value = np.full;
+    var emb = $('#e-mb'); if (emb) emb.value = np.full;
+    var an = $('#ahouseN'); if (an) an.textContent = np.first;
+    var al = $('#ahouseL'); if (al) al.textContent = np.last;
+    $$('[data-bind="pts"]').forEach(function (e) { e.textContent = S.pts; });
+    $$('[data-bind="wallet"]').forEach(function (e) { e.textContent = wallet(); });
+    $$('[data-bind="spent"]').forEach(function (e) { e.textContent = K.spent; });
+    $$('[data-bind="kitName"]').forEach(function (e) { e.textContent = (kit(worn()) || KITS[0]).name; });
+    $('#kitGrid').innerHTML = KITS.map(kitCard).join('');
+    $$('[data-bind="place"]').forEach(function (e) { e.textContent = place(); });
+    var left = S.todos.filter(function (t) { return t.st === 'todo'; });
+    var gap = S.noor - S.pts;
+    $('#chase').textContent = gap < 0 ? 'You are top of the table. Keep it up.' :
+      (left.length ? left.length + (left.length === 1 ? ' chore' : ' chores') + ' between you and first place' : 'Waiting on the house to check your chores');
+
+    var todoHtml = S.todos.map(function (t) {
+      var right = t.st === 'todo' ? '<button class="cta sm" data-act="done" data-id="' + t.id + '"><span class="span">Done</span></button>' :
+        t.st === 'review' ? '<span class="chip wait">Under review</span>' : '<span class="chip done">+' + t.pts + ' pts</span>';
+      return '<div class="row' + (t.st === 'done' ? ' fade' : '') + '"><div>' + t.name + '<span class="pts">+' + t.pts + '</span><small>' + t.when + '</small></div>' + right + '</div>';
+    }).join('');
+    $$('[data-todos]').forEach(function (e) { e.innerHTML = todoHtml; });
+
+    /* vote banner on Chores + yellow dot on the Chores link until Sam has voted */
+    $('#banner').style.display = S.voted ? 'none' : '';
+    var dot = $('.lg-link .dot'); if (dot) dot.hidden = !!S.voted;
+    var tdot = $('.tab[data-go="chores"] .dot'); if (tdot) tdot.hidden = !!S.voted;
+
+    $('#cal').innerHTML = '<div class="cal-head"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>' +
+      CAL.map(function (w, wi) {
+        var mine = [];   /* chores Sam added in this demo */
+        S.added.forEach(function (a) {
+          choreDays(a.often).forEach(function (g) { if (Math.floor(g / 7) === wi) mine.push(['sam pending', a.name, g % 7 + 1, 1]); });
+        });
+        mine.sort(function (a, b) { return a[2] - b[2]; });
+        return '<div class="cweek">' + w.days.map(function (d, i) {
+          var cls = i === w.today ? ' today' : i < (w.dim || 0) ? ' dim' : '';
+          return '<div class="day' + cls + '" style="grid-column:' + (i + 1) + '">' + (i === w.today ? '<span>' + d + '</span>' : d) + '</div>';
+        }).join('') + w.ev.map(function (e) {
+          var t = e[5] && todo(e[5]), done = e[4] || (t && t.st === 'done');
+          return '<div class="ev ' + e[0] + (done ? ' done' : '') + '" style="grid-column:' + e[2] + ' / span ' + e[3] + '" title="' + e[1] + '">' + e[1] + '</div>';
+        }).join('') + mine.map(function (e) {
+          return '<div class="ev ' + e[0] + '" style="grid-column:' + e[2] + ' / span 1" title="' + esc(e[1]) + ' · waiting for votes">' + esc(e[1]) + '</div>';
+        }).join('') + '</div>';
+      }).join('');
+
+    var list = CHORES.filter(function (c) { return !S.deleted[c.id]; }).map(function (c) {
+      var t = todo(c.id), st = c.status, appr = c.votes ? votes(c.votes[0], c.votes[1]) : '<span class="chip ok">Approved</span>';
+      if (c.id === 'groc') st = S.groc === 'yes' ? '<span class="chip done">Done</span>' : S.groc === 'no' ? '<span class="chip late">Not done</span>' :
+        'Did Noor do it?<span class="yn"><button class="cta sm" data-act="groc" data-v="yes"><span class="span">Yes</span></button><button class="cta sm ghost" data-act="groc" data-v="no"><span class="span">No</span></button></span>';
+      else if (!st && t) st = t.st === 'done' ? '<span class="chip done">Done</span>' : t.st === 'review' ? '<span class="chip wait">Under review</span>' : '<span class="chip todo">To do</span>';
+      return '<tr><td data-label="Chore"><b>' + c.name + '</b></td><td class="opt" data-label="How often">' + c.often + '</td><td data-label="Assigned to"><span class="who">' + sq(c.who) + cap(c.who) + '</span></td><td data-label="Status">' + st + '</td><td class="opt" data-label="Approval">' + appr + '</td></tr>';
+    });
+    var plants = S.voted === 'yes' ? votes(2, 3) : S.voted === 'no' ? '<span class="chip late">Declined</span>' :
+      votes(1, 3, '<button class="cta sm ghost" data-go="review"><span class="span">Review</span></button>');
+    list.push('<tr><td data-label="Chore"><b>Water the plants</b></td><td class="opt" data-label="How often">Every 3 days</td><td data-label="Assigned to"><span class="who">' + sq('noor') + 'Noor</span></td><td data-label="Status"><span class="chip todo">Not started</span></td><td class="opt" data-label="Approval">' + plants + '</td></tr>');
+    S.added.forEach(function (a) {
+      list.push('<tr><td data-label="Chore"><b>' + esc(a.name) + '</b></td><td class="opt" data-label="How often">' + esc(a.often) + '</td><td data-label="Assigned to"><span class="who">' + sq('sam') + esc(np.first) + '</span></td><td data-label="Status"><span class="chip wait">New</span></td><td class="opt" data-label="Approval">' + votes(0, 3) + '</td></tr>');
+    });
+    $('#choreList').innerHTML = list.join('');
+
+    $('#modList').innerHTML = CHORES.filter(function (c) { return !S.deleted[c.id]; }).map(function (c) {
+      return '<tr class="click" data-act="edit" data-id="' + c.id + '"><td data-label="Name"><b>' + c.name + '</b></td><td class="opt" data-label="Description">' + c.desc + '</td><td class="opt" data-label="How often">' + c.often + '</td><td data-label="Created by">' + (c.who === 'sam' ? np.first : c.by.split(' ')[0]) + '</td><td class="chev" data-label="">›</td></tr>';
+    }).join('');
+
+    var rows = [
+      { n: 'Noor', l: 'Bakker', w: 'noor', age: 22, s: '9 wks', p: S.noor, todo: 2, room: 3 },
+      { n: np.first, l: np.last, w: 'sam', age: 21, s: '6 wks', p: S.pts, todo: left.length, room: 2, me: 1 },
+      { n: 'Jesse', l: 'Janssen', w: 'jesse', age: 23, s: '3 wks', p: 165, todo: 1, room: 1 },
+      { n: 'Mila', l: 'de Wit', w: 'mila', age: 20, s: '1 wk', p: 120, todo: 2, room: 4 }
+    ].sort(function (a, b) { return b.p - a.p; });
+    $('#league').innerHTML = rows.map(function (r, i) {
+      return '<tr' + (r.me ? ' class="me"' : '') + '><td class="rk" data-label="#">' + (i + 1) + '</td><td data-label="Name"><span class="who">' + sq(r.w) + '<b>' + r.n + '</b>' + (r.me ? ' (you)' : '') + '</span></td><td data-label="Last name">' + r.l + '</td><td class="num opt" data-label="Age">' + r.age + '</td><td class="num opt" data-label="Streak">' + r.s + '</td><td class="num" data-label="Points">' + r.p + '</td><td class="num opt" data-label="To-do">' + r.todo + '</td><td class="num opt" data-label="Room">' + r.room + '</td></tr>';
+    }).join('');
+
+    lcRender();
+    $$('.sw[data-light]').forEach(function (b) { var on = !!S.lights[b.dataset.light]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    $$('.step[data-temp]').forEach(function (s) { s.querySelector('span').textContent = S.temp[s.dataset.temp].toFixed(1) + ' °C'; });
+    var n = ['kitchen', 'living', 'hall', 'bath', 'room2', 'desk2'].filter(function (k) { return S.lights[k]; }).length;
+    var avg = (S.temp.living + S.temp.kitchen + S.temp.room2) / 3;
+    $('#devSum').textContent = (n === 0 ? 'All lights off' : n + (n === 1 ? ' light on' : ' lights on')) + ' · house at ' + Math.round(avg) + ' °C';
+
+    $('#trophies').innerHTML = '<span class="trophy gold">6-week streak</span><span class="trophy">Kitchen hero</span><span class="trophy">First vote</span>' +
+      (S.pts > S.noor ? '<span class="trophy gold">Top of the table</span>' : '');
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function nameParts() {
+    var full = (S.name || 'Guest').trim() || 'Guest';
+    var w = full.split(/\s+/);
+    return { full: full, first: w[0], last: w.slice(1).join(' ') || '—',
+             initials: (w[0].charAt(0) + (w[1] ? w[1].charAt(0) : '')).toUpperCase() };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- light colour (colour wheel) ----------
+     Each of your room lights keeps its own colour in S.lc (hue 0-360, sat 0-1, bri 0.01-1, or a white preset).
+     On/off is the same S.lights value the switches on Devices use, so both stay in sync. Demo only: nothing is sent. */
+  var LC_WHITES = {
+    warm: { label: 'Warm white', ct: 454, rgb: [255, 166, 87] },
+    neutral: { label: 'Neutral white', ct: 333, rgb: [255, 206, 166] },
+    cool: { label: 'Cool white', ct: 200, rgb: [235, 238, 255] }
+  };
+  function lcFresh() { return { room2: { hue: 30, sat: .6, bri: .8, white: null }, desk2: { hue: 30, sat: .6, bri: .6, white: 'warm' } }; }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function hsvToRgb(h, s, v) {
+    h = ((h % 360) + 360) % 360;
+    var c = v * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = v - c, r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+  }
+  function rgbToHs(rgb) {
+    var r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255, max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, h = 0;
+    if (d) h = max === r ? 60 * (((g - b) / d) % 6) : max === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4);
+    return { h: (h + 360) % 360, s: max ? d / max : 0 };
+  }
+  function rgbStr(rgb, a) { return a === undefined ? 'rgb(' + rgb.join(',') + ')' : 'rgba(' + rgb.join(',') + ',' + a + ')'; }
+  function lcRgb(c) { return c.white ? LC_WHITES[c.white].rgb : hsvToRgb(c.hue, c.sat, 1); }
+  function lcCur() { return S.lc[S.lcSel]; }
+  /* leave white-preset mode but keep the knob where it is */
+  function lcToHs(c) { if (!c.white) return; var p = rgbToHs(LC_WHITES[c.white].rgb); c.hue = p.h; c.sat = p.s; c.white = null; }
+  function lcRender() {
+    $$('[data-lcdot]').forEach(function (d) { var id = d.dataset.lcdot; d.style.background = S.lights[id] ? rgbStr(lcRgb(S.lc[id])) : ''; });
+    var c = lcCur(), on = !!S.lights[S.lcSel], rgb = lcRgb(c), w = c.white && LC_WHITES[c.white];
+    var pos = w ? rgbToHs(rgb) : { h: c.hue, s: c.sat };
+    var pct = Math.max(1, Math.round(c.bri * 100)), rad = pos.h * Math.PI / 180, hueDeg = Math.round(pos.h) % 360, satPct = Math.round(pos.s * 100);
+    /* knob: hue = angle clockwise from the top, saturation = distance from the centre */
+    var knob = $('#lcKnob');
+    knob.style.left = (50 + Math.sin(rad) * pos.s * 50) + '%';
+    knob.style.top = (50 - Math.cos(rad) * pos.s * 50) + '%';
+    knob.style.background = rgbStr(rgb);
+    knob.setAttribute('aria-valuenow', hueDeg);
+    knob.setAttribute('aria-valuetext', w ? w.label : 'Hue ' + hueDeg + ' degrees, saturation ' + satPct + ' percent');
+    $('#lcBri').value = pct; $('#lcBri').style.setProperty('--fill', pct + '%'); $('#lcBriOut').textContent = pct + '%';
+    /* bulb: colour darkened by brightness, the glow rings fade with it */
+    var shade = .35 + .65 * c.bri, bulb = $('#lcBulb');
+    bulb.style.setProperty('--bulb', rgbStr(rgb.map(function (v) { return Math.round(v * shade); })));
+    bulb.style.setProperty('--glow-1', rgbStr(rgb, (.25 + .5 * c.bri).toFixed(2)));
+    bulb.style.setProperty('--glow-2', rgbStr(rgb, (.1 + .3 * c.bri).toFixed(2)));
+    bulb.classList.toggle('is-off', !on);
+    $('#lcScr').classList.toggle('is-off', !on);
+    $('#lcRead').textContent = !on ? 'Light off' : w ? w.label + ' · Bri ' + pct + '%' : 'Hue ' + hueDeg + '° · Sat ' + satPct + '% · Bri ' + pct + '%';
+    $('#lcChip').style.background = on ? rgbStr(rgb) : '';
+    $('#lcLight').value = S.lcSel;
+    $('#lcPower').dataset.light = S.lcSel;
+    $$('.lc-white').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.white === c.white)); });
+    $$('.lc-swatch').forEach(function (b) { b.setAttribute('aria-pressed', String(!c.white && Math.abs(+b.dataset.hue - c.hue) < .5 && Math.abs(+b.dataset.sat / 100 - c.sat) < .005)); });
+  }
+  (function () {
+    var wheel = $('#lcWheel'), knob = $('#lcKnob'), dragging = false;
+    function setFromPoint(x, y) {
+      var r = wheel.getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2), c = lcCur();
+      c.hue = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
+      c.sat = clamp(Math.sqrt(dx * dx + dy * dy) / (wheel.clientWidth / 2), 0, 1);   /* inner radius, without the ring */
+      c.white = null; lcRender();
+    }
+    wheel.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true; wheel.setPointerCapture(e.pointerId); wheel.classList.add('is-dragging');
+      knob.focus({ preventScroll: true }); setFromPoint(e.clientX, e.clientY); e.preventDefault();
+    });
+    wheel.addEventListener('pointermove', function (e) { if (dragging) setFromPoint(e.clientX, e.clientY); });
+    function stop(e) {
+      if (!dragging) return; dragging = false; wheel.classList.remove('is-dragging');
+      if (wheel.hasPointerCapture(e.pointerId)) wheel.releasePointerCapture(e.pointerId);
+    }
+    wheel.addEventListener('pointerup', stop); wheel.addEventListener('pointercancel', stop);
+    /* keyboard: left/right = hue, up/down = saturation, Shift = bigger steps */
+    knob.addEventListener('keydown', function (e) {
+      var c = lcCur(), step = e.shiftKey ? 10 : 2, used = true;
+      if (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'].indexOf(e.key) < 0) return;
+      lcToHs(c);
+      switch (e.key) {
+        case 'ArrowRight': c.hue = (c.hue + step) % 360; break;
+        case 'ArrowLeft': c.hue = (c.hue - step + 360) % 360; break;
+        case 'ArrowUp': c.sat = clamp(c.sat + step / 100, 0, 1); break;
+        case 'ArrowDown': c.sat = clamp(c.sat - step / 100, 0, 1); break;
+        case 'Home': c.sat = 0; break;
+        case 'End': c.sat = 1; break;
+        default: used = false;
+      }
+      if (used) { e.preventDefault(); lcRender(); }
+    });
+    $('#lcBri').addEventListener('input', function () { lcCur().bri = clamp(+this.value / 100, .01, 1); lcRender(); });
+    $('#lcLight').addEventListener('change', function () { S.lcSel = this.value; render(); });
+  })();
+
+  var tt;
+  function toast(msg, purple) {
+    var t = $('#toast'); t.textContent = msg; t.classList.toggle('purple', !!purple); t.classList.add('on');
+    clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+  function confetti() {
+    var c = $('#confetti'), cs = getComputedStyle(document.documentElement), cols = ['--yellow', '--purple', '--ink', '--lilac'].map(function (v) { return cs.getPropertyValue(v).trim(); }), h = '';
+    for (var i = 0; i < 48; i++) h += '<i style="left:' + Math.random() * 100 + '%;background:' + cols[i % 4] + ';animation-delay:' + Math.random() * .5 + 's"></i>';
+    c.innerHTML = h; setTimeout(function () { c.innerHTML = ''; }, 2400);
+  }
+  function pick(id) { var b = $(id + ' .on'); return b ? parseInt(b.textContent.replace('+', ''), 10) : 10; }
+
+  /* ---------- actions ---------- */
+  /* ---------- end-demo questionnaire ---------- */
+  var WORDS = ['Appealing','Useful','Understandable','Easy to use','Efficient','Fast','Clean','Organized','Friendly','Professional','Creative','Fun','Engaging','Motivating','Boring','Confusing','Frustrating','Difficult','Slow','Cluttered','Impersonal','Complicated','Stressful'];
+  var QUESTIONS = [
+    ['q1', 'I would use this app in my own house.'],
+    ['q2', 'I found the app easy to use.'],
+    ['q3', 'The app felt consistent and predictable.'],
+    ['q4', 'I would need help to use this app.']
+  ];
+  function buildEndForm() {
+    var w = $('#f-words');
+    if (w) w.innerHTML = WORDS.map(function (x) { return '<button type="button">' + x + '</button>'; }).join('');
+    var r = $('#f-ratings');
+    if (r) r.innerHTML = QUESTIONS.map(function (q) {
+      return '<div class="fld fld-top"><span>' + q[1] + '</span>' +
+        '<span class="ranges" data-q="' + q[0] + '">' + [1,2,3,4,5].map(function (n) { return '<button type="button">' + n + '</button>'; }).join('') + '</span></div>';
+    }).join('');
+    if (w) w.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (!b.classList.contains('on') && $$('#f-words button.on').length >= 5) { toast('You can pick exactly 5 words - deselect one first', true); return; }
+      b.classList.toggle('on');
+    });
+    if (r) r.addEventListener('click', function (e) {
+      var b = e.target.closest('.ranges button'); if (!b) return;
+      var grp = b.parentNode; Array.prototype.forEach.call(grp.children, function (x) { x.classList.remove('on'); }); b.classList.add('on');
+    });
+  }
+  function submitFeedback() {
+    var np = nameParts();
+    var picked = $$('#f-words button.on').length;
+    if (picked !== 5) { toast('Pick exactly 5 words (' + picked + '/5 picked)', true); return; }
+    var entry = {
+      at: new Date().toISOString(),
+      name: ($('#f-name').value || '').trim() || np.full,
+      points: S.pts,
+      words: $$('#f-words button.on').map(function (b) { return b.textContent.trim(); }),
+      ratings: {},
+      comment: ($('#f-comment').value || '').trim()
+    };
+    $$('#f-ratings .ranges').forEach(function (g) { var on = g.querySelector('button.on'); entry.ratings[g.dataset.q] = on ? on.textContent : ''; });
+    try {
+      var all = JSON.parse(localStorage.getItem('hl-feedback') || '[]');
+      all.push(entry);
+      localStorage.setItem('hl-feedback', JSON.stringify(all));
+    } catch (e) {}
+    var how = 'local';
+    if (window.HM_FEEDBACK_URL && window.HM_FEEDBACK_FIELDS) {
+      try {
+        var F = window.HM_FEEDBACK_FIELDS, fd = new FormData();
+        if (F.name) fd.append(F.name, entry.name);
+        if (F.words) entry.words.forEach(function (x) { fd.append(F.words, x); });
+        Object.keys(entry.ratings).forEach(function (q) { if (F[q]) fd.append(F[q], entry.ratings[q]); });
+        if (F.comment) fd.append(F.comment, entry.comment);
+        fetch(window.HM_FEEDBACK_URL, { method: 'POST', mode: 'no-cors', body: fd });
+        how = 'forms';
+      } catch (e) {}
+    } else if (window.HM_FEEDBACK_EMAIL) {
+      var body = 'Name: ' + entry.name + '\n' +
+        'Points: ' + entry.points + '\n' +
+        QUESTIONS.map(function (q) { return q[1] + ' -> ' + (entry.ratings[q[0]] || '-') + '/5'; }).join('\n') + '\n' +
+        'Words: ' + entry.words.join(', ') + '\nComment: ' + entry.comment + '\nAt: ' + entry.at;
+      location.href = 'mailto:' + window.HM_FEEDBACK_EMAIL + '?subject=' + encodeURIComponent('Housemates demo feedback - ' + entry.name) + '&body=' + encodeURIComponent(body);
+      how = 'mail';
+    }
+    $('#f-doneName').textContent = entry.name;
+    $('#f-sent').textContent =
+      how === 'forms' ? 'Your answers were sent - thank you!' :
+      how === 'mail'  ? 'An email with your answers is opening - just press send. Thank you!' :
+                        'Answers saved on this device (nothing was sent - set HM_FEEDBACK_URL or HM_FEEDBACK_EMAIL in js/config.js to receive them).';
+    $('#f-form').hidden = true; $('#f-done').hidden = false;
+  }
+  var ACT = {
+    endDemo: function () {
+      var f = $('#f-name'); if (f) f.value = nameParts().full;
+      var fo = $('#f-form'), dn = $('#f-done'); if (fo) fo.hidden = false; if (dn) dn.hidden = true;
+      go('end');
+    },
+    submitFeedback: submitFeedback,
+    restartDemo: function () { resetKits(); reset(); },
+    login: function () {
+      var v = $('#l-user').value.trim();
+      if (v.toLowerCase() === 'admin') return go('admin');
+      S.name = v || 'Guest';
+      try { localStorage.setItem('hl-name', S.name); } catch (e) {}
+      go('space'); toast('Welcome, ' + S.name + '. Week 48 is on.'); render();
+    },
+    landlord: function () { $('#l-user').value = 'admin'; go('admin'); toast('Logged in as landlord'); },
+    newpw: function () {
+      if ($$('#rules li.no').length) return toast('Your password does not meet every rule yet', true);
+      go('login'); toast('Password updated. Log in with the new one.');
+    },
+    logout: function () { go('login'); },
+    done: function (el) {
+      var t = todo(el.dataset.id); if (!t) return;
+      t.st = 'review'; t.when = 'Waiting for the house'; render();
+      toast('Sent to the house for a check');
+      setTimeout(function () {
+        var wasBehind = S.pts <= S.noor;
+        t.st = 'done'; t.when = 'Confirmed by Noor'; S.pts += t.pts; render();
+        $$('[data-bind="pts"], [data-bind="wallet"]').forEach(function (e) { e.classList.remove('pump'); void e.offsetWidth; e.classList.add('pump'); });
+        if (wasBehind && S.pts > S.noor) { toast('You passed Noor. 1st place!', true); confetti(); }
+        else toast('Noor confirmed "' + t.name + '" · +' + t.pts + ' pts');
+      }, 1800);
+    },
+    groc: function (el) {
+      S.groc = el.dataset.v; render();
+      toast(S.groc === 'yes' ? 'Thanks. Noor gets her points for the groceries.' : 'Noted. Noor gets a reminder about the groceries.');
+    },
+    approve: function () {
+      S.voted = 'yes'; $('#voteBar').style.width = '67%'; $('#voteNum').textContent = '2 of 3'; $('#voteText').textContent = 'Jesse and you approved · Mila still to vote';
+      setTimeout(function () { go('chores'); toast('Vote counted · 2 of 3'); }, 650);
+    },
+    decline: function () { S.voted = 'no'; go('chores'); toast('Declined. Noor gets a note to change it.'); },
+    suggest: function () { toast('Noor will see your suggestion'); },
+    add: function () {
+      var n = $('#a-name').value.trim() || 'New chore';
+      S.added.push({ name: n, often: $('#a-often').value });
+      $('#procText').textContent = '"' + n + '" (+' + pick('#a-pts') + ' pts) is on the calendar now, dashed until Noor, Jesse and Mila approve it.';
+      go('proc');
+    },
+    edit: function (el) {
+      var c = CHORES.filter(function (x) { return x.id === el.dataset.id; })[0]; S.editing = c.id;
+      $('#e-name').value = c.name; $('#e-desc').value = c.desc; $('#e-often').value = c.often; $('#e-by').value = c.who === 'sam' ? nameParts().full : c.by; $('#e-crumb').textContent = c.name;
+      go('edit');
+    },
+    save: function () { go('modify'); toast('Change sent to a house vote'); },
+    askDelete: function () { $('#delName').textContent = $('#e-name').value; $('#sheet').classList.add('on'); },
+    closeSheet: function () { $('#sheet').classList.remove('on'); },
+    doDelete: function () { $('#sheet').classList.remove('on'); S.deleted[S.editing] = 1; go('modify'); toast('Delete vote sent to the house', true); },
+    editProfile: function () { toast('Profile editing is not part of this demo'); },
+    addHouse: function () { toast('Adding a house is not part of this demo'); },
+
+    /* Light colour: open it for one light; a white preset or a colour swatch also switches that light on */
+    openLight: function (el) { S.lcSel = el.dataset.id; go('light'); },
+    lcWhite: function (el) { var c = lcCur(); c.white = el.dataset.white; S.lights[S.lcSel] = true; render(); },
+    lcSwatch: function (el) { var c = lcCur(); c.white = null; c.hue = +el.dataset.hue; c.sat = +el.dataset.sat / 100; S.lights[S.lcSel] = true; render(); },
+
+    /* Kit shop: Buy opens a confirm dialog; buying takes points from the wallet only */
+    buyKit: function (el) {
+      var k = kit(el.dataset.id); if (!k || owns(k.id) || wallet() < k.price) return;
+      K.buying = k.id;
+      $('#buySw').innerHTML = swatch(k); $('#buyName').textContent = k.name;
+      $('#buyText').textContent = 'Spend ' + k.price + ' of your ' + wallet() + ' pts. You keep ' + (wallet() - k.price) + ' to spend, and your league rank stays the same.';
+      $('#buySheet').classList.add('on');
+    },
+    closeBuy: function () { $('#buySheet').classList.remove('on'); K.buying = null; },
+    doBuy: function () {
+      var k = kit(K.buying); ACT.closeBuy(); if (!k || owns(k.id) || wallet() < k.price) return;
+      K.spent += k.price; K.owned.push(k.id); saveKits();
+      setPal(k.id);
+      toast(k.name + ' unlocked · −' + k.price + ' pts', true); confetti();
+    },
+    wearKit: function (el) { var k = kit(el.dataset.id); if (!k || !owns(k.id)) return; setPal(k.id); toast('Now wearing ' + k.name); },
+    nextKit: function () { if (K.owned.length < 2) return go('shop'); var i = K.owned.indexOf(worn()); setPal(K.owned[(i + 1) % K.owned.length]); }   /* only the Home kit: go buy one */
+  };
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-act]'), g = e.target.closest('[data-go]');
+    var sw = e.target.closest('.sw[data-light]'), st = e.target.closest('.step[data-temp] button'), pk = e.target.closest('.pts-pick button, .ranges button');
+    if (pk && (pk.closest('#f-words') || pk.closest('#f-ratings'))) pk = null; /* end-demo form has its own handlers */
+    if (e.target === $('#sheet')) return ACT.closeSheet();
+    if (e.target === $('#buySheet')) return ACT.closeBuy();
+    if (a && ACT[a.dataset.act]) return ACT[a.dataset.act](a);
+    if (g) return go(g.dataset.go);
+    if (sw) { var k = sw.dataset.light; S.lights[k] = !S.lights[k]; return render(); }
+    if (st) {
+      var key = st.closest('.step').dataset.temp, dir = +st.dataset.d;
+      S.temp[key] = Math.max(15, Math.min(26, S.temp[key] + .5 * dir)); render();
+      /* roll like a scoreboard: the new number slides in (from below for +, from above for -) */
+      if (!calm()) $$('.step[data-temp="' + key + '"] span').forEach(function (s) { if (s.animate) s.animate([{ transform: 'translateY(' + (dir * 60) + '%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2, .9, .3, 1.3)' }); });
+      return;
+    }
+    if (pk) { pk.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === pk); }); }
+  });
+  $('#banner').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go('review'); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { ACT.closeSheet(); ACT.closeBuy(); } });
+
+  function checkPw() {
+    var p = $('#p-new').value, c = $('#p-conf').value;
+    var r = { len: p.length >= 10, num: /\d/.test(p), sym: /[^A-Za-z0-9]/.test(p), match: p.length > 0 && p === c };
+    var score = 0;
+    $$('#rules li').forEach(function (li) { var ok = r[li.dataset.r]; li.classList.toggle('no', !ok); if (ok) score++; });
+    $$('#meter i').forEach(function (i, n) { i.classList.toggle('on', n < score); });
+    $('#meterL').textContent = !p ? 'Start typing' : ['Weak', 'Weak', 'Getting there', 'Strong, almost there', 'Strong'][score];
+  }
+  $('#p-new').addEventListener('input', checkPw); $('#p-conf').addEventListener('input', checkPw);
+
+  function reset() {
+    S = fresh();
+    $('#voteBar').style.width = '33%'; $('#voteNum').textContent = '1 of 3'; $('#voteText').textContent = 'Jesse approved · Mila and you still to vote';
+    $('#l-user').value = ''; $('#p-new').value = ''; $('#p-conf').value = ''; checkPw();
+    $('#sheet').classList.remove('on'); $('#buySheet').classList.remove('on');
+    go('login');
+  }
+  if ($('#reset')) $('#reset').addEventListener('click', function () { resetKits(); reset(); setDark(false); });
+  buildEndForm();
+  reset();
+  loadKits(); render();
+})();
+</script>

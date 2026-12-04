@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+  <!-- same little house as .brand__logo in the header (yellow square, dark house) -->
+  <rect width="30" height="30" fill="#fbc638"/>
+  <polygon points="15,9 22,15.3 22,23 8,23 8,15.3" fill="#0d0d12"/>
+</svg>

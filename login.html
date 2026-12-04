@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+</head>
+<body class="lg" data-page="login">
+    <main class="scr auth-scr on">
+        <div class="auth">
+            <div class="lg-logo">HOUSE<em>MATES</em></div>
+            <div class="card">
+                <h3>Login</h3>
+                <!-- JS: show this when the user/password is wrong -->
+                <p class="form-error" id="login-error" role="alert" hidden><span>Wrong user or password.</span></p>
+                <form id="login-form">
+                    <div class="form">
+                        <div class="fld"><label for="user">Email</label><input id="user" name="user" type="email" autocomplete="username" required></div>
+                        <div class="fld"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+                    </div>
+                    <div class="auth-foot">
+                        <button class="link" type="button" id="demo-login">Use the demo account</button>
+                        <button class="cta" type="submit"><span class="span">Enter</span></button>
+                    </div>
+                </form>
+                <hr class="divider">
+                <p class="hint">Owner without an account? <a href="register.html">Register here</a>.</p>
+            </div>
+        </div>
+    </main>
+    <script src="js/config.js"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/login.js?v=3"></script>
+</body>
+</html>

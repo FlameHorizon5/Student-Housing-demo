@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit chore | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+</head>
+<body class="lg" data-section="chores">
+    <div id="header"></div>
+
+    <main class="lg-body scr on narrow">
+        <div class="card" style="width:min(640px,100%);margin-inline:auto">
+            <p class="crumb"><a href="modify_chores.html" style="color:var(--ptext);text-decoration:none">Modify chores</a> / Edit</p>
+            <div class="lg-title" style="margin:8px 0 18px"><div><h3>Edit chore</h3><p>Changes are sent to your housemates for approval.</p></div></div>
+
+            <!-- JS: load the chore with the id from the URL (edit_chore.html?id=...) -->
+            <form id="edit-chore-form" class="form" action="chore_submitted.html" method="get">
+                <div class="fld">
+                    <label for="chore-name">Name</label>
+                    <input id="chore-name" name="name" type="text" required>
+                </div>
+                <div class="fld">
+                    <label for="chore-frequency">How often</label>
+                    <select id="chore-frequency" name="frequency" required>
+                        <option value="">Choose…</option>
+                        <option value="1">Every day</option>
+                        <option value="7">Every week</option>
+                        <option value="14">Every 2 weeks</option>
+                        <option value="30">Every month</option>
+                    </select>
+                </div>
+                <div class="fld fld-top">
+                    <label for="chore-description">Description</label>
+                    <textarea id="chore-description" name="description"></textarea>
+                </div>
+                <div class="fld">
+                    <label for="chore-points">Points</label>
+                    <input id="chore-points" name="points" type="number" min="0" required>
+                </div>
+
+                <hr class="divider">
+
+                <div class="fld">
+                    <label for="chore-created-by">Created by</label>
+                    <input id="chore-created-by" type="text" readonly>
+                </div>
+                <div class="fld">
+                    <label for="chore-created-date">Creation date</label>
+                    <input id="chore-created-date" type="text" readonly>
+                </div>
+                <div class="fld">
+                    <label for="chore-modified-by">Modified by</label>
+                    <input id="chore-modified-by" type="text" readonly>
+                </div>
+                <div class="fld">
+                    <label for="chore-modified-date">Modification date</label>
+                    <input id="chore-modified-date" type="text" readonly>
+                </div>
+
+                <hr class="divider">
+
+                <div class="row">
+                    <div>
+                        <b>Delete this chore</b>
+                        <small>It will be removed from the calendar for everyone.</small>
+                    </div>
+                    <button class="cta ink sm" type="button" id="delete-chore"><span class="span">Delete</span></button>
+                </div>
+
+                <div class="form-actions">
+                    <a class="cta ghost" href="modify_chores.html"><span class="span">Cancel</span></a>
+                    <button class="cta" type="submit"><span class="span">Save</span></button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="include.js?v=4"></script>
+    <script src="js/config.js"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/edit_chore.js"></script>
+</body>
+</html>

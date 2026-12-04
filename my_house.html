@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My house | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+</head>
+<body class="lg" data-section="my_house">
+    <div id="header"></div>
+
+    <main class="lg-body scr on">
+
+        <div class="lg-title">
+            <div>
+                <h3>My house</h3>
+                <p id="house-address">The people you live with.</p>
+            </div>
+        </div>
+
+        <div class="card flush">
+            <div class="card-h">The table</div>
+            <div class="tbl-wrap">
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Last name</th>
+                            <th scope="col">Age</th>
+                            <th scope="col">Streak</th>
+                            <th scope="col">Points</th>
+                            <th scope="col">To-do</th>
+                            <th scope="col">Room</th>
+                        </tr>
+                    </thead>
+                    <!-- Example rows: JS will fill this table -->
+                    <tbody id="people-table">
+                        <tr><td class="rk">1</td><td><span class="who"><i style="background:var(--yellow);outline:1px solid var(--bd)" aria-hidden="true"></i><b>Anna</b></span></td><td>Rossi</td><td class="num">21</td><td class="num">4 wk</td><td><span class="pts">120</span></td><td><span class="chip wait">1</span></td><td class="num">3</td></tr>
+                        <tr><td class="rk">2</td><td><span class="who"><i style="background:var(--purple)" aria-hidden="true"></i><b>Marco</b></span></td><td>Bianchi</td><td class="num">23</td><td class="num">2 wk</td><td><span class="pts">95</span></td><td><span class="chip wait">2</span></td><td class="num">1</td></tr>
+                        <tr><td class="rk">3</td><td><span class="who"><i style="background:var(--ink)" aria-hidden="true"></i><b>Lena</b></span></td><td>Weber</td><td class="num">20</td><td class="num">6 wk</td><td><span class="pts">150</span></td><td><span class="chip done">0</span></td><td class="num">2</td></tr>
+                        <tr><td class="rk">4</td><td><span class="who"><i style="background:var(--lilac)" aria-hidden="true"></i><b>Tom</b></span></td><td>de Vries</td><td class="num">22</td><td class="num">1 wk</td><td><span class="pts">60</span></td><td><span class="chip wait">2</span></td><td class="num">4</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="include.js?v=4"></script>
+    <script src="js/config.js"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/my_house.js"></script>
+</body>
+</html>

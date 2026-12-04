@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>House detail | Housemates</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/house-league.css">
+    <script src="js/theme.js?v=3"></script>
+</head>
+<body class="lg" data-section="admin">
+    <div id="header" data-src="admin_header.html"></div>
+
+    <main class="lg-body scr on">
+        <div class="crumb"><button type="button" data-back="admin.html">Houses</button> / <span id="breadcrumb-house"></span></div>
+
+        <div class="lg-title" style="margin-top:8px">
+            <div>
+                <h3 id="house-title"></h3>
+                <p id="house-address"></p>
+            </div>
+        </div>
+
+        <div class="cols even">
+            <div>
+                <div class="card-h" style="margin-bottom:12px">People</div>
+                <div class="card flush">
+                    <div class="tbl-wrap">
+                        <table class="tbl" style="min-width:420px">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Last name</th>
+                                    <th scope="col">Age</th>
+                                    <th scope="col">Monthly pay</th>
+                                    <th scope="col">Room</th>
+                                </tr>
+                            </thead>
+                            <!-- Filled by js/house_detail.js -->
+                            <tbody id="house-people-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-h">Add student</div>
+                <p class="hint" id="no-free-rooms" hidden>No free rooms in this house.</p>
+
+                <form id="add-student-form" class="form" hidden>
+                    <p class="hint">The student gets an email with a temporary password and chooses their own after the first login.</p>
+                    <p class="form-error" id="add-student-error" role="alert" hidden><span>Creating the account failed. Check the details and try again.</span></p>
+                    <p class="hint" id="add-student-done" role="status" hidden></p>
+
+                    <div class="fld"><label for="student-room">Room</label><select id="student-room" required></select></div>
+                    <div class="fld"><label for="student-first-name">First name</label><input id="student-first-name" type="text" required></div>
+                    <div class="fld"><label for="student-last-name">Last name</label><input id="student-last-name" type="text" required></div>
+                    <div class="fld"><label for="student-email">Email</label><input id="student-email" type="email" required></div>
+                    <div class="fld"><label for="student-phone">Phone</label><input id="student-phone" type="tel" required></div>
+                    <div class="fld"><label for="student-birth">Date of birth</label><input id="student-birth" type="date" required></div>
+                    <div class="fld"><label for="student-nationality">Nationality</label><input id="student-nationality" type="text"></div>
+
+                    <div class="form-actions">
+                        <button class="cta" type="submit"><span class="span">Create account</span></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="include.js?v=4"></script>
+    <script src="js/config.js"></script>
+    <script src="js/Apis/Apis.js?v=5"></script>
+    <script src="js/house_detail.js"></script>
+</body>
+</html>
