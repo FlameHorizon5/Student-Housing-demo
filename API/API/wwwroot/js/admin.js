@@ -27,6 +27,22 @@ async function showHouses() {
     }
 }
 
+const dialog = document.getElementById("add-house-dialog");
+
+document.getElementById("add-house-open").addEventListener("click", () => {
+    document.getElementById("add-house-error").hidden = true;
+    dialog.showModal();
+});
+
+document.getElementById("add-house-cancel").addEventListener("click", () => {
+    dialog.close();
+});
+
+// clicking the dark area around the box closes it
+dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+});
+
 document.getElementById("add-house-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const error = document.getElementById("add-house-error");
@@ -53,6 +69,7 @@ document.getElementById("add-house-form").addEventListener("submit", async (even
     done.innerHTML = `House added. <a href="house_detail.html?id=${result.id}">Open House ${result.id}</a> to add students.`;
     done.hidden = false;
     event.target.reset();
+    dialog.close();
     await showHouses();
 });
 

@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/theme.css?v=2">
     <script src="js/theme.js?v=2"></script>
 </head>
 <body data-section="admin">
@@ -20,7 +20,12 @@
                 <h1 class="page-title">Houses</h1>
                 <p class="page-subtitle">All the houses you manage.</p>
             </div>
+            <div class="actions">
+                <button class="btn btn--primary" type="button" id="add-house-open">Add house</button>
+            </div>
         </div>
+
+        <p class="form-hint" id="add-house-done" role="status" hidden></p>
 
         <div class="table-wrap">
             <table class="table table--clickable">
@@ -37,11 +42,10 @@
             </table>
         </div>
 
-        <h2 class="section-title">Add house</h2>
-        <section class="card" aria-label="Add house">
+        <dialog class="buy-dialog form-dialog" id="add-house-dialog" aria-labelledby="add-house-title">
             <form id="add-house-form">
+                <h2 class="buy-dialog__title" id="add-house-title">Add house</h2>
                 <p class="form-error" id="add-house-error" role="alert" hidden>Adding the house failed. Check the details and try again.</p>
-                <p class="form-hint" id="add-house-done" role="status" hidden></p>
 
                 <div class="form-row">
                     <label for="house-city">City</label>
@@ -72,15 +76,16 @@
                     <input id="house-rooms" type="number" min="1" max="50" class="input" required>
                 </div>
 
-                <div class="actions actions--end">
+                <div class="buy-dialog__actions">
+                    <button class="btn" type="button" id="add-house-cancel">Cancel</button>
                     <button class="btn btn--primary" type="submit">Add house</button>
                 </div>
             </form>
-        </section>
+        </dialog>
     </main>
 
     <script src="include.js?v=3"></script>
     <script src="js/Apis/Apis.js?v=5"></script>
-    <script src="js/admin.js"></script>
+    <script src="js/admin.js?v=2"></script>
 </body>
 </html>

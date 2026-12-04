@@ -1204,6 +1204,9 @@ html.dark .kit--on { box-shadow: 6px 6px 0 var(--yellow); }
 .buy-dialog__actions { display: flex; justify-content: flex-end; gap: 12px; }
 @media (prefers-reduced-motion: reduce) { .buy-dialog[open] { animation: none; } }
 
+/* "Add house" box on admin.html: same look, wider for the form */
+.form-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; }
+
 /* "+10" points chip used in chore lists */
 .pts { margin-left: 6px; }
 
